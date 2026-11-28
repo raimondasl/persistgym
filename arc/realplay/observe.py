@@ -32,6 +32,15 @@ first differing step (0-based index into the sequence) and its class, the class 
 step, and for both of those steps the count of differing positions and the two shown-frame
 counts.
 
+**D7, addition (definitions version ``realplay-spec-2026-11-28.2``).** Every step record
+(``classify_step``) also holds ``status``, the two statuses ``[[state_a, levels_a],
+[state_b, levels_b]]``, and ``n_positions_play``, the number of differing (row, column)
+positions outside rows 0, 1, 62 and 63 (the *play area*), counted over the shown frames the
+two outcomes have in common, exactly as ``n_positions`` is. ``compare_outcomes`` copies them
+for the first differing step as ``first_status`` and ``first_n_positions_play`` (both None when
+no step differs). ``ends_game_one_state(status)`` is the spec's "ends the game in one state
+only": the two states differ and exactly one of them is ``GAME_OVER``.
+
 Resolved ambiguities (reported to the caller):
 
 - D7-a. "Differing positions" is the union over all common shown frames of the (row, column)
@@ -42,6 +51,8 @@ Resolved ambiguities (reported to the caller):
 - D7-c. A step whose shown-frame counts differ and whose common frames also differ is
   classified by the common frames (class 3 or 4), since class 2 requires the common frames
   to be equal. A step where one side shows no frames at all is ``frame count only``.
+- D7-d. With D7-b's shape mismatch, ``n_positions_play`` is likewise the play-area cell count
+  of the larger frame (its rows outside 0, 1, 62 and 63, times its width).
 """
 
 from __future__ import annotations
@@ -54,6 +65,7 @@ import numpy as np
 
 MAX_ANIMATION_FRAMES = 7
 EDGE_ROWS = frozenset({0, 1, 62, 63})
+GAME_OVER = "GAME_OVER"
 
 NONE = "none"
 STATUS = "game status differs"
@@ -124,18 +136,41 @@ def _diff_positions(fa: np.ndarray, fb: np.ndarray) -> set[tuple[int, int]] | No
     return set(zip(rows.tolist(), cols.tolist(), strict=True))
 
 
+def _play_cells(frame: np.ndarray) -> int:
+    """Cells of a frame outside rows 0, 1, 62 and 63 (D7-d)."""
+    if frame.ndim < 2:
+        return int(frame.size)
+    rows = sum(1 for r in range(frame.shape[0]) if r not in EDGE_ROWS)
+    return rows * int(np.prod(frame.shape[1:]))
+
+
+def ends_game_one_state(status: Sequence[Sequence[Any]] | None) -> bool:
+    """D7 addition: the two states differ and exactly one of them is ``GAME_OVER``."""
+    if status is None:
+        return False
+    (state_a, _), (state_b, _) = status
+    return state_a != state_b and (state_a == GAME_OVER) != (state_b == GAME_OVER)
+
+
 def classify_step(a: Outcome, b: Outcome) -> dict:
-    """The D7 class of one step, with its differing-positions count and shown counts."""
+    """The D7 class of one step, with its differing-positions counts, shown counts and statuses.
+
+    ``n_positions`` counts every differing position, ``n_positions_play`` those outside the
+    edge rows (D7 addition); ``status`` is ``[[state_a, levels_a], [state_b, levels_b]]``.
+    """
     common = min(a.n_shown, b.n_shown)
     positions: set[tuple[int, int]] = set()
     shape_mismatch_cells = 0
+    shape_mismatch_play = 0
     for fa, fb in zip(a.shown[:common], b.shown[:common], strict=True):
         diff = _diff_positions(fa, fb)
         if diff is None:
             shape_mismatch_cells = max(shape_mismatch_cells, fa.size, fb.size)
+            shape_mismatch_play = max(shape_mismatch_play, _play_cells(fa), _play_cells(fb))
         else:
             positions |= diff
     n_positions = max(len(positions), shape_mismatch_cells)
+    n_play = max(sum(1 for r, _ in positions if r not in EDGE_ROWS), shape_mismatch_play)
     if a.status != b.status:
         cls = STATUS
     elif n_positions == 0:
@@ -145,7 +180,9 @@ def classify_step(a: Outcome, b: Outcome) -> dict:
         cls = EDGE_ONE_CELL
     else:
         cls = ELSEWHERE
-    return {"class": cls, "n_positions": n_positions, "n_shown": [a.n_shown, b.n_shown]}
+    return {"class": cls, "n_positions": n_positions, "n_positions_play": n_play,
+            "n_shown": [a.n_shown, b.n_shown],
+            "status": [list(a.status), list(b.status)]}
 
 
 def compare_outcomes(a: Sequence[Outcome], b: Sequence[Outcome]) -> dict:
@@ -153,7 +190,9 @@ def compare_outcomes(a: Sequence[Outcome], b: Sequence[Outcome]) -> dict:
 
     Returns ``first_step`` (None when no step differs), ``first_class``, ``last_class``,
     ``first_n_positions`` / ``last_n_positions``, ``first_n_shown`` / ``last_n_shown``
-    (``[a, b]``), ``n_steps`` and ``classes`` (the class of every step).
+    (``[a, b]``), ``n_steps`` and ``classes`` (the class of every step), and (D7 addition)
+    ``first_status`` (``[[state_a, levels_a], [state_b, levels_b]]``) and
+    ``first_n_positions_play`` at the first differing step, both None when no step differs.
     """
     if len(a) != len(b):
         raise ValueError(f"outcome sequences differ in length: {len(a)} != {len(b)}")
@@ -172,6 +211,8 @@ def compare_outcomes(a: Sequence[Outcome], b: Sequence[Outcome]) -> dict:
         "first_class": NONE if first is None else steps[first]["class"],
         "first_n_positions": 0 if first is None else steps[first]["n_positions"],
         "first_n_shown": None if first is None else steps[first]["n_shown"],
+        "first_status": None if first is None else steps[first]["status"],
+        "first_n_positions_play": None if first is None else steps[first]["n_positions_play"],
         "last_class": last["class"],
         "last_n_positions": last["n_positions"],
         "last_n_shown": last["n_shown"],

@@ -2232,3 +2232,52 @@ On the 2 not-recoverable far cells, R9's W-n-0 (2026-10-24) had 2.0% and 4.5% on
 **Not decided here:** how the other analysis is credited, A, B or C, the close-out sentence, and whether to ask ARC Prize first. These are the researcher's calls.
 
 **Approval.** The researcher's merge of the pull request that adds this entry puts the item on the v2 list. It adds no spending approval and starts no re-derivation. The pull request is $0.
+
+## 2026-11-28: Route A: the real-play pairs verified, and the numbers for the v2 paragraph
+**Decisions** (the researcher, 2026-11-28, in this session, after the entry above was merged in PR #105):
+- **Re-derivation:** route A, "route A, verify pairs".
+- **ARC Prize's terms:** "Go with counts". v2 publishes counts, without asking ARC Prize first.
+- **Credit:** no credit note. The researcher asked "It's clearly the work of the same author as before, why do we need a note at all?" So the paragraph says "we". The Reproducibility section says in one clause that the pair list came from an earlier search of the same recordings and is verified here.
+- **The close-out sentence:** "No, leave it out".
+- **The two pairs not in the cache:** Claude proposed that v2 use the 281 pairs and 145 episodes this repository can verify. The researcher's later replies did not object. The merge of this entry records it.
+
+**What was built** ($0, local CPU). `arc/realplay/`, written from `arc/realplay/SPEC.md` alone:
+- **The pair list,** `data/pairs_v1.json`: 283 pairs, identifiers and action names only. `export_pairs.py` exported it once from the source analysis's local files.
+- **Who wrote the code.** Agents of one workflow wrote it: three builders, an integrator, four reviewers with different lenses, two skeptics per finding, and a fixer.
+  - They were told never to read the source analysis's code, raw files or results.
+  - None of the source's numbers appears in the spec or reached them.
+  - The reviewers' three findings were all minor. Both skeptics confirmed each one, and all three are fixed: resume metadata, the PREREG version in `meta.json`, and the spec's command line.
+- **The tests:** 147 pass.
+- **The engine:** arc-agi 0.9.8 and arcengine 0.9.3, the versions the pinned harness locks, now a default dependency group (`arc-replay`).
+
+**The run** (`results/realplay_verify/20261128T225955Z/`, commit 220dcec, clean tree, 9 minutes on 4 workers, no network). It replays both moments of each pair offline from this repository's own cached recordings and game files, with every frame checked against the recording. Then it rebuilds each moment's Standard window from the pinned harness's rules: at most 7 shown frames per step (`agent.py:344-354`), whole steps dropped from the oldest (`agent.py:1105-1124`). It applies each listed witness and each run's next action to both states, measures each call's context from its recorded input tokens, and counts the notes in that context.
+- **Pairs:** 283 listed, 281 in the cache. All 281 replay exactly, count under the strictest window (13 frames, action labels included) and show a difference.
+  - Their status lines (`State`, `Levels completed`, the available actions) are also equal in all 281.
+  - The harness-faithful variant, which ignores the action label of the window's oldest step, also counts all 281.
+- **Episodes with a hidden difference:** at least 145, in 9 of the 25 games. By game: BP35 8, DC22 4, G50T 113, RE86 5, SB26 4, SC25 7, SP80 2, SU15 1, TN36 1. 6 of SC25's 7 episodes rest only on longer action sequences that the source proposed (7 pairs). The engine confirms each one.
+- **Matched moments:** 493, all from Standard runs of five configurations from two providers. G50T has 418 of them, from 5 runs, one per configuration. Those 5 runs score 0 on G50T and end in GAME_OVER.
+- **The context held:** for each configuration, a median of 12 or 13 shown frames and a 90th percentile of 13. A few calls held more, at most 39. In each of the 5 G50T Standard runs, the median is one step of 7 frames. All 388 calls of each G50T run are measured.
+- **Notes in context:** 3 of G50T's 418 matched moments, and 42 of the other games' 75.
+- **Next actions:** at 492 matched moments the run has a recorded next action.
+  - Applied to both states, it gives different play areas at 14 of them, all in G50T. At 7 of those 14 the move also ends the game in one state and not the other.
+  - At 218 moments the next screens differ in one cell of the top or bottom two rows. At 260 they do not differ.
+- **G50T under both harnesses** (the cached session records' per-game score, `environments[0].runs[0].score`): four of the five configurations also have a cached Provider Adapter run. Those runs score 95.81, 100, 100 and 100. The fifth configuration has no cached Adapter run of G50T.
+
+**Against the source's committed counts** (`comparison.md` and `comparison.json` in the run folder, written by `arc/realplay/compare.py` from `data/source_counts_v1.json`). Of 127 quantities, 109 agree and 18 differ. Each difference has its reason and, where the files allow, the arithmetic:
+- **Not in the cache.** Two SB26 pairs (one episode) use a recording that was downloaded by hand for the source, so this repository cannot verify them. That accounts for episodes 146 against 145, matched moments 497 against 493, and SB26's notes and next-action counts.
+- **Class precedence.** SPEC D7 puts "game status differs" before the cell classes. The source's 14 next-action play-area differences in G50T are 7 here, plus the 7 moves that also end the game.
+- **Classes the source did not compute.** The source did not classify its proposed-sequence witnesses. Here all 7 show the difference in the play area.
+- **The Gemini 3.8 Flash token fit.** Its tokens per frame depend on the frame's content, so the two fits measure 1,631 and 1,582 of its 1,869 calls, with maxima of 44 and 39 frames. Its median and 90th percentile agree.
+- **The per-pair check** (an extra check, local and not committed). Against the source's own per-pair rows, the depth agrees in 281 of 281 pairs, and the matched-moment flag in all 562 moments.
+
+**What this does not show:**
+- **No decisions.** A different later screen is a prediction difference, not a different best move. Nothing here shows that the dropped state changed what the models did.
+- **No share of the gap.** The moments measure no share of G50T's published gap.
+- **Not independent.** G50T's 418 matched moments come from 5 runs that never cleared its first level. Failing play may produce such moments rather than result from them.
+- **Lower bounds.** The source's search probed only part of its candidates, so 145 episodes is a lower bound, not a rate. The search itself is not re-run here.
+- **The harness revision.** The window follows the harness this study pins (4ca00e6). ARC has not published the revision its runs used.
+- **Selection.** These are the public games and the runs ARC published.
+
+**For preprint v2** (adds to the list of the entries of 2026-11-10 and 2026-11-25). The paragraph and its table use the counts above, labelled exploratory, and say what they do not show. The exact text stays with the draft. The close-out sentence is left out. The Reproducibility section names `arc/realplay` and the pair list, and says in one clause where the pair list came from.
+
+**Approval.** The researcher's merge of the pull request that adds this entry records the run, the comparison and the decisions above. It adds no spending approval. The pull request is $0.

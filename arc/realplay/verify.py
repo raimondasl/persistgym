@@ -10,8 +10,18 @@ D4 depths and the D5 window, matched, lost and counts flags (``history.py``), re
 moments with the D6 frame check (``replay.py``), applies every witness to both exactly replayed
 states and classifies the outcomes (D7, D8: ``observe.py``), applies each matched moment's next
 action (D9) and measures its notes in context (D10, D11: ``context.py``). The D10 tables and the
-D12 G50T scores (``sessions.py``) go into the summary. Everything runs offline inside
-``netguard.no_network()``, in the main process and in every worker process.
+D12 G50T scores (``sessions.py``) go into the summary, and so do the D13 counts without repeats
+(matched steps, runs, notes and next actions at matched steps, episodes with a play-area
+difference). The D12 scores cover every G50T recording in the cache, whether or not the pair
+list has it (D13, last item): ``sessions.g50t_scores()`` lists the cache folder itself and never
+looks at the selection. Everything runs offline inside ``netguard.no_network()``, in the main
+process and in every worker process.
+
+**Row fields of the D7 addition** (definitions ``realplay-spec-2026-11-28.2``): each
+``witnesses[i]`` holds ``first_status`` (``[[state_a, levels_a], [state_b, levels_b]]`` at the
+first differing step) and ``first_n_positions_play``; each ``moments[j].next_action`` holds
+``status`` and ``n_positions_play`` of its one step. All four are null when no step differs or
+the branch did not run (``not asked``, ``not run``, ``engine error``).
 
 **Outputs.**
 
@@ -97,6 +107,28 @@ D12 G50T scores (``sessions.py``) go into the summary. Everything runs offline i
   PREREG.md is absent), as in the repository's other $0 analysis scripts.
 - Memory-a. Recordings are large (up to about 170 MB of JSON), so each process keeps at most
   four loaded recordings and clears ``io.load_lines``'s cache after each load.
+- D13-a. A step's occurrences are its matched moments in *verified* pairs only (the spec
+  defines matched steps over verified pairs), and every D13 count over a step's pairs reads
+  those occurrences only. ``g50t`` is game ``g50t-5849a774``; ``other_games`` sums every other
+  game.
+- D13-b. ``per_config`` counts a step (or run) under the configuration the pair list gives its
+  moment. Should two occurrences of one step name different configurations, the step counts
+  once under each, so ``per_config`` would then sum to more than ``total``.
+- D13-c. Notes: a step ``has_notes`` when every occurrence has notes in context (D11), so an
+  inconsistent step does not count in ``has_notes`` (the recount uses the same rule). It is
+  ``inconsistent`` when its occurrences disagree; such steps are listed (game, guid, s) under
+  the top-level ``notes_inconsistent_steps`` as well as counted, since the spec asks to report
+  them.
+- D13-d. Next action. ``with_next_action``: the step's own recording has line ``s + 1``.
+  Only occurrences whose next action ran (a D7 class, not ``engine error`` or ``not run``)
+  are read. ``play_area``: ``n_positions_play > 0`` in at least one occurrence.
+  ``ends_game_one_state``: ``observe.ends_game_one_state`` of ``status`` in at least one.
+  ``edge_cell_only``: the next action differs in at least one occurrence, and every
+  occurrence where it differs is ``edge rows only, one cell``. ``no_difference``: ``none`` in
+  every occurrence. A step with an occurrence whose next action did not run counts in neither
+  of the last two (they claim something of every pair); the skip is in ``skipped``.
+- D13-e. An episode has a play-area difference when one of its verified pairs has a shown
+  witness with ``first_n_positions_play > 0``.
 """
 
 from __future__ import annotations
@@ -126,7 +158,7 @@ from arc.realplay import context, history, io, netguard, observe, replay, sessio
 from common import runmeta
 
 EXPERIMENT = "realplay_verify"
-DEFINITIONS_VERSION = "realplay-spec-2026-11-28"
+DEFINITIONS_VERSION = "realplay-spec-2026-11-28.2"
 SPEC_PATH = Path(__file__).resolve().parent / "SPEC.md"
 CODE_DIR = Path(__file__).resolve().parent
 OUT_ROOT = io.REPO / "results" / EXPERIMENT
@@ -137,6 +169,7 @@ CHUNK = 4
 PACKAGES = ("arc-agi", "arcengine", "numpy", "statsmodels")
 STANDARD = history.STANDARD
 PROPOSED = "proposed sequence"
+G50T = sessions.G50T
 
 NOT_IN_CACHE = "not_in_cache"
 MISSING = "recording missing from cache"
@@ -248,10 +281,11 @@ def _compare(game_id: str, ma: dict, la: list, mb: dict, lb: list,
     except replay.EngineError:
         return {"n_steps": len(actions), "first_step": None, "first_class": ENGINE_ERROR,
                 "last_class": ENGINE_ERROR, "classes": None, "first_n_positions": None,
-                "first_n_shown": None}
+                "first_n_shown": None, "first_status": None, "first_n_positions_play": None}
     c = observe.compare_outcomes(oa, ob)
     return {k: c[k] for k in ("n_steps", "first_step", "first_class", "last_class", "classes",
-                              "first_n_positions", "first_n_shown")}
+                              "first_n_positions", "first_n_shown", "first_status",
+                              "first_n_positions_play")}
 
 
 def verify_pair(index: int, pair: dict) -> dict:
@@ -356,7 +390,8 @@ def verify_pair(index: int, pair: dict) -> dict:
         own = lines[j]
         s = m["s"]
         if s + 1 >= len(own):
-            m["next_action"] = {"label": None, "class": NOT_ASKED}
+            m["next_action"] = {"label": None, "class": NOT_ASKED, "status": None,
+                                "n_positions_play": None}
             skip(f"next action: {NOT_ASKED} (no line s+1)", j)
         else:
             label = io.label(own[s + 1])
@@ -364,11 +399,14 @@ def verify_pair(index: int, pair: dict) -> dict:
                 c = _compare(game_id, ma, la, mb, lb, [label], fresh)
                 m["next_action"] = {"label": label, "class": c["first_class"],
                                     "n_positions": c["first_n_positions"],
-                                    "n_shown": c["first_n_shown"]}
+                                    "n_shown": c["first_n_shown"],
+                                    "status": c["first_status"],
+                                    "n_positions_play": c["first_n_positions_play"]}
                 if c["first_class"] == ENGINE_ERROR:
                     skip(f"next action: {ENGINE_ERROR}", j)
             else:
-                m["next_action"] = {"label": label, "class": f"{NOT_RUN}: {REPLAY_MISMATCH}"}
+                m["next_action"] = {"label": label, "class": f"{NOT_RUN}: {REPLAY_MISMATCH}",
+                                    "status": None, "n_positions_play": None}
                 skip(f"next action: {NOT_RUN} ({REPLAY_MISMATCH})", j)
         config = st.config_of.get((game_id, m["guid"]))
         fit = st.fits.get(config) if config is not None else None
@@ -550,6 +588,114 @@ def _matched(rows: Sequence[dict], key: str = "matched_moment") -> list[tuple[di
     return [(r, m) for r in rows for m in r["moments"] if m.get(key)]
 
 
+# ── D13: distinct steps, runs and episodes ────────────────────────────────────
+
+NOTES_KEYS = ("steps", "has_notes", "inconsistent")
+NEXT_KEYS = ("steps", "with_next_action", "play_area", "ends_game_one_state", "edge_cell_only",
+             "no_difference")
+
+
+def matched_steps(rows: Sequence[dict]) -> dict[tuple[str, str, int], list[dict]]:
+    """D13-a: each distinct (game_id, guid, s) of a verified pair's matched moment, mapped to
+    its occurrences (the moment records), sorted by key."""
+    steps: dict[tuple[str, str, int], list[dict]] = {}
+    for r in rows:
+        if not r["verified"]:
+            continue
+        for m in r["moments"]:
+            if m.get("matched_moment"):
+                steps.setdefault((r["game_id"], m["guid"], m["s"]), []).append(m)
+    return dict(sorted(steps.items()))
+
+
+def _split(per_game: dict[str, int]) -> dict:
+    g50t = per_game.get(G50T, 0)
+    return {"g50t": g50t, "other_games": sum(per_game.values()) - g50t}
+
+
+def _distinct(keys_configs: set[tuple[tuple, str]]) -> dict:
+    """``total``, ``per_game``, ``per_config``, ``g50t``, ``other_games`` of distinct keys
+    (D13-b: a key counts once under each configuration it is listed with)."""
+    keys = {k for k, _ in keys_configs}
+    per_game = _sorted_counter(Counter(k[0] for k in keys))
+    return {"total": len(keys), "per_game": per_game,
+            "per_config": _sorted_counter(Counter(c for _, c in keys_configs)),
+            **_split(per_game)}
+
+
+def _sum_dicts(dicts: Iterable[dict], keys: Sequence[str]) -> dict:
+    out = dict.fromkeys(keys, 0)
+    for d in dicts:
+        for k in keys:
+            out[k] += d[k]
+    return out
+
+
+def _with_split(per_game: dict[str, dict], keys: Sequence[str]) -> dict:
+    return {"per_game": per_game,
+            "g50t": _sum_dicts([d for g, d in per_game.items() if g == G50T], keys),
+            "other_games": _sum_dicts([d for g, d in per_game.items() if g != G50T], keys)}
+
+
+def _next_action_flags(occurrences: Sequence[dict]) -> dict:
+    """D13-d for one step."""
+    first = occurrences[0]
+    has_next = first["s"] + 1 < first["n_lines"]
+    nas = [m["next_action"] for m in occurrences]
+    ran = [na for na in nas if na is not None and na["class"] in observe.CLASSES]
+    all_ran = len(ran) == len(nas)
+    differs = [na for na in ran if na["class"] != observe.NONE]
+    return {
+        "steps": 1,
+        "with_next_action": int(has_next),
+        "play_area": int(any((na.get("n_positions_play") or 0) > 0 for na in ran)),
+        "ends_game_one_state": int(any(observe.ends_game_one_state(na.get("status"))
+                                       for na in ran)),
+        "edge_cell_only": int(has_next and all_ran and bool(differs)
+                              and all(na["class"] == observe.EDGE_ONE_CELL for na in differs)),
+        "no_difference": int(has_next and all_ran and not differs),
+    }
+
+
+def distinct_counts(rows: Sequence[dict]) -> dict:
+    """The D13 summary sections (``matched_steps`` ... ``episodes_play_area``)."""
+    steps = matched_steps(rows)
+    step_cfg = {(k, m["config"]) for k, occ in steps.items() for m in occ}
+    run_cfg = {(k[:2], c) for k, c in step_cfg}
+
+    notes: dict[str, dict] = {}
+    inconsistent: list[list] = []
+    nxt: dict[str, dict] = {}
+    for key, occ in steps.items():
+        g = key[0]
+        flags = [bool(m["notes"]["has_notes"]) for m in occ]
+        bad = len(set(flags)) > 1
+        if bad:
+            inconsistent.append(list(key))
+        d = notes.setdefault(g, dict.fromkeys(NOTES_KEYS, 0))
+        d["steps"] += 1
+        d["has_notes"] += int(all(flags))
+        d["inconsistent"] += int(bad)
+        f = _next_action_flags(occ)
+        d = nxt.setdefault(g, dict.fromkeys(NEXT_KEYS, 0))
+        for k in NEXT_KEYS:
+            d[k] += f[k]
+
+    play_eps = {(r["game_id"], tuple(r["episode"])) for r in rows
+                if r["verified"] and any(c["shown"] and (c.get("first_n_positions_play") or 0) > 0
+                                         for c in r["witnesses"])}
+    eps_game = _sorted_counter(Counter(g for g, _ in play_eps))
+    return {
+        "matched_steps": _distinct(step_cfg),
+        "runs_with_matched_step": _distinct(run_cfg),
+        "notes_at_matched_steps": _with_split(dict(sorted(notes.items())), NOTES_KEYS),
+        "notes_inconsistent_steps": inconsistent,
+        "next_action_at_matched_steps": _with_split(dict(sorted(nxt.items())), NEXT_KEYS),
+        "episodes_play_area": {"total": len(play_eps), "per_game": eps_game,
+                               **_split(eps_game)},
+    }
+
+
 def summarize(rows: Sequence[dict], selection: Sequence[int], ctx: dict, d12: dict) -> dict:
     rows = sorted(rows, key=lambda r: r["pair"])
     games = _by_game(rows)
@@ -634,6 +780,7 @@ def summarize(rows: Sequence[dict], selection: Sequence[int], ctx: dict, d12: di
         "notes_in_context": notes,
         "next_action_classes": next_action,
         "witness_classes": witness,
+        **distinct_counts(rows),
         "extra": {"what": "D5 harness-faithful variant and the status-line check "
                           "(extra counts, never in place of the primary definition)",
                   **extra},
@@ -700,6 +847,7 @@ def summary_markdown(s: dict) -> str:
     lines += ["", "## Next-action classes at matched moments", ""]
     lines += _table(["game", "classes"], [[g, ", ".join(f"{k}: {v}" for k, v in c.items())]
                                           for g, c in s["next_action_classes"].items()])
+    lines += _d13_markdown(s)
     w = s["witness_classes"]
     lines += ["", "## Witness classes per pair", "", "Probe pairs:", ""]
     lines += _table(["game", "classes"], [[g, ", ".join(f"{k}: {v}" for k, v in c.items())]
@@ -736,6 +884,8 @@ def summary_markdown(s: dict) -> str:
                             for g, v in s["measured_context"]["g50t_runs"].items()])
     d = s["g50t_scores"]
     lines += ["", "## G50T scores (D12, copied from the session records)", "",
+              (f"Every G50T recording in the cache ({d['n_recordings']}), whether or not the "
+               "pair list has it (D13)."), "",
               f"Field `{d['score_field']}`: {d['score_meaning']}.", ""]
     lines += _table(["run", "configuration", "harness", "score", "state"],
                     [[r["guid"][:8], r["config"], r["harness"], r["score"], r["state"]]
@@ -747,6 +897,48 @@ def summary_markdown(s: dict) -> str:
                            [[i["pair"], i["moment"], i["reason"]] for i in sk["items"]])
     lines += ["", f"Network connections blocked: {s['network_blocked']}.", ""]
     return "\n".join(lines)
+
+
+def _d13_markdown(s: dict) -> list[str]:
+    """summary.md lines of the D13 sections."""
+    st, ru = s["matched_steps"], s["runs_with_matched_step"]
+    na, nt = s["next_action_at_matched_steps"], s["notes_at_matched_steps"]
+    ep = s["episodes_play_area"]
+    lines = ["", "## Distinct matched steps, runs and episodes (D13)", "",
+             (f"Matched steps of verified pairs, each (game, run, s) once: {st['total']} "
+              f"(G50T {st['g50t']}, other games {st['other_games']}), in "
+              f"{ru['total']} runs (G50T {ru['g50t']}, other games {ru['other_games']})."), ""]
+    games = sorted(set(st["per_game"]) | set(ep["per_game"]))
+    lines += _table(["game", "matched steps", "runs with a matched step",
+                     "episodes with a play-area difference"],
+                    [[g, st["per_game"].get(g, 0), ru["per_game"].get(g, 0),
+                      ep["per_game"].get(g, 0)] for g in games]
+                    + [["**G50T**", st["g50t"], ru["g50t"], ep["g50t"]],
+                       ["**other games**", st["other_games"], ru["other_games"],
+                        ep["other_games"]],
+                       ["**all**", st["total"], ru["total"], ep["total"]]])
+    lines += [""] + _table(["configuration", "matched steps", "runs with a matched step"],
+                           [[c, n, ru["per_config"].get(c, 0)]
+                            for c, n in st["per_config"].items()])
+    lines += ["", "Notes in context at matched steps (D11, one value per step):", ""]
+    lines += _table(["game", *NOTES_KEYS],
+                    [[g, *(d[k] for k in NOTES_KEYS)] for g, d in nt["per_game"].items()]
+                    + [["**G50T**", *(nt["g50t"][k] for k in NOTES_KEYS)],
+                       ["**other games**", *(nt["other_games"][k] for k in NOTES_KEYS)]])
+    bad = s.get("notes_inconsistent_steps") or []
+    listed = ", ".join(f"{g} {u[:8]} s={k}" for g, u, k in bad)
+    lines += ["", f"Steps whose occurrences disagree on notes: {len(bad)}"
+              + (f": {listed}." if bad else "."),
+              "", "Next action at matched steps (a step counts once):", ""]
+    lines += _table(["game", *NEXT_KEYS],
+                    [[g, *(d[k] for k in NEXT_KEYS)] for g, d in na["per_game"].items()]
+                    + [["**G50T**", *(na["g50t"][k] for k in NEXT_KEYS)],
+                       ["**other games**", *(na["other_games"][k] for k in NEXT_KEYS)]])
+    lines += ["", ("play_area: the play area (rows 2-61) differs in at least one of the step's "
+                   "pairs; ends_game_one_state: exactly one state is GAME_OVER in at least one; "
+                   "edge_cell_only: it differs only in one cell of rows 0, 1, 62 or 63 wherever "
+                   "it differs; no_difference: no difference in any pair.")]
+    return lines
 
 
 # ── The run ───────────────────────────────────────────────────────────────────

@@ -53,6 +53,24 @@ Report the measured context per configuration: the median, 90th percentile and m
 
 **D12. G50T scores.** For the G50T recordings in the cache, read each session record's configuration, harness and score fields with `arc/public/sessions.py`. Report what the record's score field is (per-game score, scale), quoting the field name. Do not compute any new score.
 
+**D7, addition (definitions version `realplay-spec-2026-11-28.2`).** At the first differing step, also record:
+- the two statuses, `first_status` = `[[state_a, levels_a], [state_b, levels_b]]`;
+- `first_n_positions_play`, the number of differing (row, column) positions outside rows 0, 1, 62 and 63 (the **play area**: the screen without its top two and bottom two rows), counted over the shown frames the two outcomes have in common, as for `n_positions`.
+
+Record the same two fields for each next action (D9). An outcome **ends the game in one state only** when the two statuses' states differ and exactly one of them is `GAME_OVER`.
+
+**D13. Distinct steps, runs and episodes.** A matched moment (D5) belongs to a pair, so one recorded step can be a matched moment of several pairs. Also count without repeats:
+- **Matched steps:** the distinct `(game_id, guid, s)` of the matched moments of verified pairs. Report them per game, per configuration, and for G50T against the other games.
+- **Runs with a matched step:** the distinct `(game_id, guid)` of the matched steps, reported the same way.
+- **Notes at matched steps:** a step's notes in context (D11) depend only on the step. Check that every occurrence of a step gives the same `has_notes`, and report any step where they differ. Count the matched steps with notes in context.
+- **Next action at matched steps:** a step has a next action when its recording has line `s + 1`. Count:
+  - the steps whose next action gives a **play-area difference** in at least one of their pairs (`n_positions_play > 0` at the first differing step);
+  - the steps whose next action **ends the game in one state only** in at least one of their pairs;
+  - the steps whose next action differs only in one cell of rows 0, 1, 62 or 63 in every pair where it differs;
+  - the steps with no difference in any pair.
+- **Episodes with a play-area difference:** episodes with at least one verified pair, some shown witness of which has `first_n_positions_play > 0` at its first differing step.
+- **G50T scores (D12):** every G50T recording in the cache, whether or not it is in the pair list.
+
 ## Counts the verifier reports (`summary.json`)
 - pairs listed, in cache, replayed exactly (both moments), counted (D5), shown (D8) and verified, overall and per game;
 - episodes with at least one verified pair, overall and per game, and the number of games;

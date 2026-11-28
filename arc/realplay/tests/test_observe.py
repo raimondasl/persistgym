@@ -259,3 +259,67 @@ def test_real_recording_outcomes(monkeypatch):
     assert any(o.n_frames > 7 for o in outs)
     assert {o.status[0] for o in outs} <= {"NOT_FINISHED", "GAME_OVER", "WIN"}
     assert O.compare_outcomes(outs, outs)["first_step"] is None
+
+
+# ── D7 addition: statuses and the play area ─────────────────────────────
+
+
+def test_step_records_hold_statuses_and_play_area_counts():
+    a = [_out([_grid()]), _out([_with([(0, 3), (1, 4), (62, 5), (63, 6), (2, 7), (61, 8)])],
+                               levels=1)]
+    b = [_out([_grid()]), _out([_grid()], levels=1)]
+    st = O.classify_step(a[1], b[1])
+    assert (st["class"], st["n_positions"], st["n_positions_play"]) == ("elsewhere", 6, 2)
+    assert st["status"] == [["NOT_FINISHED", 1], ["NOT_FINISHED", 1]]
+    cmp = O.compare_outcomes(a, b)
+    assert (cmp["first_step"], cmp["first_n_positions"], cmp["first_n_positions_play"]) == (
+        1, 6, 2)
+    assert cmp["first_status"] == [["NOT_FINISHED", 1], ["NOT_FINISHED", 1]]
+
+
+def test_no_difference_has_null_status_and_play_count():
+    cmp = O.compare_outcomes([_out([_grid()])], [_out([_grid()])])
+    assert cmp["first_status"] is None and cmp["first_n_positions_play"] is None
+    assert O.classify_step(_out([_grid()]), _out([_grid()]))["n_positions_play"] == 0
+
+
+@pytest.mark.parametrize("row", [0, 1, 62, 63])
+def test_one_edge_cell_has_no_play_area_positions(row):
+    cmp = O.compare_outcomes([_out([_with([(row, 9)])])], [_out([_grid()])])
+    assert (cmp["first_class"], cmp["first_n_positions"], cmp["first_n_positions_play"]) == (
+        "edge rows only, one cell", 1, 0)
+
+
+def test_play_area_positions_count_once_across_frames_and_only_common_frames():
+    a = [_out([_with([(30, 30), (0, 0)]), _with([(30, 30), (40, 41)]), _with([(50, 50)])])]
+    b = [_out([_grid(), _grid()])]
+    cmp = O.compare_outcomes(a, b)
+    # common frames 0 and 1: {(30,30), (0,0), (40,41)}; frame 2 is not in common
+    assert (cmp["first_n_positions"], cmp["first_n_positions_play"]) == (3, 2)
+    assert cmp["first_n_shown"] == [3, 2]
+
+
+def test_status_only_difference_records_both_statuses():
+    a = [_out([_grid()]), _out([_grid()], state="GAME_OVER")]
+    b = [_out([_grid()]), _out([_grid()])]
+    cmp = O.compare_outcomes(a, b)
+    assert (cmp["first_step"], cmp["first_class"]) == (1, "game status differs")
+    assert (cmp["first_n_positions"], cmp["first_n_positions_play"]) == (0, 0)
+    assert cmp["first_status"] == [["GAME_OVER", 0], ["NOT_FINISHED", 0]]
+    assert O.ends_game_one_state(cmp["first_status"])
+
+
+def test_shape_mismatch_play_area_is_the_larger_frames_play_cells():
+    small = np.zeros((4, 4), dtype=np.int8)
+    cmp = O.compare_outcomes([_out([small])], [_out([_grid()])])
+    assert cmp["first_n_positions_play"] == 60 * 64
+
+
+def test_ends_game_one_state():
+    assert O.ends_game_one_state([["GAME_OVER", 0], ["NOT_FINISHED", 0]])
+    assert O.ends_game_one_state([["NOT_FINISHED", 2], ["GAME_OVER", 1]])
+    assert O.ends_game_one_state([["WIN", 3], ["GAME_OVER", 3]])
+    assert not O.ends_game_one_state([["GAME_OVER", 0], ["GAME_OVER", 1]])
+    assert not O.ends_game_one_state([["WIN", 1], ["NOT_FINISHED", 1]])
+    assert not O.ends_game_one_state([["NOT_FINISHED", 0], ["NOT_FINISHED", 1]])
+    assert not O.ends_game_one_state(None)

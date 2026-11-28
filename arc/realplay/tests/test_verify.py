@@ -144,15 +144,23 @@ def test_synthetic_rows_and_summary(synth):
     ma, mb = r0["moments"]
     assert ma["window_items"] == 13 and ma["lost"] and ma["matched_moment"]
     assert ma["next_action"] == {"label": "ACTION4", "class": "elsewhere",
-                                 "n_positions": 2, "n_shown": [1, 1]}
+                                 "n_positions": 2, "n_shown": [1, 1],
+                                 "status": [["NOT_FINISHED", 0], ["NOT_FINISHED", 0]],
+                                 "n_positions_play": 2}
     assert mb["next_action"]["label"] == "ACTION6(5,7)"
     assert mb["next_action"]["class"] == "none"
+    assert mb["next_action"]["status"] is None and mb["next_action"]["n_positions_play"] is None
+    w0 = r0["witnesses"][0]
+    assert w0["first_status"] == [["NOT_FINISHED", 0], ["NOT_FINISHED", 0]]
+    assert w0["first_n_positions_play"] == 2
     assert ma["notes"]["k_source"] == "measured" and ma["notes"]["k"] == 15
     assert ma["notes"]["has_notes"] and not mb["notes"]["has_notes"]
 
     r1 = rows[1]
     assert [w["shown"] for w in r1["witnesses"]] == [False, True]
     assert r1["witness_class"] == "elsewhere" and r1["verified"]
+    assert [(w["first_status"], w["first_n_positions_play"]) for w in r1["witnesses"]] == [
+        (None, None), ([["NOT_FINISHED", 0], ["NOT_FINISHED", 0]], 2)]
 
     r2 = rows[2]
     assert not r2["in_cache"] and r2["verified"] is False
@@ -168,7 +176,9 @@ def test_synthetic_rows_and_summary(synth):
     r4 = rows[4]
     md, me = r4["moments"]
     assert md["matched_moment"] and me["matched_moment"] is False and me["matched"]
-    assert md["next_action"]["class"] == "not asked" and me["next_action"] is None
+    assert md["next_action"] == {"label": None, "class": "not asked", "status": None,
+                                 "n_positions_play": None}
+    assert me["next_action"] is None
     assert md["notes"]["k_source"] == "window" and md["notes"]["k_reason"] == "no line s+1"
 
     s = _summary(synth, "t1")
@@ -186,6 +196,232 @@ def test_synthetic_rows_and_summary(synth):
     assert s["skipped"]["by_reason"]["not_in_cache"] == 1
     assert s["measured_context"]["configurations"]["cfg-std"]["fit"]["ok"]
     assert (synth["out"] / "t1" / "summary.md").read_text(encoding="utf-8").startswith("#")
+
+    # D13 by hand: verified pairs 0, 1 (GA@14, GB@14 in both) and 4 (GD@14; GE is Adapter).
+    # Pair 3's GC@14 and GB@14 are matched moments of an unverified pair, so not counted.
+    assert s["definitions_version"] == "realplay-spec-2026-11-28.2"
+    three = {"total": 3, "per_game": {GID: 3}, "per_config": {"cfg-std": 3}, "g50t": 0,
+             "other_games": 3}
+    assert s["matched_steps"] == three and s["runs_with_matched_step"] == three
+    notes = {"steps": 3, "has_notes": 2, "inconsistent": 0}     # GA and GD, not GB
+    assert s["notes_at_matched_steps"] == {"per_game": {GID: notes},
+                                           "g50t": dict.fromkeys(notes, 0),
+                                           "other_games": notes}
+    assert s["notes_inconsistent_steps"] == []
+    # GA: ACTION4 moves the player (2 play cells) in pairs 0 and 1, counted once;
+    # GB: ACTION6(5,7) shows nothing new in either pair; GD: no line s+1
+    nxt = {"steps": 3, "with_next_action": 2, "play_area": 1, "ends_game_one_state": 0,
+           "edge_cell_only": 0, "no_difference": 1}
+    assert s["next_action_at_matched_steps"]["per_game"] == {GID: nxt}
+    assert s["next_action_at_matched_steps"]["other_games"] == nxt
+    # episodes [GA, GB, 0] (pairs 0 and 1) and [GD, GE, 3] (pair 4): ACTION4 moves the player
+    assert s["episodes_play_area"] == {"total": 2, "per_game": {GID: 2}, "g50t": 0,
+                                       "other_games": 2}
+
+
+# ── D7 addition and D13 on a second test game ────────────────────────────────
+
+# clkg with a second hidden toggle (ACTION2), an ACTION5 that shows one cell of row 0 when
+# ``hidden`` is on and moves the player one cell right when ``hidden2`` is on, and an ACTION4
+# that also loses (GAME_OVER, screen unchanged) when ``hidden2`` is on.
+_VARIANT = [
+    ('Sprite([[3]], name="marker", x=40, y=40)]',
+     ('Sprite([[3]], name="marker", x=40, y=40),\n'
+      '                               Sprite([[4]], name="flag", x=20, y=0, visible=False)]')),
+    ("        self.hidden = 0\n", "        self.hidden = 0\n        self.hidden2 = 0\n"),
+    ("""        elif a == GameAction.ACTION2:
+            self.lose()
+            self.complete_action()""",
+     """        elif a == GameAction.ACTION2:   # a second hidden toggle
+            self.hidden2 ^= 1
+            self.complete_action()"""),
+    ("""        elif a == GameAction.ACTION5:
+            raise RuntimeError("clkg engine error on purpose")""",
+     """        elif a == GameAction.ACTION5:
+            if self.hidden:
+                self.current_level.get_sprites_by_name("flag")[0].set_visible(True)
+            if self.hidden2:
+                self.current_level.get_sprites_by_name("player")[0].move(1, 0)
+            self.complete_action()"""),
+    ("""            if self.hidden:
+                self.current_level.get_sprites_by_name("player")[0].move(0, 1)
+            self.complete_action()""",
+     """            if self.hidden:
+                self.current_level.get_sprites_by_name("player")[0].move(0, 1)
+            if self.hidden2:
+                self.lose()
+            self.complete_action()"""),
+]
+GS, GP1, GP2, GQ = (f"{c * 8}-1111-4000-8000-{c * 12}" for c in "1234")
+
+
+def _variant_source() -> str:
+    src = CLKG_SOURCE
+    for old, new in _VARIANT:
+        assert src.count(old) == 1, old
+        src = src.replace(old, new)
+    return src
+
+
+@pytest.fixture
+def synth13(tmp_path, monkeypatch):
+    """Four Standard runs, all at s = 14 after one prefix action and 13 equal clicks.
+
+    S  (ACTION4 prefix: nothing on)     next ACTION5: no change
+    P1 (ACTION3: ``hidden`` on)         next ACTION5: one cell of row 0 appears
+    P2 (ACTION2: ``hidden2`` on)        next ACTION4: GAME_OVER, screen unchanged
+    Q  (ACTION4: nothing on)            next ACTION3: no change
+
+    Pairs: A = (S, P1) witness ACTION5 (edge cell only), B = (S, P2) witness ACTION5 (play
+    area: the player moves), C = (Q, P2) witness ACTION4 (status only). S is a matched moment
+    of A and B, P2 of B and C.
+    """
+    raw = tmp_path / "raw"
+    game = raw / "arc_games" / "clkg" / "v1"
+    game.mkdir(parents=True)
+    (game / "clkg.py").write_text(_variant_source(), encoding="utf-8")
+    (game / "metadata.json").write_text(json.dumps(CLKG_META), encoding="utf-8")
+    monkeypatch.setenv("PERSISTGYM_RAW_DIR", str(raw))
+    clicks = ["ACTION6(5,7)"] * 13
+    for guid, prefix, nxt, text in ((GS, "ACTION4", "ACTION5", NOTE),
+                                    (GP1, "ACTION3", "ACTION5", NOTE),
+                                    (GP2, "ACTION2", "ACTION4", "short"),
+                                    (GQ, "ACTION4", "ACTION3", "short")):
+        _write(raw, guid, _with_metadata(record(raw, [prefix, *clicks, nxt]), text))
+    pairs = [
+        _pair(0, _moment(GS, 14), _moment(GP1, 14), [["ACTION5"]], offset=0),
+        _pair(1, _moment(GS, 14), _moment(GP2, 14), [["ACTION5"]], offset=1),
+        _pair(2, _moment(GQ, 14), _moment(GP2, 14), [["ACTION4"]], offset=2),
+    ]
+    path = tmp_path / "pairs.json"
+    path.write_text(json.dumps({"format": io.PAIRS_FORMAT, "n_pairs": len(pairs),
+                                "pairs": pairs}), encoding="utf-8")
+    return {"raw": raw, "pairs": path, "out": tmp_path / "out", "rawout": tmp_path / "rawout"}
+
+
+NF, GO = ["NOT_FINISHED", 0], ["GAME_OVER", 0]
+
+
+def test_d7_addition_fields_and_d13_counts(synth13):
+    meta = _run(synth13, "d13")
+    assert meta["exit_reason"] == "completed"
+    rows = _rows(synth13, "d13")
+    assert all(r["verified"] for r in rows.values())
+
+    # witnesses: A shows one edge cell, B the play area, C only the status
+    wa, wb, wc = (rows[i]["witnesses"][0] for i in range(3))
+    assert (wa["first_class"], wa["first_n_positions"], wa["first_n_positions_play"]) == (
+        "edge rows only, one cell", 1, 0)
+    assert wa["first_status"] == [NF, NF]
+    assert (wb["first_class"], wb["first_n_positions"], wb["first_n_positions_play"]) == (
+        "elsewhere", 2, 2)
+    assert (wc["first_class"], wc["first_n_positions"], wc["first_n_positions_play"]) == (
+        "game status differs", 0, 0)
+    assert wc["first_status"] == [NF, GO] and wc["shown"]
+
+    # next actions, per pair
+    na = {(i, m["guid"]): m["next_action"] for i, r in rows.items() for m in r["moments"]}
+    assert (na[0, GS]["class"], na[0, GS]["n_positions_play"]) == (
+        "edge rows only, one cell", 0)
+    assert (na[1, GS]["class"], na[1, GS]["n_positions_play"]) == ("elsewhere", 2)
+    assert (na[0, GP1]["class"], na[0, GP1]["n_positions_play"]) == (
+        "edge rows only, one cell", 0)
+    assert na[1, GP2]["class"] == "game status differs" and na[1, GP2]["status"] == [NF, GO]
+    assert na[1, GP2]["n_positions_play"] == 0
+    assert na[2, GP2]["status"] == [NF, GO]
+    assert na[2, GQ] == {"label": "ACTION3", "class": "none", "n_positions": 0,
+                         "n_shown": None, "status": None, "n_positions_play": None}
+
+    s = _summary(synth13, "d13")
+    four = {"total": 4, "per_game": {GID: 4}, "per_config": {"cfg-std": 4}, "g50t": 0,
+            "other_games": 4}
+    assert s["matched_moments"]["total"] == 6       # S and P2 twice each
+    assert s["matched_steps"] == four and s["runs_with_matched_step"] == four
+    notes = {"steps": 4, "has_notes": 2, "inconsistent": 0}     # S and P1
+    assert s["notes_at_matched_steps"]["per_game"] == {GID: notes}
+    # S: edge cell in A, play area in B -> play_area, not edge_cell_only.
+    # P1: edge cell in its one pair -> edge_cell_only. P2: GAME_OVER in B and C -> ends the
+    # game in one state (no play-area cell). Q: no difference.
+    nxt = {"steps": 4, "with_next_action": 4, "play_area": 1, "ends_game_one_state": 1,
+           "edge_cell_only": 1, "no_difference": 1}
+    assert s["next_action_at_matched_steps"] == {"per_game": {GID: nxt},
+                                                 "g50t": dict.fromkeys(nxt, 0),
+                                                 "other_games": nxt}
+    # only B's episode has a shown witness with a play-area difference
+    assert s["episodes_play_area"] == {"total": 1, "per_game": {GID: 1}, "g50t": 0,
+                                       "other_games": 1}
+    assert s["episodes"]["with_verified_pair"] == 3
+    md = (synth13["out"] / "d13" / "summary.md").read_text(encoding="utf-8")
+    assert "## Distinct matched steps, runs and episodes (D13)" in md
+    assert "Matched steps of verified pairs, each (game, run, s) once: 4" in md
+    assert f"| {GID} | 4 | 4 | 1 | 1 | 1 | 1 |" in md     # the next-action table
+    assert "Every G50T recording in the cache (0), whether or not the pair list has it" in md
+
+
+def _row(game: str, verified: bool, moments: list[dict], witnesses=(), episode=None) -> dict:
+    return {"game_id": game, "verified": verified, "moments": moments,
+            "witnesses": list(witnesses), "episode": episode or [game, "x", 0]}
+
+
+def _m(guid: str, s: int, config: str, has_notes: bool, na: dict | None,
+       n_lines: int = 99, matched: bool = True) -> dict:
+    return {"guid": guid, "s": s, "config": config, "matched_moment": matched,
+            "n_lines": n_lines, "notes": {"has_notes": has_notes}, "next_action": na}
+
+
+def _na(cls: str, play: int | None = None, status=None) -> dict:
+    return {"label": "ACTION1", "class": cls, "n_positions_play": play, "status": status}
+
+
+def test_distinct_counts_by_hand():
+    """D13 on hand-made rows: G50T against other games, configs, notes, every next-action rule."""
+    g, o = V.G50T, "zzzz-1"
+    edge, none = _na("edge rows only, one cell", 0, [NF, NF]), _na("none")
+    rows = [
+        # G50T step (u1, 5) in two verified pairs: notes disagree; edge cell, then play area
+        _row(g, True, [_m("u1", 5, "c1", True, edge), _m("v1", 9, "c1", False, none)],
+             [{"shown": True, "first_n_positions_play": 0}], [g, "u1", 0]),
+        _row(g, True, [_m("u1", 5, "c1", False, _na("elsewhere", 3, [NF, NF])),
+                       _m("w1", 2, "c2", False, _na("game status differs", 0, [NF, GO]))],
+             [{"shown": False, "first_n_positions_play": None},
+              {"shown": True, "first_n_positions_play": 4}], [g, "u1", 1]),
+        # (u1, 7): a second step of run u1; its next action is not asked (last line)
+        _row(g, True, [_m("u1", 7, "c1", False, _na("not asked"), n_lines=8),
+                       _m("v1", 9, "c1", False, none, matched=False)],
+             [{"shown": True, "first_n_positions_play": 2}], [g, "u1", 2]),
+        # an unverified pair: its matched moments and episode are not counted
+        _row(g, False, [_m("x1", 1, "c1", True, edge)],
+             [{"shown": True, "first_n_positions_play": 9}], [g, "x1", 0]),
+        # other game: an engine error in one pair keeps (y1, 3) out of no_difference
+        _row(o, True, [_m("y1", 3, "c2", True, none), _m("z1", 3, "c2", True, edge)],
+             [{"shown": True, "first_n_positions_play": 0}], [o, "y1", 0]),
+        _row(o, True, [_m("y1", 3, "c2", True, _na("engine error"))],
+             [{"shown": True, "first_n_positions_play": 0}], [o, "y1", 1]),
+    ]
+    d = V.distinct_counts(rows)
+    # steps: G50T (u1,5) (v1,9) (w1,2) (u1,7); other (y1,3) (z1,3)
+    assert d["matched_steps"] == {"total": 6, "per_game": {g: 4, o: 2},
+                                  "per_config": {"c1": 3, "c2": 3}, "g50t": 4, "other_games": 2}
+    assert d["runs_with_matched_step"] == {"total": 5, "per_game": {g: 3, o: 2},
+                                           "per_config": {"c1": 2, "c2": 3}, "g50t": 3,
+                                           "other_games": 2}
+    assert d["notes_at_matched_steps"]["per_game"] == {
+        g: {"steps": 4, "has_notes": 0, "inconsistent": 1},
+        o: {"steps": 2, "has_notes": 2, "inconsistent": 0}}
+    assert d["notes_inconsistent_steps"] == [[g, "u1", 5]]
+    assert d["notes_at_matched_steps"]["g50t"] == {"steps": 4, "has_notes": 0,
+                                                   "inconsistent": 1}
+    # G50T: (u1,5) play_area; (v1,9) no_difference; (w1,2) ends; (u1,7) none of them
+    # other: (y1,3) none, then an engine error -> neither; (z1,3) edge_cell_only
+    assert d["next_action_at_matched_steps"]["g50t"] == {
+        "steps": 4, "with_next_action": 3, "play_area": 1, "ends_game_one_state": 1,
+        "edge_cell_only": 0, "no_difference": 1}
+    assert d["next_action_at_matched_steps"]["other_games"] == {
+        "steps": 2, "with_next_action": 2, "play_area": 0, "ends_game_one_state": 0,
+        "edge_cell_only": 1, "no_difference": 0}
+    # episodes: [g,u1,1] (witness 1) and [g,u1,2]; not [g,x1,0] (unverified)
+    assert d["episodes_play_area"] == {"total": 2, "per_game": {g: 2}, "g50t": 2,
+                                       "other_games": 0}
 
 
 def test_rows_hold_no_frames_and_no_reply_text(synth):

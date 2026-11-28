@@ -82,6 +82,8 @@ Each module has its own tests in `arc/realplay/tests/`. The module docstrings ca
 
 The CLI:
 
-    PERSISTGYM_RAW_DIR=<main checkout>/results/raw uv run --group arc-replay python -I -m arc.realplay.verify --run-id <UTC stamp> [--pairs 0-9] [--workers 4] [--allow-dirty]
+    PERSISTGYM_RAW_DIR=<main checkout>/results/raw uv run python -I arc/realplay/verify.py --run-id <UTC stamp> [--pairs 0-9] [--workers 4] [--allow-dirty]
+
+(Corrected 2026-11-28 after the build. The first version gave `python -I -m arc.realplay.verify`. That cannot work, because `-I` drops the working directory from `sys.path` and the project is not installed. The script form adds the repository root itself, as `arc/run_path.py` does.)
 
 `--workers` runs pairs in separate processes (at most 4). Every output must be the same for any worker count.

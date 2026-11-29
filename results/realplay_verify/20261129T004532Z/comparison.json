@@ -1,0 +1,901 @@
+{
+ "n_rows": 127,
+ "n_agree": 109,
+ "n_differ": 18,
+ "n_differ_unexplained": 0,
+ "excluded_pairs": [
+  268,
+  269
+ ],
+ "rows": [
+  {
+   "quantity": "episodes with a difference: bp35",
+   "source": 8,
+   "verified": 8,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: dc22",
+   "source": 4,
+   "verified": 4,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: g50t",
+   "source": 113,
+   "verified": 113,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: re86",
+   "source": 5,
+   "verified": 5,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: sb26",
+   "source": 5,
+   "verified": 4,
+   "agree": false,
+   "note": "not in cache: 1 episode(s); 5 - 1 = 4"
+  },
+  {
+   "quantity": "episodes with a difference: sc25",
+   "source": 7,
+   "verified": 7,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: sp80",
+   "source": 2,
+   "verified": 2,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: su15",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: tn36",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "episodes with a difference: total",
+   "source": 146,
+   "verified": 145,
+   "agree": false,
+   "note": "not in cache: 1 episode(s); 146 - 1 = 145"
+  },
+  {
+   "quantity": "games with a verified difference",
+   "source": 9,
+   "verified": 9,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: bp35",
+   "source": 14,
+   "verified": 14,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: dc22",
+   "source": 7,
+   "verified": 7,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: g50t",
+   "source": 229,
+   "verified": 229,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: re86",
+   "source": 9,
+   "verified": 9,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: sb26",
+   "source": 11,
+   "verified": 9,
+   "agree": false,
+   "note": "not in cache: 2 pair(s); 11 - 2 = 9"
+  },
+  {
+   "quantity": "verified pairs: sc25",
+   "source": 8,
+   "verified": 8,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: sp80",
+   "source": 2,
+   "verified": 2,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: su15",
+   "source": 2,
+   "verified": 2,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "verified pairs: tn36",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: bp35",
+   "source": 21,
+   "verified": 21,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: bp35",
+   "source": 14,
+   "verified": 14,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: dc22",
+   "source": 7,
+   "verified": 7,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: dc22",
+   "source": 7,
+   "verified": 7,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: g50t",
+   "source": 418,
+   "verified": 418,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: g50t",
+   "source": 3,
+   "verified": 3,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: re86",
+   "source": 18,
+   "verified": 18,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: re86",
+   "source": 0,
+   "verified": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: sb26",
+   "source": 16,
+   "verified": 12,
+   "agree": false,
+   "note": "not in cache: the 2 pair(s) not in cache"
+  },
+  {
+   "quantity": "matched moments with notes in context: sb26",
+   "source": 12,
+   "verified": 8,
+   "agree": false,
+   "note": "not in cache: the 2 pair(s) not in cache"
+  },
+  {
+   "quantity": "matched moments: sc25",
+   "source": 10,
+   "verified": 10,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: sc25",
+   "source": 10,
+   "verified": 10,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: sp80",
+   "source": 3,
+   "verified": 3,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: sp80",
+   "source": 0,
+   "verified": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: su15",
+   "source": 3,
+   "verified": 3,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: su15",
+   "source": 3,
+   "verified": 3,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: tn36",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments with notes in context: tn36",
+   "source": 0,
+   "verified": 0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: anthropic-claude-opus-5-high",
+   "source": 72,
+   "verified": 70,
+   "agree": false,
+   "note": "not in cache: the SB26 pairs that pair a hand-downloaded run's moment with this configuration's"
+  },
+  {
+   "quantity": "matched moments: fable-5-2-high (hand download)",
+   "source": 2,
+   "verified": 0,
+   "agree": false,
+   "note": "not in cache: the SB26 pairs that pair a hand-downloaded run's moment with this configuration's"
+  },
+  {
+   "quantity": "matched moments: openai-gpt-6-1-sol-low",
+   "source": 70,
+   "verified": 70,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: openai-gpt-6-1-sol-medium",
+   "source": 105,
+   "verified": 105,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: openai-gpt-6-astra-high",
+   "source": 131,
+   "verified": 131,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "matched moments: openai-gpt-6-astra-low",
+   "source": 117,
+   "verified": 117,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, none: bp35",
+   "source": 21,
+   "verified": 21,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, edge rows only, one cell: dc22",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, none: dc22",
+   "source": 6,
+   "verified": 6,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, edge rows only, one cell: g50t",
+   "source": 207,
+   "verified": 207,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, elsewhere: g50t",
+   "source": 14,
+   "verified": 7,
+   "agree": false,
+   "note": "D7 precedence: the source's 'elsewhere' (14) = verified 'elsewhere' (7) + 'game status differs' (7)"
+  },
+  {
+   "quantity": "next action, game status differs: g50t",
+   "source": 0,
+   "verified": 7,
+   "agree": false,
+   "note": "D7 precedence: the source's 'elsewhere' (14) = verified 'elsewhere' (7) + 'game status differs' (7)"
+  },
+  {
+   "quantity": "next action, none: g50t",
+   "source": 196,
+   "verified": 196,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, not asked: g50t",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, edge rows only, one cell: re86",
+   "source": 6,
+   "verified": 6,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, none: re86",
+   "source": 12,
+   "verified": 12,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, none: sb26",
+   "source": 16,
+   "verified": 12,
+   "agree": false,
+   "note": "not in cache: the 2 pair(s) not in cache"
+  },
+  {
+   "quantity": "next action, none: sc25",
+   "source": 10,
+   "verified": 10,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, edge rows only, one cell: sp80",
+   "source": 3,
+   "verified": 3,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, none: su15",
+   "source": 3,
+   "verified": 3,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "next action, edge rows only, one cell: tn36",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, elsewhere: bp35",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, frame count only: bp35",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, edge rows only, one cell: dc22",
+   "source": 7,
+   "verified": 7,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, edge rows only, one cell: g50t",
+   "source": 119,
+   "verified": 119,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, elsewhere: g50t",
+   "source": 106,
+   "verified": 106,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, game status differs: g50t",
+   "source": 4,
+   "verified": 4,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, edge rows only, one cell: re86",
+   "source": 9,
+   "verified": 9,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, elsewhere: sb26",
+   "source": 11,
+   "verified": 9,
+   "agree": false,
+   "note": "not in cache: the 2 pair(s) not in cache"
+  },
+  {
+   "quantity": "witness, not run: sb26",
+   "source": 0,
+   "verified": 2,
+   "agree": false,
+   "note": "not in cache: the 2 pair(s) not in cache"
+  },
+  {
+   "quantity": "witness, elsewhere: sc25",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, not asked: sc25",
+   "source": 7,
+   "verified": 0,
+   "agree": false,
+   "note": "not classified by the source: its proposed-sequence pairs"
+  },
+  {
+   "quantity": "witness, proposed: elsewhere: sc25",
+   "source": 0,
+   "verified": 7,
+   "agree": false,
+   "note": "not classified by the source: its proposed-sequence pairs"
+  },
+  {
+   "quantity": "witness, edge rows only, one cell: sp80",
+   "source": 2,
+   "verified": 2,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, elsewhere: su15",
+   "source": 2,
+   "verified": 2,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "witness, edge rows only, one cell: tn36",
+   "source": 1,
+   "verified": 1,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held median: anthropic-claude-opus-5-high",
+   "source": 12,
+   "verified": 12.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held p90: anthropic-claude-opus-5-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held max: anthropic-claude-opus-5-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held median: anthropic-claude-opus-5-high",
+   "source": 9,
+   "verified": 9.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held p90: anthropic-claude-opus-5-high",
+   "source": 12,
+   "verified": 12,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held max: anthropic-claude-opus-5-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, calls measured: anthropic-claude-opus-5-high",
+   "source": 10500,
+   "verified": 10500,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context: fable-5-2-high (hand download)",
+   "source": "measured",
+   "verified": "not in cache",
+   "agree": false,
+   "note": "not in cache: this configuration's two runs were downloaded by hand"
+  },
+  {
+   "quantity": "context, frames held median: google-gemini-3-8-flash-high",
+   "source": 13,
+   "verified": 13.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held p90: google-gemini-3-8-flash-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held max: google-gemini-3-8-flash-high",
+   "source": 44,
+   "verified": 39,
+   "agree": false,
+   "note": "the two token fits differ for this configuration (its tokens per frame depend on the frame's content)"
+  },
+  {
+   "quantity": "context, steps held median: google-gemini-3-8-flash-high",
+   "source": 7,
+   "verified": 7.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held p90: google-gemini-3-8-flash-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held max: google-gemini-3-8-flash-high",
+   "source": 37,
+   "verified": 38,
+   "agree": false,
+   "note": "the two token fits differ for this configuration (its tokens per frame depend on the frame's content)"
+  },
+  {
+   "quantity": "context, calls measured: google-gemini-3-8-flash-high",
+   "source": 1631,
+   "verified": 1582,
+   "agree": false,
+   "note": "the two token fits differ for this configuration"
+  },
+  {
+   "quantity": "context, frames held median: openai-gpt-6-1-sol-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held p90: openai-gpt-6-1-sol-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held max: openai-gpt-6-1-sol-low",
+   "source": 39,
+   "verified": 39,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held median: openai-gpt-6-1-sol-low",
+   "source": 12,
+   "verified": 12,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held p90: openai-gpt-6-1-sol-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held max: openai-gpt-6-1-sol-low",
+   "source": 32,
+   "verified": 32,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, calls measured: openai-gpt-6-1-sol-low",
+   "source": 10555,
+   "verified": 10555,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held median: openai-gpt-6-1-sol-medium",
+   "source": 12,
+   "verified": 12,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held p90: openai-gpt-6-1-sol-medium",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held max: openai-gpt-6-1-sol-medium",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held median: openai-gpt-6-1-sol-medium",
+   "source": 10,
+   "verified": 10,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held p90: openai-gpt-6-1-sol-medium",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held max: openai-gpt-6-1-sol-medium",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, calls measured: openai-gpt-6-1-sol-medium",
+   "source": 15797,
+   "verified": 15797,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held median: openai-gpt-6-astra-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held p90: openai-gpt-6-astra-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held max: openai-gpt-6-astra-high",
+   "source": 26,
+   "verified": 26,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held median: openai-gpt-6-astra-high",
+   "source": 8,
+   "verified": 8,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held p90: openai-gpt-6-astra-high",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held max: openai-gpt-6-astra-high",
+   "source": 18,
+   "verified": 18,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, calls measured: openai-gpt-6-astra-high",
+   "source": 14033,
+   "verified": 14033,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held median: openai-gpt-6-astra-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held p90: openai-gpt-6-astra-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, frames held max: openai-gpt-6-astra-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held median: openai-gpt-6-astra-low",
+   "source": 9,
+   "verified": 9,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held p90: openai-gpt-6-astra-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, steps held max: openai-gpt-6-astra-low",
+   "source": 13,
+   "verified": 13,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "context, calls measured: openai-gpt-6-astra-low",
+   "source": 20599,
+   "verified": 20599,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run 9ec9ae2e (anthropic-claude-opus-5-high), frames held median",
+   "source": 7,
+   "verified": 7.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run 9ec9ae2e (anthropic-claude-opus-5-high), steps held median",
+   "source": 1,
+   "verified": 1.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run b47b66b2 (openai-gpt-6-astra-high), frames held median",
+   "source": 7,
+   "verified": 7.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run b47b66b2 (openai-gpt-6-astra-high), steps held median",
+   "source": 1,
+   "verified": 1.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run c322dbc5 (openai-gpt-6-1-sol-low), frames held median",
+   "source": 7,
+   "verified": 7.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run c322dbc5 (openai-gpt-6-1-sol-low), steps held median",
+   "source": 1,
+   "verified": 1.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run e1cf861c (openai-gpt-6-1-sol-medium), frames held median",
+   "source": 7,
+   "verified": 7.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run e1cf861c (openai-gpt-6-1-sol-medium), steps held median",
+   "source": 1,
+   "verified": 1.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run ef83ed9e (openai-gpt-6-astra-low), frames held median",
+   "source": 7,
+   "verified": 7.0,
+   "agree": true,
+   "note": ""
+  },
+  {
+   "quantity": "G50T run ef83ed9e (openai-gpt-6-astra-low), steps held median",
+   "source": 1,
+   "verified": 1.0,
+   "agree": true,
+   "note": ""
+  }
+ ]
+}

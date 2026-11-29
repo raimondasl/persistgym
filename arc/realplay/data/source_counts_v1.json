@@ -1,0 +1,676 @@
+{
+ "format": "realplay-source-counts-v1",
+ "what": "Counts the source analysis committed for the strictest window (Standard harness, action labels included, 13 frames), for comparison only",
+ "category": "standard window identical, actions included, 13 frames",
+ "sources": {
+  "kinds": {
+   "file": "results/step0/natural_kinds_summary.json",
+   "sha256": "419d88f1945356ed70a8f8e72e78563041a2dd04c994082fdc234f5af5a4a578",
+   "commit": "961222093755c52dbcf1a33343d7d638c4d06d2d",
+   "dirty": false,
+   "run_utc": "2026-11-26T06:08:54Z"
+  },
+  "window": {
+   "file": "results/step0/natural_window_summary.json",
+   "sha256": "861434581f2aaabd8d2ea14a6583d1724bdd85f06dada0daec916df7330e734c",
+   "commit": "961222093755c52dbcf1a33343d7d638c4d06d2d",
+   "dirty": false,
+   "run_utc": "2026-11-26T06:08:47Z"
+  },
+  "decisions": {
+   "file": "results/step0/model_decisions_summary.json",
+   "sha256": "e02dcbf4638e6e7c6325d6a6f8ff1951f3721afcbd674eb09e032ff305c490ff",
+   "commit": "88405c042481271c3151ca9fdfe065fbd4a684df",
+   "dirty": false,
+   "run_utc": "2026-11-26T06:12:48Z"
+  },
+  "run_windows": {
+   "file": "results/step0/run_windows.json",
+   "sha256": "e7a8de79db47469cc85020f420ef90cbb2a3775d91ea6c460c3c81c1a3f77c55",
+   "commit": "ea1cf1fca94c3088ac906489c576ca6422c34532",
+   "dirty": false,
+   "run_utc": "2026-11-26T06:18:37Z"
+  },
+  "cells": {
+   "file": "results/plan/difference_cells.json",
+   "sha256": "5af77619a72efd468b40dbb256f7e6bfc4cd6dc9f8ded3f65511b74686b5509e",
+   "commit": "278ae28590ac06f1ca3b78f253ffc57fe600a20a",
+   "dirty": false,
+   "run_utc": "2026-11-26T18:57:58Z"
+  }
+ },
+ "episodes_with_difference_by_game": {
+  "source": "kinds: selected_episodes_with_difference[category][game]",
+  "values": {
+   "ar25": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 5
+   },
+   "bp35": {
+    "added_by_tries": 0,
+    "by_probes": 8,
+    "either": 8,
+    "episodes": 8
+   },
+   "cd82": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 2
+   },
+   "cn04": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 1
+   },
+   "dc22": {
+    "added_by_tries": 0,
+    "by_probes": 4,
+    "either": 4,
+    "episodes": 6
+   },
+   "g50t": {
+    "added_by_tries": 0,
+    "by_probes": 113,
+    "either": 113,
+    "episodes": 119
+   },
+   "ka59": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 16
+   },
+   "lp85": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 1
+   },
+   "ls20": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 101
+   },
+   "m0r0": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 4
+   },
+   "re86": {
+    "added_by_tries": 0,
+    "by_probes": 5,
+    "either": 5,
+    "episodes": 28
+   },
+   "s5i5": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 1
+   },
+   "sb26": {
+    "added_by_tries": 0,
+    "by_probes": 5,
+    "either": 5,
+    "episodes": 34
+   },
+   "sc25": {
+    "added_by_tries": 6,
+    "by_probes": 1,
+    "either": 7,
+    "episodes": 21
+   },
+   "sk48": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 59
+   },
+   "sp80": {
+    "added_by_tries": 0,
+    "by_probes": 2,
+    "either": 2,
+    "episodes": 13
+   },
+   "su15": {
+    "added_by_tries": 0,
+    "by_probes": 1,
+    "either": 1,
+    "episodes": 3
+   },
+   "tn36": {
+    "added_by_tries": 0,
+    "by_probes": 1,
+    "either": 1,
+    "episodes": 8
+   },
+   "total": {
+    "added_by_tries": 6,
+    "by_probes": 140,
+    "either": 146,
+    "episodes": 462
+   },
+   "tr87": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 20
+   },
+   "vc33": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 1
+   },
+   "wa30": {
+    "added_by_tries": 0,
+    "by_probes": 0,
+    "either": 0,
+    "episodes": 11
+   }
+  }
+ },
+ "window_totals": {
+  "source": "window: totals[category]",
+  "values": {
+   "group_pairs": 3219,
+   "episodes": 462,
+   "distinctions": 276,
+   "distinction_episodes": 140,
+   "games_with_distinctions": [
+    "bp35",
+    "dc22",
+    "g50t",
+    "re86",
+    "sb26",
+    "sc25",
+    "sp80",
+    "su15",
+    "tn36"
+   ],
+   "distinction_runs": 35,
+   "distinction_run_pairs": 45
+  }
+ },
+ "matched_moments_by_game": {
+  "source": "decisions: categories[category].games[game]",
+  "values": {
+   "bp35": {
+    "pairs": 14,
+    "lost_moments": 21,
+    "lost_moments_context_measured": 21,
+    "lost_moments_with_notes_in_window": 14,
+    "lost_moment_notes_chars_median": 111,
+    "lost_moment_next_action_tried": 21,
+    "lost_moment_next_action_reveals": 0,
+    "lost_moments_by_config": {
+     "anthropic-claude-opus-5-high": 2,
+     "openai-gpt-6-1-sol-low": 2,
+     "openai-gpt-6-1-sol-medium": 6,
+     "openai-gpt-6-astra-high": 11
+    },
+    "by_found": {
+     "probes": 14
+    }
+   },
+   "dc22": {
+    "pairs": 7,
+    "lost_moments": 7,
+    "lost_moments_context_measured": 7,
+    "lost_moments_with_notes_in_window": 7,
+    "lost_moment_notes_chars_median": 3886,
+    "lost_moment_next_action_tried": 7,
+    "lost_moment_next_action_reveals": 1,
+    "lost_moments_by_config": {
+     "openai-gpt-6-astra-high": 6,
+     "openai-gpt-6-astra-low": 1
+    },
+    "by_found": {
+     "probes": 7
+    }
+   },
+   "g50t": {
+    "pairs": 229,
+    "lost_moments": 418,
+    "lost_moments_context_measured": 417,
+    "lost_moments_with_notes_in_window": 3,
+    "lost_moment_notes_chars_median": 0,
+    "lost_moment_next_action_tried": 417,
+    "lost_moment_next_action_reveals": 221,
+    "lost_moments_by_config": {
+     "anthropic-claude-opus-5-high": 65,
+     "openai-gpt-6-1-sol-low": 66,
+     "openai-gpt-6-1-sol-medium": 90,
+     "openai-gpt-6-astra-high": 85,
+     "openai-gpt-6-astra-low": 112
+    },
+    "by_found": {
+     "probes": 229
+    }
+   },
+   "re86": {
+    "pairs": 9,
+    "lost_moments": 18,
+    "lost_moments_context_measured": 18,
+    "lost_moments_with_notes_in_window": 0,
+    "lost_moment_notes_chars_median": 0,
+    "lost_moment_next_action_tried": 18,
+    "lost_moment_next_action_reveals": 6,
+    "lost_moments_by_config": {
+     "openai-gpt-6-1-sol-medium": 2,
+     "openai-gpt-6-astra-high": 16
+    },
+    "by_found": {
+     "probes": 9
+    }
+   },
+   "sb26": {
+    "pairs": 11,
+    "lost_moments": 16,
+    "lost_moments_context_measured": 16,
+    "lost_moments_with_notes_in_window": 12,
+    "lost_moment_notes_chars_median": 141,
+    "lost_moment_next_action_tried": 16,
+    "lost_moment_next_action_reveals": 0,
+    "lost_moments_by_config": {
+     "anthropic-claude-opus-5-high": 3,
+     "fable-5-2-high (hand download)": 2,
+     "openai-gpt-6-1-sol-medium": 5,
+     "openai-gpt-6-astra-high": 3,
+     "openai-gpt-6-astra-low": 3
+    },
+    "by_found": {
+     "probes": 11
+    }
+   },
+   "sc25": {
+    "pairs": 8,
+    "lost_moments": 10,
+    "lost_moments_context_measured": 10,
+    "lost_moments_with_notes_in_window": 10,
+    "lost_moment_notes_chars_median": 968,
+    "lost_moment_next_action_tried": 10,
+    "lost_moment_next_action_reveals": 0,
+    "lost_moments_by_config": {
+     "openai-gpt-6-astra-high": 10
+    },
+    "by_found": {
+     "probes": 1,
+     "proposed sequence": 7
+    }
+   },
+   "sp80": {
+    "pairs": 2,
+    "lost_moments": 3,
+    "lost_moments_context_measured": 3,
+    "lost_moments_with_notes_in_window": 0,
+    "lost_moment_notes_chars_median": 0,
+    "lost_moment_next_action_tried": 3,
+    "lost_moment_next_action_reveals": 3,
+    "lost_moments_by_config": {
+     "anthropic-claude-opus-5-high": 2,
+     "openai-gpt-6-1-sol-medium": 1
+    },
+    "by_found": {
+     "probes": 2
+    }
+   },
+   "su15": {
+    "pairs": 2,
+    "lost_moments": 3,
+    "lost_moments_context_measured": 3,
+    "lost_moments_with_notes_in_window": 3,
+    "lost_moment_notes_chars_median": 85,
+    "lost_moment_next_action_tried": 3,
+    "lost_moment_next_action_reveals": 0,
+    "lost_moments_by_config": {
+     "openai-gpt-6-1-sol-low": 2,
+     "openai-gpt-6-1-sol-medium": 1
+    },
+    "by_found": {
+     "probes": 2
+    }
+   },
+   "tn36": {
+    "pairs": 1,
+    "lost_moments": 1,
+    "lost_moments_context_measured": 1,
+    "lost_moments_with_notes_in_window": 0,
+    "lost_moment_notes_chars_median": 0,
+    "lost_moment_next_action_tried": 1,
+    "lost_moment_next_action_reveals": 1,
+    "lost_moments_by_config": {
+     "openai-gpt-6-astra-low": 1
+    },
+    "by_found": {
+     "probes": 1
+    }
+   }
+  }
+ },
+ "witness_classes": {
+  "source": "cells: witness",
+  "values": {
+   "all": {
+    "elsewhere": 133,
+    "edge rows only, one cell": 138,
+    "frame count only": 1,
+    "game status differs": 4,
+    "not asked": 7
+   },
+   "bp35": {
+    "elsewhere": 13,
+    "frame count only": 1
+   },
+   "dc22": {
+    "edge rows only, one cell": 7
+   },
+   "g50t": {
+    "elsewhere": 106,
+    "edge rows only, one cell": 119,
+    "game status differs": 4
+   },
+   "other games": {
+    "elsewhere": 27,
+    "frame count only": 1,
+    "not asked": 7
+   },
+   "re86": {
+    "edge rows only, one cell": 9
+   },
+   "s1 games": {
+    "edge rows only, one cell": 138,
+    "elsewhere": 106,
+    "game status differs": 4
+   },
+   "sb26": {
+    "elsewhere": 11
+   },
+   "sc25": {
+    "not asked": 7,
+    "elsewhere": 1
+   },
+   "sp80": {
+    "edge rows only, one cell": 2
+   },
+   "su15": {
+    "elsewhere": 2
+   },
+   "tn36": {
+    "edge rows only, one cell": 1
+   }
+  }
+ },
+ "next_action_classes": {
+  "source": "cells: matched_moment_next_action",
+  "values": {
+   "all": {
+    "none": 264,
+    "edge rows only, one cell": 218,
+    "elsewhere": 14,
+    "not asked": 1
+   },
+   "bp35": {
+    "none": 21
+   },
+   "dc22": {
+    "none": 6,
+    "edge rows only, one cell": 1
+   },
+   "g50t": {
+    "none": 196,
+    "edge rows only, one cell": 207,
+    "elsewhere": 14,
+    "not asked": 1
+   },
+   "other games": {
+    "none": 50
+   },
+   "re86": {
+    "none": 12,
+    "edge rows only, one cell": 6
+   },
+   "s1 games": {
+    "none": 214,
+    "edge rows only, one cell": 218,
+    "elsewhere": 14,
+    "not asked": 1
+   },
+   "sb26": {
+    "none": 16
+   },
+   "sc25": {
+    "none": 10
+   },
+   "sp80": {
+    "edge rows only, one cell": 3
+   },
+   "su15": {
+    "none": 3
+   },
+   "tn36": {
+    "edge rows only, one cell": 1
+   }
+  }
+ },
+ "context_by_config": {
+  "source": "run_windows: configs[config]",
+  "values": {
+   "anthropic-claude-opus-5-high": {
+    "runs": 25,
+    "moments": 10500,
+    "moments_fitting": 10500,
+    "window_frames": {
+     "max": 13,
+     "median": 12,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 13,
+     "median": 9,
+     "min": 1,
+     "p90": 12
+    }
+   },
+   "fable-5-2-high (hand download)": {
+    "runs": 2,
+    "moments": 199,
+    "moments_fitting": 199,
+    "window_frames": {
+     "max": 13,
+     "median": 9,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 13,
+     "median": 3,
+     "min": 1,
+     "p90": 12
+    }
+   },
+   "google-gemini-3-8-flash-high": {
+    "runs": 10,
+    "moments": 1869,
+    "moments_fitting": 1631,
+    "window_frames": {
+     "max": 44,
+     "median": 13,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 37,
+     "median": 7,
+     "min": 1,
+     "p90": 13
+    }
+   },
+   "openai-gpt-6-1-sol-low": {
+    "runs": 25,
+    "moments": 10556,
+    "moments_fitting": 10555,
+    "window_frames": {
+     "max": 39,
+     "median": 13,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 32,
+     "median": 12,
+     "min": 1,
+     "p90": 13
+    }
+   },
+   "openai-gpt-6-1-sol-medium": {
+    "runs": 25,
+    "moments": 15797,
+    "moments_fitting": 15797,
+    "window_frames": {
+     "max": 13,
+     "median": 12,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 13,
+     "median": 10,
+     "min": 1,
+     "p90": 13
+    }
+   },
+   "openai-gpt-6-astra-high": {
+    "runs": 25,
+    "moments": 14034,
+    "moments_fitting": 14033,
+    "window_frames": {
+     "max": 26,
+     "median": 13,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 18,
+     "median": 8,
+     "min": 1,
+     "p90": 13
+    }
+   },
+   "openai-gpt-6-astra-low": {
+    "runs": 25,
+    "moments": 20599,
+    "moments_fitting": 20599,
+    "window_frames": {
+     "max": 13,
+     "median": 13,
+     "min": 1,
+     "p90": 13
+    },
+    "window_steps": {
+     "max": 13,
+     "median": 9,
+     "min": 1,
+     "p90": 13
+    }
+   }
+  }
+ },
+ "context_g50t_standard_runs": {
+  "source": "run_windows: runs[] of g50t, standard",
+  "values": [
+   {
+    "config": "anthropic-claude-opus-5-high",
+    "file": "results/raw/arc_public_recordings/g50t-5849a774/9ec9ae2e-9625-40ce-bfa1-89ac0756c683.ndjson",
+    "steps": 391,
+    "window_frames": {
+     "max": 12,
+     "median": 7,
+     "min": 1,
+     "p90": 9
+    },
+    "window_steps": {
+     "max": 5,
+     "median": 1,
+     "min": 1,
+     "p90": 3
+    }
+   },
+   {
+    "config": "openai-gpt-6-1-sol-low",
+    "file": "results/raw/arc_public_recordings/g50t-5849a774/c322dbc5-0164-41fe-bfce-95af3b741a6e.ndjson",
+    "steps": 391,
+    "window_frames": {
+     "max": 11,
+     "median": 7,
+     "min": 1,
+     "p90": 8
+    },
+    "window_steps": {
+     "max": 5,
+     "median": 1,
+     "min": 1,
+     "p90": 2
+    }
+   },
+   {
+    "config": "openai-gpt-6-1-sol-medium",
+    "file": "results/raw/arc_public_recordings/g50t-5849a774/e1cf861c-ca81-4b0f-8d6c-3b487d6a745e.ndjson",
+    "steps": 391,
+    "window_frames": {
+     "max": 12,
+     "median": 7,
+     "min": 1,
+     "p90": 9
+    },
+    "window_steps": {
+     "max": 6,
+     "median": 1,
+     "min": 1,
+     "p90": 3
+    }
+   },
+   {
+    "config": "openai-gpt-6-astra-high",
+    "file": "results/raw/arc_public_recordings/g50t-5849a774/b47b66b2-7c25-463d-a94e-60847dc4cf65.ndjson",
+    "steps": 391,
+    "window_frames": {
+     "max": 8,
+     "median": 7,
+     "min": 1,
+     "p90": 7
+    },
+    "window_steps": {
+     "max": 2,
+     "median": 1,
+     "min": 1,
+     "p90": 1
+    }
+   },
+   {
+    "config": "openai-gpt-6-astra-low",
+    "file": "results/raw/arc_public_recordings/g50t-5849a774/ef83ed9e-adff-43b7-ab5d-22af643b1b93.ndjson",
+    "steps": 391,
+    "window_frames": {
+     "max": 8,
+     "median": 7,
+     "min": 1,
+     "p90": 7
+    },
+    "window_steps": {
+     "max": 2,
+     "median": 1,
+     "min": 1,
+     "p90": 1
+    }
+   }
+  ]
+ }
+}

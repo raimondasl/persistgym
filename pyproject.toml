@@ -20,6 +20,8 @@ dependencies = [
 
 [tool.uv]
 package = false
+# arc-replay: the ARC engine for arc/realplay (versions as the pinned harness locks them).
+default-groups = ["dev", "arc-replay"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "persistgym", "harnesses", "analysis", "arc", "common"]
@@ -31,6 +33,10 @@ line-length = 100
 extend-exclude = ["arc/upstream"]
 
 [dependency-groups]
+arc-replay = [
+    "arc-agi==0.9.8",
+    "arcengine==0.9.3",
+]
 dev = [
     "pytest>=9.1.1",
     "pytest-xdist>=3.8.0",

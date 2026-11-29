@@ -756,7 +756,8 @@ def main(argv: list[str] | None = None) -> int:
         "sessions": "PERSISTGYM_RAW_DIR/arc_public/sessions/<guid>.json, field " + SCORE_FIELD,
     }
     out = args.out or args.run / "recount.json"
-    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8",
+                   newline="\n")
     print(format_table(result))
     print(f"wrote {out}")
     return 0 if result["all_agree"] else 1

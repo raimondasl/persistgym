@@ -334,8 +334,8 @@ def markdown(f: dict) -> str:
                    f"${pl['central_billed_usd']:.1f} central, ${pl['stops_billed_usd']:.1f} by "
                    f"their stops, guards ${pl['guards_list_usd']:.1f} (list).")]
     rq = f["requery"]
-    lines += ["", "Decision-level re-query (Batch prices, 8k output tokens per call, every step "
-              "priced as one 7-frame window):", ""]
+    lines += ["", ("Decision-level re-query (Batch prices, 8k output tokens per call, every step "
+                   "priced as one 7-frame window):"), ""]
     for name in ("sol_one_step_back", "sol_three_steps_back"):
         r = rq[name]
         lines.append(f"- {name}: the two GPT-6.1 Sol settings' {r['steps']} matched steps "

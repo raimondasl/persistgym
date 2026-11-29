@@ -1,0 +1,92 @@
+{
+  "experiment": "g50t_forecast",
+  "run_id": "20261129T234440Z",
+  "cell_or_config": "R14 draft",
+  "config": {
+    "actions": 150,
+    "runs_per_arm": 3,
+    "clock_s": 43200,
+    "s0nk_block_share": 0.035,
+    "bridge_tokens": 8000,
+    "guard_margin": 1.2,
+    "pilot_actions": 15,
+    "g50t_summary_calls_per_action": 0.5,
+    "requery_prices": {
+      "openai-gpt-6-1-sol": {
+        "list": [
+          2.0,
+          4.0,
+          10.0,
+          15.0
+        ],
+        "batch": [
+          1.0,
+          2.0,
+          5.0,
+          7.5
+        ]
+      },
+      "openai-gpt-6-astra": {
+        "list": [
+          10.0,
+          20.0,
+          50.0,
+          75.0
+        ],
+        "batch": [
+          5.0,
+          10.0,
+          25.0,
+          37.5
+        ]
+      },
+      "anthropic-claude-opus-5": {
+        "list": [
+          5.0,
+          5.0,
+          25.0,
+          25.0
+        ],
+        "batch": [
+          2.5,
+          2.5,
+          12.5,
+          12.5
+        ]
+      }
+    },
+    "requery_output_tokens": 8000,
+    "price_source_date": "2026-11-29"
+  },
+  "model_requested": null,
+  "model_returned": null,
+  "reasoning_effort": null,
+  "reasoning_context_requested": null,
+  "reasoning_context_echoed": null,
+  "template_id": null,
+  "repeat_index": 0,
+  "seeds": {},
+  "started_utc": "2026-11-29T23:44:40+00:00",
+  "finished_utc": "2026-11-29T23:44:40+00:00",
+  "exit_reason": "completed",
+  "tokens": null,
+  "cost_usd": 0.0,
+  "raw_transcript_path": null,
+  "outputs": [
+    "forecast.json",
+    "forecast.md",
+    "meta.json"
+  ],
+  "paid_calls": 0,
+  "config_hash": "6c3f1b8309f620ac630d2e28248d87d72bec97ed36bc995fe6f9a0cc438237f7",
+  "prereg_version": "1.0",
+  "sdk_versions": {
+    "openai": "3.22.1",
+    "anthropic": "1.15.0",
+    "google-genai": null,
+    "arc-agi": "0.9.8",
+    "tiktoken": "0.14.0"
+  },
+  "git_commit": "e49370ad023b9a2844c81c07326363d32ebb24a3",
+  "git_dirty": false
+}

@@ -1,0 +1,915 @@
+{
+  "per_action": {
+    "S0": {
+      "runs": 5,
+      "billed_usd": {
+        "low": 0.11873367397260275,
+        "central": 0.1945832255319149,
+        "high": 0.2282234813084112
+      },
+      "list_usd": {
+        "low": 0.13352762191780823,
+        "central": 0.2033121659574468,
+        "high": 0.23309591121495327
+      },
+      "seconds": {
+        "low": 76.42686849315069,
+        "central": 183.43307627118642,
+        "high": 202.31149532710282
+      },
+      "calls_per_action": 1.0336134453781514,
+      "output_per_call": {
+        "central": 23492.786008230454,
+        "high": 27492.175675675677
+      },
+      "cached_share": 0.08643056831876392
+    },
+    "S1": {
+      "runs": 5,
+      "billed_usd": {
+        "low": 0.06658082608695652,
+        "central": 0.10427988571428572,
+        "high": 0.11253452923076922
+      },
+      "list_usd": {
+        "low": 0.11662782608695653,
+        "central": 0.14674183809523808,
+        "high": 0.15739285057471264
+      },
+      "seconds": {
+        "low": 32.582175572519084,
+        "central": 90.47571904761905,
+        "high": 111.71827076923077
+      },
+      "calls_per_action": 1.2142857142857142,
+      "output_per_call": {
+        "central": 11249.61568627451,
+        "high": 14356.681697612732
+      },
+      "cached_share": 0.5065193756247824
+    },
+    "S2": {
+      "runs": 7,
+      "billed_usd": {
+        "low": 0.07091002040816327,
+        "central": 0.11130832571428573,
+        "high": 0.22972914285714285
+      },
+      "list_usd": {
+        "low": 0.1225075918367347,
+        "central": 0.14519964571428573,
+        "high": 0.2556444285714286
+      },
+      "seconds": {
+        "low": 52.980154285714285,
+        "central": 108.95530593607306,
+        "high": 224.6175357142857
+      },
+      "calls_per_action": 1.167832167832168,
+      "output_per_call": {
+        "central": 14911.79640718563,
+        "high": 26624.342105263157
+      },
+      "cached_share": 0.5272036995167945
+    },
+    "S4": {
+      "runs": 4,
+      "billed_usd": {
+        "low": 0.055178875,
+        "central": 0.08863703606226031,
+        "high": 0.10008665942028985
+      },
+      "list_usd": {
+        "low": 0.10499910714285714,
+        "central": 0.12856142978753343,
+        "high": 0.13700639857651245
+      },
+      "seconds": {
+        "low": 26.696557971014492,
+        "central": 37.93722169729542,
+        "high": 59.014946619217085
+      },
+      "calls_per_action": 1.1672856994782848,
+      "output_per_call": {
+        "central": 4124.135914671788,
+        "high": 6479.121212121212
+      },
+      "cached_share": 0.43190595553182687
+    }
+  },
+  "g50t_rates": {
+    "S0": {
+      "runs": 5,
+      "g50t_estimate": {
+        "calls_per_action": 1.02,
+        "input_tokens_per_action": 89639.76805670389,
+        "central": {
+          "list_usd": 0.15708973252400943,
+          "billed_usd": 0.1518600916584648
+        },
+        "high": {
+          "list_usd": 0.17238739800198738,
+          "billed_usd": 0.16715775713644282
+        }
+      },
+      "billed_usd": {
+        "low": 0.11873367397260275,
+        "central": 0.1945832255319149,
+        "high": 0.2282234813084112
+      },
+      "list_usd": {
+        "low": 0.13352762191780823,
+        "central": 0.2033121659574468,
+        "high": 0.23309591121495327
+      },
+      "seconds": {
+        "low": 76.42686849315069,
+        "central": 183.43307627118642,
+        "high": 202.31149532710282
+      }
+    },
+    "S1": {
+      "runs": 5,
+      "g50t_estimate": {
+        "calls_per_action": 1.5,
+        "input_tokens_per_action": 231705.31386447034,
+        "central": {
+          "list_usd": 0.2370580736336469,
+          "billed_usd": 0.15783789277103322
+        },
+        "high": {
+          "list_usd": 0.2545353199474244,
+          "billed_usd": 0.17531513908481075
+        }
+      },
+      "billed_usd": {
+        "low": 0.06658082608695652,
+        "central": 0.15783789277103322,
+        "high": 0.17531513908481075
+      },
+      "list_usd": {
+        "low": 0.11662782608695653,
+        "central": 0.2370580736336469,
+        "high": 0.2545353199474244
+      },
+      "seconds": {
+        "low": 40.24856982487652,
+        "central": 111.76412352941178,
+        "high": 138.00492271493212
+      }
+    },
+    "S2": {
+      "runs": 7,
+      "g50t_estimate": {
+        "calls_per_action": 1.5,
+        "input_tokens_per_action": 231705.31386447034,
+        "central": {
+          "list_usd": 0.2576578401887719,
+          "billed_usd": 0.17520260858851397
+        },
+        "high": {
+          "list_usd": 0.323540909740458,
+          "billed_usd": 0.2410856781402001
+        }
+      },
+      "billed_usd": {
+        "low": 0.07091002040816327,
+        "central": 0.17520260858851397,
+        "high": 0.2410856781402001
+      },
+      "list_usd": {
+        "low": 0.1225075918367347,
+        "central": 0.2576578401887719,
+        "high": 0.323540909740458
+      },
+      "seconds": {
+        "low": 68.04935984602223,
+        "central": 139.94558756459682,
+        "high": 288.5057569503849
+      }
+    },
+    "S4": {
+      "runs": 4,
+      "g50t_estimate": {
+        "calls_per_action": 1.5,
+        "input_tokens_per_action": 231705.31386447034,
+        "central": {
+          "list_usd": 0.19697724991838156,
+          "billed_usd": 0.12942668905253732
+        },
+        "high": {
+          "list_usd": 0.21022404221653457,
+          "billed_usd": 0.14267348135069033
+        }
+      },
+      "billed_usd": {
+        "low": 0.055178875,
+        "central": 0.12942668905253732,
+        "high": 0.14267348135069033
+      },
+      "list_usd": {
+        "low": 0.10499910714285714,
+        "central": 0.19697724991838156,
+        "high": 0.21022404221653457
+      },
+      "seconds": {
+        "low": 34.30594324458843,
+        "central": 48.75056087072517,
+        "high": 75.83612132693005
+      }
+    },
+    "S0nk": {
+      "runs": 5,
+      "g50t_estimate": {
+        "calls_per_action": 1.02,
+        "input_tokens_per_action": 97799.76805670389,
+        "central": {
+          "list_usd": 0.16320973252400942,
+          "billed_usd": 0.15750403208816505
+        },
+        "high": {
+          "list_usd": 0.17850739800198737,
+          "billed_usd": 0.17280169756614305
+        }
+      },
+      "billed_usd": {
+        "low": 0.12288935256164384,
+        "central": 0.2013936384255319,
+        "high": 0.23621130315420558
+      },
+      "list_usd": {
+        "low": 0.1382010886849315,
+        "central": 0.21042809176595742,
+        "high": 0.2412542681074766
+      },
+      "seconds": {
+        "low": 76.42686849315069,
+        "central": 183.43307627118642,
+        "high": 202.31149532710282
+      }
+    }
+  },
+  "published_g50t": {
+    "standard": {
+      "list_usd": 73.3,
+      "actions": 390,
+      "list_usd_per_action": 0.18794871794871795
+    },
+    "adapter": {
+      "list_usd": 181.49,
+      "actions": 929,
+      "list_usd_per_action": 0.1953606027987083
+    }
+  },
+  "score_level": {
+    "recommended": {
+      "actions": 150,
+      "runs_per_arm": {
+        "S0": 3,
+        "S1": 3,
+        "S4": 1
+      },
+      "arms": [
+        "S0",
+        "S1",
+        "S4"
+      ],
+      "per_arm": {
+        "S0": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1844528538812784,
+            "billed_usd": 17.81005109589041,
+            "list_usd": 20.029143287671236
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 7.643044844632767,
+            "billed_usd": 29.187483829787237,
+            "list_usd": 30.49682489361702
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 8.429645638629284,
+            "billed_usd": 34.23352219626168,
+            "list_usd": 34.96438668224299
+          },
+          "stop_billed_usd": 34.46174567757009,
+          "guard_list_usd": 42.23697911214953
+        },
+        "S1": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.6770237427031882,
+            "billed_usd": 9.987123913043478,
+            "list_usd": 17.49417391304348
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 4.656838480392158,
+            "billed_usd": 23.675683915654982,
+            "list_usd": 35.55871104504703
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 5.750205113122172,
+            "billed_usd": 26.297270862721614,
+            "list_usd": 38.18029799211366
+          },
+          "stop_billed_usd": 26.472586001806423,
+          "guard_list_usd": 46.1217999744733
+        },
+        "S4": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.4294143018578511,
+            "billed_usd": 8.27683125,
+            "list_usd": 15.74986607142857
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 2.0312733696135488,
+            "billed_usd": 19.4140033578806,
+            "list_usd": 29.546587487757233
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1598383886220858,
+            "billed_usd": 21.40102220260355,
+            "list_usd": 31.533606332480186
+          },
+          "stop_billed_usd": 21.54369568395424,
+          "guard_list_usd": 38.09259644963606
+        }
+      },
+      "central_billed_usd": 178.00350659420724,
+      "stops_billed_usd": 204.3466907220838,
+      "guards_list_usd": 303.16893370950453,
+      "rerun_reserve_list_usd": 46.1217999744733,
+      "block_usd": 349.2907336839778,
+      "central_hours_in_sequence": 38.930923344688324
+    },
+    "without_control": {
+      "actions": 150,
+      "runs_per_arm": {
+        "S0": 3,
+        "S1": 3
+      },
+      "arms": [
+        "S0",
+        "S1"
+      ],
+      "per_arm": {
+        "S0": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1844528538812784,
+            "billed_usd": 17.81005109589041,
+            "list_usd": 20.029143287671236
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 7.643044844632767,
+            "billed_usd": 29.187483829787237,
+            "list_usd": 30.49682489361702
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 8.429645638629284,
+            "billed_usd": 34.23352219626168,
+            "list_usd": 34.96438668224299
+          },
+          "stop_billed_usd": 34.46174567757009,
+          "guard_list_usd": 42.23697911214953
+        },
+        "S1": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.6770237427031882,
+            "billed_usd": 9.987123913043478,
+            "list_usd": 17.49417391304348
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 4.656838480392158,
+            "billed_usd": 23.675683915654982,
+            "list_usd": 35.55871104504703
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 5.750205113122172,
+            "billed_usd": 26.297270862721614,
+            "list_usd": 38.18029799211366
+          },
+          "stop_billed_usd": 26.472586001806423,
+          "guard_list_usd": 46.1217999744733
+        }
+      },
+      "central_billed_usd": 158.58950323632666,
+      "stops_billed_usd": 182.80299503812955,
+      "guards_list_usd": 265.07633725986847,
+      "rerun_reserve_list_usd": 46.1217999744733,
+      "block_usd": 311.19813723434174,
+      "central_hours_in_sequence": 36.89964997507477
+    },
+    "control_x3": {
+      "actions": 150,
+      "runs_per_arm": {
+        "S0": 3,
+        "S1": 3,
+        "S4": 3
+      },
+      "arms": [
+        "S0",
+        "S1",
+        "S4"
+      ],
+      "per_arm": {
+        "S0": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1844528538812784,
+            "billed_usd": 17.81005109589041,
+            "list_usd": 20.029143287671236
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 7.643044844632767,
+            "billed_usd": 29.187483829787237,
+            "list_usd": 30.49682489361702
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 8.429645638629284,
+            "billed_usd": 34.23352219626168,
+            "list_usd": 34.96438668224299
+          },
+          "stop_billed_usd": 34.46174567757009,
+          "guard_list_usd": 42.23697911214953
+        },
+        "S1": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.6770237427031882,
+            "billed_usd": 9.987123913043478,
+            "list_usd": 17.49417391304348
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 4.656838480392158,
+            "billed_usd": 23.675683915654982,
+            "list_usd": 35.55871104504703
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 5.750205113122172,
+            "billed_usd": 26.297270862721614,
+            "list_usd": 38.18029799211366
+          },
+          "stop_billed_usd": 26.472586001806423,
+          "guard_list_usd": 46.1217999744733
+        },
+        "S4": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.4294143018578511,
+            "billed_usd": 8.27683125,
+            "list_usd": 15.74986607142857
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 2.0312733696135488,
+            "billed_usd": 19.4140033578806,
+            "list_usd": 29.546587487757233
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1598383886220858,
+            "billed_usd": 21.40102220260355,
+            "list_usd": 31.533606332480186
+          },
+          "stop_billed_usd": 21.54369568395424,
+          "guard_list_usd": 38.09259644963606
+        }
+      },
+      "central_billed_usd": 216.83151330996844,
+      "stops_billed_usd": 247.43408208999227,
+      "guards_list_usd": 379.35412660877665,
+      "rerun_reserve_list_usd": 46.1217999744733,
+      "block_usd": 425.47592658324993,
+      "central_hours_in_sequence": 42.99347008391542
+    },
+    "with_pinned": {
+      "actions": 150,
+      "runs_per_arm": {
+        "S0": 3,
+        "S1": 3,
+        "S4": 1,
+        "S0nk": 3
+      },
+      "arms": [
+        "S0",
+        "S1",
+        "S4",
+        "S0nk"
+      ],
+      "per_arm": {
+        "S0": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1844528538812784,
+            "billed_usd": 17.81005109589041,
+            "list_usd": 20.029143287671236
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 7.643044844632767,
+            "billed_usd": 29.187483829787237,
+            "list_usd": 30.49682489361702
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 8.429645638629284,
+            "billed_usd": 34.23352219626168,
+            "list_usd": 34.96438668224299
+          },
+          "stop_billed_usd": 34.46174567757009,
+          "guard_list_usd": 42.23697911214953
+        },
+        "S1": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.6770237427031882,
+            "billed_usd": 9.987123913043478,
+            "list_usd": 17.49417391304348
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 4.656838480392158,
+            "billed_usd": 23.675683915654982,
+            "list_usd": 35.55871104504703
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 5.750205113122172,
+            "billed_usd": 26.297270862721614,
+            "list_usd": 38.18029799211366
+          },
+          "stop_billed_usd": 26.472586001806423,
+          "guard_list_usd": 46.1217999744733
+        },
+        "S4": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 1.4294143018578511,
+            "billed_usd": 8.27683125,
+            "list_usd": 15.74986607142857
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 2.0312733696135488,
+            "billed_usd": 19.4140033578806,
+            "list_usd": 29.546587487757233
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1598383886220858,
+            "billed_usd": 21.40102220260355,
+            "list_usd": 31.533606332480186
+          },
+          "stop_billed_usd": 21.54369568395424,
+          "guard_list_usd": 38.09259644963606
+        },
+        "S0nk": {
+          "low": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 3.1844528538812784,
+            "billed_usd": 18.433402884246576,
+            "list_usd": 20.730163302739726
+          },
+          "central": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 7.643044844632767,
+            "billed_usd": 30.209045763829785,
+            "list_usd": 31.564213764893612
+          },
+          "high": {
+            "actions": 150,
+            "clock_bound": false,
+            "hours": 8.429645638629284,
+            "billed_usd": 35.43169547313084,
+            "list_usd": 36.18814021612149
+          },
+          "stop_billed_usd": 35.667906776285044,
+          "guard_list_usd": 43.71527338107476
+        }
+      },
+      "central_billed_usd": 268.6306438856966,
+      "stops_billed_usd": 311.35041105093893,
+      "guards_list_usd": 434.3147538527288,
+      "rerun_reserve_list_usd": 46.1217999744733,
+      "block_usd": 480.4365538272021,
+      "central_hours_in_sequence": 61.86005787858662
+    },
+    "level1_budget": {
+      "actions": 390,
+      "runs_per_arm": {
+        "S0": 3,
+        "S1": 3,
+        "S4": 1
+      },
+      "arms": [
+        "S0",
+        "S1",
+        "S4"
+      ],
+      "per_arm": {
+        "S0": {
+          "low": {
+            "actions": 390,
+            "clock_bound": false,
+            "hours": 8.279577420091325,
+            "billed_usd": 46.30613284931507,
+            "list_usd": 52.07577254794521
+          },
+          "central": {
+            "actions": 235,
+            "clock_bound": true,
+            "hours": 11.974103589924669,
+            "billed_usd": 45.727058,
+            "list_usd": 47.778359
+          },
+          "high": {
+            "actions": 213,
+            "clock_bound": true,
+            "hours": 11.970096806853585,
+            "billed_usd": 48.611601518691586,
+            "list_usd": 49.64942908878505
+          },
+          "stop_billed_usd": 89.23538119158877,
+          "guard_list_usd": 109.36860154205607
+        },
+        "S1": {
+          "low": {
+            "actions": 390,
+            "clock_bound": false,
+            "hours": 4.360261731028289,
+            "billed_usd": 25.96652217391304,
+            "list_usd": 45.48485217391305
+          },
+          "central": {
+            "actions": 386,
+            "clock_bound": true,
+            "hours": 11.983597689542485,
+            "billed_usd": 60.925426609618825,
+            "list_usd": 91.5044164225877
+          },
+          "high": {
+            "actions": 313,
+            "clock_bound": true,
+            "hours": 11.998761336048265,
+            "billed_usd": 54.873638533545765,
+            "list_usd": 79.66955514354383
+          },
+          "stop_billed_usd": 68.54821938216101,
+          "guard_list_usd": 119.42797211933153
+        },
+        "S4": {
+          "low": {
+            "actions": 390,
+            "clock_bound": false,
+            "hours": 3.716477184830413,
+            "billed_usd": 21.519761250000002,
+            "list_usd": 40.94965178571428
+          },
+          "central": {
+            "actions": 390,
+            "clock_bound": false,
+            "hours": 5.281310760995226,
+            "billed_usd": 50.47640873048955,
+            "list_usd": 76.82112746816881
+          },
+          "high": {
+            "actions": 390,
+            "clock_bound": false,
+            "hours": 8.215579810417424,
+            "billed_usd": 55.64265772676923,
+            "list_usd": 81.98737646444849
+          },
+          "stop_billed_usd": 55.78533120811992,
+          "guard_list_usd": 98.63712060799801
+        }
+      },
+      "central_billed_usd": 370.43386255934604,
+      "stops_billed_usd": 529.1361329293693,
+      "guards_list_usd": 785.0268415921608,
+      "rerun_reserve_list_usd": 119.42797211933153,
+      "block_usd": 904.4548137114924,
+      "central_hours_in_sequence": 77.15441459939669
+    }
+  },
+  "requery": {
+    "step_tokens": {
+      "source": "results/realplay_verify/20261129T004532Z/summary.json",
+      "per_config": {
+        "anthropic-claude-opus-5-high": 87198.52401343519,
+        "google-gemini-3-8-flash-high": 87882.12554578813,
+        "openai-gpt-6-1-sol-low": 86754.78142797059,
+        "openai-gpt-6-1-sol-medium": 86762.55379424589,
+        "openai-gpt-6-astra-high": 86769.4217971283,
+        "openai-gpt-6-astra-low": 86724.12259119078
+      },
+      "matched_steps_per_config": {
+        "anthropic-claude-opus-5-high": 57,
+        "openai-gpt-6-1-sol-low": 57,
+        "openai-gpt-6-1-sol-medium": 78,
+        "openai-gpt-6-astra-high": 110,
+        "openai-gpt-6-astra-low": 102
+      }
+    },
+    "sol_one_step_back": {
+      "setting": "openai-gpt-6-1-sol",
+      "tier": "batch",
+      "steps": 135,
+      "samples": 5,
+      "window_tokens": 86762.55379424589,
+      "restored_tokens": 173525.10758849178,
+      "usd": 229.69417143334795
+    },
+    "sol_three_steps_back": {
+      "setting": "openai-gpt-6-1-sol",
+      "tier": "batch",
+      "steps": 135,
+      "samples": 5,
+      "window_tokens": 86762.55379424589,
+      "restored_tokens": 347050.21517698356,
+      "usd": 594.5825143000437
+    },
+    "each_setting_own_steps_three_back": {
+      "openai-gpt-6-1-sol": {
+        "setting": "openai-gpt-6-1-sol",
+        "tier": "batch",
+        "steps": 135,
+        "samples": 5,
+        "window_tokens": 86762.55379424589,
+        "restored_tokens": 347050.21517698356,
+        "usd": 594.5825143000437
+      },
+      "openai-gpt-6-astra": {
+        "setting": "openai-gpt-6-astra",
+        "tier": "batch",
+        "steps": 212,
+        "samples": 5,
+        "window_tokens": 86762.55379424589,
+        "restored_tokens": 347050.21517698356,
+        "usd": 4668.573815985529
+      },
+      "anthropic-claude-opus-5": {
+        "setting": "anthropic-claude-opus-5",
+        "tier": "batch",
+        "steps": 57,
+        "samples": 5,
+        "window_tokens": 86762.55379424589,
+        "restored_tokens": 347050.21517698356,
+        "usd": 366.09159789200095
+      }
+    }
+  },
+  "pilots": {
+    "actions": 15,
+    "runs_per_arm": {
+      "S4": 1,
+      "S0": 1,
+      "S1": 1
+    },
+    "arms": [
+      "S4",
+      "S0",
+      "S1"
+    ],
+    "per_arm": {
+      "S4": {
+        "low": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.14294143018578512,
+          "billed_usd": 0.8276831250000001,
+          "list_usd": 1.574986607142857
+        },
+        "central": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.20312733696135485,
+          "billed_usd": 1.9414003357880598,
+          "list_usd": 2.9546587487757234
+        },
+        "high": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.3159838388622086,
+          "billed_usd": 2.140102220260355,
+          "list_usd": 3.1533606332480186
+        },
+        "stop_billed_usd": 2.2827757016110453,
+        "guard_list_usd": 4.036301610557463
+      },
+      "S0": {
+        "low": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.3184452853881279,
+          "billed_usd": 1.7810051095890411,
+          "list_usd": 2.0029143287671234
+        },
+        "central": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.7643044844632767,
+          "billed_usd": 2.9187483829787233,
+          "list_usd": 3.049682489361702
+        },
+        "high": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.8429645638629284,
+          "billed_usd": 3.423352219626168,
+          "list_usd": 3.496438668224299
+        },
+        "stop_billed_usd": 3.651575700934579,
+        "guard_list_usd": 4.475441495327103
+      },
+      "S1": {
+        "low": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.1677023742703188,
+          "billed_usd": 0.9987123913043479,
+          "list_usd": 1.749417391304348
+        },
+        "central": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.46568384803921575,
+          "billed_usd": 2.367568391565498,
+          "list_usd": 3.5558711045047033
+        },
+        "high": {
+          "actions": 15,
+          "clock_bound": false,
+          "hours": 0.5750205113122172,
+          "billed_usd": 2.6297270862721613,
+          "list_usd": 3.818029799211366
+        },
+        "stop_billed_usd": 2.805042225356972,
+        "guard_list_usd": 4.887078142990548
+      }
+    },
+    "central_billed_usd": 7.227717110332281,
+    "stops_billed_usd": 8.739393627902597,
+    "guards_list_usd": 13.398821248875114,
+    "rerun_reserve_list_usd": 4.887078142990548,
+    "block_usd": 18.285899391865662,
+    "central_hours_in_sequence": 1.4331156694638474
+  },
+  "phase_1b": {
+    "cap_usd": 900.0,
+    "spent_usd": 507.9596199999999,
+    "headroom_usd": 392.0403800000001
+  },
+  "gemini_deadline": "2026-12-31"
+}

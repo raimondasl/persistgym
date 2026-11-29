@@ -6,30 +6,44 @@ and date.
 **1. Score-level runs** of this study's own ARC configurations (S0, S1, S2, S4, and a planned
 S0 variant with a pinned block of dropped replies, "S0nk") on G50T with Gemini 3.8 Flash at
 high thinking.
-- Per action, cost and wall-clock time come from the counted ARC path runs: `meta.json`
-  (`cost_usd`, `wall_clock_s`) and `scorecard.json` (`environments[0].runs[0].actions`) under
-  `results/arc_path/`.
-- Per configuration, the low, central and high cases are the minimum, median and maximum over
-  runs. G50T's published Standard and Adapter runs cost about the same per action as the path
-  games' published runs, so the path games stand in for G50T. Those published figures are
-  $73.30 for 390 actions and $181.49 for 929, in `docs/background.md` §4.
-- S0nk is S0 plus a block of at most `S0NK_BLOCK_SHARE` of the input.
-- A run ends at the first of these:
-  - the scope's action limit (`--actions`; level 1's budget is 390, and 150 is the earlier
-    secondary reading of amendment R5);
+- **Path figures.** Per action, cost and wall-clock time come from the ARC path runs:
+  `meta.json` (`cost_usd`, `wall_clock_s`, `tokens`, `n_calls`) and `scorecard.json`
+  (`environments[0].runs[0].actions`) under `results/arc_path/`. Per configuration, the low,
+  central and high cases are the minimum, median and maximum over runs.
+- **G50T-specific token arithmetic** raises any case the path games understate. A G50T step
+  shows 7 frames, about 88k tokens (7 x the Gemini fit's tokens per frame in
+  `results/realplay_verify/<run>/summary.json`).
+  - S0 holds that one step per call, because two such steps pass its 175,000-character cap.
+  - S1, S2 and S4 summarize, or compact, once a call's total passes 175k tokens. After a
+    summary the next call holds one step, and the call after that holds two and trips the
+    trigger. So on G50T a summary call (about two steps of input) comes about every second
+    action: 1.5 calls per action, against about 1.2 on the path games.
+  - The output per call, and the cached share of the input, are the path runs' own (median
+    for the central case, maximum for the high case). The prices are `arc/pricing.py`'s.
+  - Each arm's central and high cost per action is the larger of the path figure and this
+    estimate. Its seconds per action are scaled by G50T's calls per action against the path
+    runs'.
+- **Scopes.** A run ends at the first of these:
+  - the scope's action limit (`--actions`). Level 1's budget is 390, and 150 is the earlier
+    secondary reading of amendment R5;
   - the 12-hour clock;
-  - clearing level 1, if level 1 is the scope.
-- The forecast assumes every run fails, so each run plays all the actions that fit. That is
-  the worst case. A run that clears level 1 early costs less.
-- The block is every run's high cost, plus one action's high cost per run, because the cost
-  guard checks after each step.
+  - clearing level 1.
 
-**2. A decision-level re-query** of the published runs' own model settings at G50T's matched
-steps. Arm A is the recorded one-step window. Arm B adds the dropped steps.
-- Tokens per call: one 7-frame step is about 7 x the fitted tokens per frame
-  (`results/realplay_verify/<run>/summary.json`, `measured_context.configurations[*].fit`).
-- Prices are list and Batch prices with their URLs and the date they were checked
-  (`REQUERY_PRICES`).
+  The forecast assumes that every run uses all the actions that fit. That is the costliest
+  case. A run that clears level 1 early costs less.
+- **The stop and the guard.** The registered ARC cost guard counts list cost with no cache
+  discount (patch 0010), and it checks after each step, so a run can pass its stop by one
+  action. A run's stop is its arm's highest billed cost per action x (actions + 1). Its guard
+  is the same at the highest list cost. The block is the sum of every run's guard plus one S0
+  guard as a reserve for an error re-run (D19).
+
+**2. A decision-level re-query** of the published runs' own model settings at their matched
+steps. The window arm is the recorded one-step window, and the restored arm adds dropped
+steps.
+- Each setting is priced at its own matched steps (`matched_steps.per_config`, all 9 games).
+- Tokens per call: one 7-frame step is about 7 x the fitted tokens per frame.
+- Prices are list and Batch prices, with their URLs and the date they were checked
+  (`REQUERY_PRICES`). Above 272k input tokens, OpenAI charges a higher input and output rate.
 - The output allowance per call is `REQUERY_OUTPUT_TOKENS`.
 
     uv run python -I analysis/g50t_forecast.py [--actions 150] [--runs 3] [--no-write]
@@ -47,6 +61,7 @@ from pathlib import Path
 if __package__ in (None, ""):  # script form under -I: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from arc import pricing
 from common import costs, runmeta
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -54,24 +69,35 @@ CLOCK_S = 12 * 3600
 LEVEL1_BUDGET = 390  # 5 x G50T's level-1 baseline of 78 (the harness's multiplier)
 ARMS = ("S0", "S1", "S2", "S4", "S0nk")
 S0NK_BLOCK_SHARE = 0.035  # a 2-8k-token block on a context of about 165k input tokens
+SUMMARY_ARMS = ("S1", "S2", "S4")  # summarize or compact once a call's total passes 175k
+G50T_FRAMES_PER_STEP = 7
+G50T_SUMMARY_CALLS_PER_ACTION = 0.5
+BRIDGE_TOKENS = 8000  # a summary bridge or a pinned block, at most about this size
+S0_RETRY_CALLS_PER_ACTION = 1.02  # the path S0 runs' calls per action (retries)
 PUBLISHED_G50T = {  # docs/background.md §4, Gemini 3.8 Flash high, public set, list (no cache)
     "standard": {"list_usd": 73.30, "actions": 390},
     "adapter": {"list_usd": 181.49, "actions": 929},
 }
 GEMINI_DEADLINE = "2026-12-31"  # https://aistudio.google.com/docs/pricing, checked 2026-11-29
 REQUERY_OUTPUT_TOKENS = 8000
-REQUERY_PRICES = {  # USD per 1M tokens: input up to 272k, input above 272k, output
+REQUERY_PRICES = {  # USD per 1M tokens: (input, input above 272k, output, output above 272k)
     # https://developers.openai.com/api/docs/pricing and ?latest-pricing=batch, checked 2026-11-29
-    "openai-gpt-6-1-sol": {"list": (2.0, 4.0, 10.0), "batch": (1.0, 2.0, 5.0)},
-    "openai-gpt-6-astra": {"list": (10.0, 20.0, 50.0), "batch": (5.0, 10.0, 25.0)},
+    "openai-gpt-6-1-sol": {"list": (2.0, 4.0, 10.0, 15.0), "batch": (1.0, 2.0, 5.0, 7.5)},
+    "openai-gpt-6-astra": {"list": (10.0, 20.0, 50.0, 75.0), "batch": (5.0, 10.0, 25.0, 37.5)},
     # https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-11-29 (no 272k tier)
-    "anthropic-claude-opus-5": {"list": (5.0, 5.0, 25.0), "batch": (2.5, 2.5, 12.5)},
+    "anthropic-claude-opus-5": {"list": (5.0, 5.0, 25.0, 25.0),
+                                "batch": (2.5, 2.5, 12.5, 12.5)},
+}
+REQUERY_SETTINGS = {  # price key -> the published settings it covers (summary.json config ids)
+    "openai-gpt-6-1-sol": ("openai-gpt-6-1-sol-low", "openai-gpt-6-1-sol-medium"),
+    "openai-gpt-6-astra": ("openai-gpt-6-astra-high", "openai-gpt-6-astra-low"),
+    "anthropic-claude-opus-5": ("anthropic-claude-opus-5-high",),
 }
 LONG_CONTEXT_TOKENS = 272_000
 
 
 def arc_runs(root: Path = REPO_ROOT) -> list[dict]:
-    """Counted and uncounted ARC path runs: configuration, actions, cost and wall clock."""
+    """ARC path runs: configuration, actions, cost, wall clock, calls and token profile."""
     out = []
     for meta_path in sorted((root / "results" / "arc_path").glob("*/meta.json")):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -79,15 +105,20 @@ def arc_runs(root: Path = REPO_ROOT) -> list[dict]:
         actions = card["environments"][0]["runs"][0]["actions"]
         if not actions:
             continue
-        out.append({"run_id": meta["run_id"], "config": meta["cell_or_config"],
-                    "actions": actions, "billed_usd": meta["cost_usd"]["billed_est"],
-                    "list_usd": meta["cost_usd"]["list"],
-                    "wall_s": meta["wall_clock_s"], "exit_reason": meta["exit_reason"]})
+        tokens = meta.get("tokens") or {}
+        calls = meta.get("n_calls") or 0
+        out.append({
+            "run_id": meta["run_id"], "config": meta["cell_or_config"], "actions": actions,
+            "billed_usd": meta["cost_usd"]["billed_est"], "list_usd": meta["cost_usd"]["list"],
+            "wall_s": meta["wall_clock_s"], "exit_reason": meta["exit_reason"], "calls": calls,
+            "output_per_call": tokens.get("output_tokens", 0) / calls if calls else 0.0,
+            "cached_share": (tokens.get("cached_input_tokens", 0) / tokens["input_tokens"]
+                             if tokens.get("input_tokens") else 0.0)})
     return out
 
 
 def per_action(runs: list[dict]) -> dict:
-    """Per configuration: billed $, list $ and seconds per action, as low / central / high."""
+    """Per configuration: cost and seconds per action (low / central / high) and the profile."""
     out = {}
     for config in sorted({r["config"] for r in runs}):
         rs = [r for r in runs if r["config"] == config]
@@ -97,22 +128,65 @@ def per_action(runs: list[dict]) -> dict:
             vals = [r[field] / r["actions"] for r in rs]
             row[key] = {"low": min(vals), "central": statistics.median(vals),
                         "high": max(vals)}
+        row["calls_per_action"] = statistics.median(r["calls"] / r["actions"] for r in rs)
+        row["output_per_call"] = {"central": statistics.median(r["output_per_call"] for r in rs),
+                                  "high": max(r["output_per_call"] for r in rs)}
+        row["cached_share"] = statistics.median(r["cached_share"] for r in rs)
         out[config] = row
     return out
 
 
-def arm_rates(pa: dict) -> dict:
-    rates = {arm: pa[arm] for arm in ("S0", "S1", "S2", "S4") if arm in pa}
+def g50t_estimate(arm: str, row: dict, step_tokens: float) -> dict:
+    """One arm's G50T cost per action and calls per action, by token arithmetic."""
+    p = pricing.price_for("gemini-3.8-flash")
+    if arm in SUMMARY_ARMS:
+        calls = 1 + G50T_SUMMARY_CALLS_PER_ACTION
+        action_in = BRIDGE_TOKENS + 1.5 * step_tokens  # one step, then two
+        summary_in = BRIDGE_TOKENS + 2 * step_tokens
+        inputs = action_in + G50T_SUMMARY_CALLS_PER_ACTION * summary_in
+    else:
+        calls = S0_RETRY_CALLS_PER_ACTION
+        inputs = calls * (step_tokens + (BRIDGE_TOKENS if arm == "S0nk" else 0))
+    cached = row["cached_share"]
+    out = {"calls_per_action": calls, "input_tokens_per_action": inputs}
+    for case in ("central", "high"):
+        output = calls * row["output_per_call"][case]
+        listed = (inputs * p.input + output * p.output) / 1e6
+        billed = (inputs * ((1 - cached) * p.input + cached * p.cached)
+                  + output * p.output) / 1e6
+        out[case] = {"list_usd": listed, "billed_usd": billed}
+    return out
+
+
+def arm_rates(pa: dict, step_tokens: float | None = None) -> dict:
+    """Per arm: the path figures, raised by the G50T estimate where it is higher."""
+    base = {arm: pa[arm] for arm in ("S0", "S1", "S2", "S4") if arm in pa}
     if "S0" in pa:
         s0 = pa["S0"]
-        rates["S0nk"] = {"runs": s0["runs"], "seconds": s0["seconds"],
-                         **{k: {c: v * (1 + S0NK_BLOCK_SHARE) for c, v in s0[k].items()}
-                            for k in ("billed_usd", "list_usd")}}
+        base["S0nk"] = {**s0, **{k: {c: v * (1 + S0NK_BLOCK_SHARE) for c, v in s0[k].items()}
+                                 for k in ("billed_usd", "list_usd")}}
+    if step_tokens is None:
+        return base
+    rates = {}
+    for arm, row in base.items():
+        est = g50t_estimate(arm, row, step_tokens)
+        scale = max(est["calls_per_action"] / row["calls_per_action"], 1.0)
+        rates[arm] = {
+            "runs": row["runs"], "g50t_estimate": est,
+            "billed_usd": {"low": row["billed_usd"]["low"],
+                           "central": max(row["billed_usd"]["central"],
+                                          est["central"]["billed_usd"]),
+                           "high": max(row["billed_usd"]["high"], est["high"]["list_usd"])},
+            "list_usd": {"low": row["list_usd"]["low"],
+                         "central": max(row["list_usd"]["central"], est["central"]["list_usd"]),
+                         "high": max(row["list_usd"]["high"], est["high"]["list_usd"])},
+            "seconds": {c: v * scale for c, v in row["seconds"].items()},
+        }
     return rates
 
 
 def run_forecast(rate: dict, actions: int) -> dict:
-    """One failing run: the actions that fit before the clock, and its cost, per case."""
+    """One run that uses all its actions: what fits before the clock, its cost and its stop."""
     out = {}
     for case in ("low", "central", "high"):
         seconds = rate["seconds"][case]
@@ -121,9 +195,10 @@ def run_forecast(rate: dict, actions: int) -> dict:
                      "hours": played * seconds / 3600,
                      "billed_usd": played * rate["billed_usd"][case],
                      "list_usd": played * rate["list_usd"][case]}
-    # The costliest case per run: the cheapest-time rate lets the most actions fit.
-    worst_actions = min(actions, int(CLOCK_S // rate["seconds"]["low"]))
-    out["stop_billed_usd"] = (worst_actions + 1) * rate["billed_usd"]["high"]
+    # The costliest case per run: the fastest rate lets the most actions fit.
+    most = min(actions, int(CLOCK_S // rate["seconds"]["low"]))
+    out["stop_billed_usd"] = (most + 1) * rate["billed_usd"]["high"]
+    out["guard_list_usd"] = (most + 1) * rate["list_usd"]["high"]
     return out
 
 
@@ -131,28 +206,31 @@ def score_level(rates: dict, actions: int, runs: int | dict, arms: tuple[str, ..
     """A design: `runs` is one count for every arm, or a count per arm."""
     n = runs if isinstance(runs, dict) else {arm: runs for arm in arms}
     per_arm = {arm: run_forecast(rates[arm], actions) for arm in arms}
-    block = sum(n[arm] * per_arm[arm]["stop_billed_usd"] for arm in arms)
-    central = sum(n[arm] * per_arm[arm]["central"]["billed_usd"] for arm in arms)
-    hours = sum(n[arm] * per_arm[arm]["central"]["hours"] for arm in arms)
+    guards = sum(n[arm] * per_arm[arm]["guard_list_usd"] for arm in arms)
+    reserve = per_arm["S0"]["guard_list_usd"] if "S0" in per_arm else 0.0
     return {"actions": actions, "runs_per_arm": n, "arms": list(arms), "per_arm": per_arm,
-            "central_billed_usd": central, "block_billed_usd": block,
-            "central_hours_in_sequence": hours}
+            "central_billed_usd": sum(n[a] * per_arm[a]["central"]["billed_usd"] for a in arms),
+            "stops_billed_usd": sum(n[a] * per_arm[a]["stop_billed_usd"] for a in arms),
+            "guards_list_usd": guards, "rerun_reserve_list_usd": reserve,
+            "block_usd": guards + reserve,
+            "central_hours_in_sequence": sum(n[a] * per_arm[a]["central"]["hours"]
+                                             for a in arms)}
 
 
 def requery(steps: int, samples: int, step_tokens: float, extra_steps: int,
             setting: str, tier: str = "batch") -> dict:
-    """Arm A: the recorded one-step window. Arm B: plus `extra_steps` dropped steps."""
-    p_in, p_in_long, p_out = REQUERY_PRICES[setting][tier]
+    """The window arm: the recorded one-step window. The restored arm: plus `extra_steps`."""
+    p_in, p_in_long, p_out, p_out_long = REQUERY_PRICES[setting][tier]
 
     def call(tokens: float) -> float:
-        rate = p_in_long if tokens > LONG_CONTEXT_TOKENS else p_in
-        return (tokens * rate + REQUERY_OUTPUT_TOKENS * p_out) / 1e6
+        long = tokens > LONG_CONTEXT_TOKENS
+        return (tokens * (p_in_long if long else p_in)
+                + REQUERY_OUTPUT_TOKENS * (p_out_long if long else p_out)) / 1e6
 
-    a_tokens, b_tokens = step_tokens, step_tokens * (1 + extra_steps)
-    per_step = samples * (call(a_tokens) + call(b_tokens))
+    window, restored = step_tokens, step_tokens * (1 + extra_steps)
     return {"setting": setting, "tier": tier, "steps": steps, "samples": samples,
-            "arm_a_tokens": a_tokens, "arm_b_tokens": b_tokens,
-            "usd": steps * per_step}
+            "window_tokens": window, "restored_tokens": restored,
+            "usd": steps * samples * (call(window) + call(restored))}
 
 
 def phase_1b(root: Path = REPO_ROOT) -> dict:
@@ -163,38 +241,48 @@ def phase_1b(root: Path = REPO_ROOT) -> dict:
 
 
 def step_tokens(root: Path = REPO_ROOT) -> dict:
-    """Tokens of one 7-frame step per G50T configuration, from the latest real-play summary."""
+    """Tokens of one 7-frame step per configuration, and matched steps per configuration."""
     runs = sorted((root / "results" / "realplay_verify").glob("*/summary.json"))
     summary = json.loads(runs[-1].read_text(encoding="utf-8"))
     fits = summary["measured_context"]["configurations"]
     return {"source": str(runs[-1].relative_to(root)).replace("\\", "/"),
-            "per_config": {c: 7 * v["fit"]["per_frame"] + v["fit"]["overhead"]
-                           for c, v in fits.items() if v.get("fit")}}
+            "per_config": {c: G50T_FRAMES_PER_STEP * v["fit"]["per_frame"] + v["fit"]["overhead"]
+                           for c, v in fits.items() if v.get("fit")},
+            "matched_steps_per_config": summary["matched_steps"]["per_config"]}
+
+
+def _steps(own: dict, price_key: str) -> int:
+    return sum(own.get(c, 0) for c in REQUERY_SETTINGS[price_key])
 
 
 def forecast(actions: int, runs: int, root: Path = REPO_ROOT) -> dict:
     pa = per_action(arc_runs(root))
-    rates = arm_rates(pa)
     tokens = step_tokens(root)
-    sol_tokens = tokens["per_config"]["openai-gpt-6-1-sol-medium"]
+    rates = arm_rates(pa, tokens["per_config"]["google-gemini-3-8-flash-high"])
+    sol = tokens["per_config"]["openai-gpt-6-1-sol-medium"]
+    own = tokens["matched_steps_per_config"]
+    recommended = {"S0": runs, "S1": runs, "S4": 1}
     return {
         "per_action": pa,
+        "g50t_rates": rates,
         "published_g50t": {k: {**v, "list_usd_per_action": v["list_usd"] / v["actions"]}
                            for k, v in PUBLISHED_G50T.items()},
         "score_level": {
-            "recommended": score_level(rates, actions, {"S0": runs, "S1": runs, "S4": 1},
-                                       ("S0", "S1", "S4")),
-            "minimal": score_level(rates, actions, runs, ("S0", "S1")),
-            "with_control": score_level(rates, actions, runs, ("S0", "S1", "S4")),
-            "with_pinned": score_level(rates, actions, runs, ("S0", "S1", "S0nk")),
-            "level1_budget": score_level(rates, LEVEL1_BUDGET, runs, ("S0", "S1")),
+            "recommended": score_level(rates, actions, recommended, ("S0", "S1", "S4")),
+            "without_control": score_level(rates, actions, runs, ("S0", "S1")),
+            "control_x3": score_level(rates, actions, runs, ("S0", "S1", "S4")),
+            "with_pinned": score_level(rates, actions, {**recommended, "S0nk": runs},
+                                       ("S0", "S1", "S4", "S0nk")),
+            "level1_budget": score_level(rates, LEVEL1_BUDGET, recommended, ("S0", "S1", "S4")),
         },
         "requery": {
             "step_tokens": tokens,
-            "sol_one_step_back": requery(135, 5, sol_tokens, 1, "openai-gpt-6-1-sol"),
-            "sol_three_steps_back": requery(135, 5, sol_tokens, 3, "openai-gpt-6-1-sol"),
-            "all_g50t_settings_three_steps_back": {
-                s: requery(336, 5, sol_tokens, 3, s) for s in REQUERY_PRICES},
+            "sol_one_step_back": requery(_steps(own, "openai-gpt-6-1-sol"), 5, sol, 1,
+                                         "openai-gpt-6-1-sol"),
+            "sol_three_steps_back": requery(_steps(own, "openai-gpt-6-1-sol"), 5, sol, 3,
+                                            "openai-gpt-6-1-sol"),
+            "each_setting_own_steps_three_back": {
+                s: requery(_steps(own, s), 5, sol, 3, s) for s in REQUERY_PRICES},
         },
         "phase_1b": phase_1b(root),
         "gemini_deadline": GEMINI_DEADLINE,
@@ -204,20 +292,30 @@ def forecast(actions: int, runs: int, root: Path = REPO_ROOT) -> dict:
 def markdown(f: dict) -> str:
     lines = ["# G50T causal test: cost and time forecast ($0)", "",
              "Per action, from this study's ARC path runs (low / central / high over runs):", "",
-             "| Config | Runs | Billed $/action | Seconds/action |", "|---|---:|---|---|"]
+             "| Config | Runs | Billed $/action | Seconds/action | Calls/action |",
+             "|---|---:|---|---|---:|"]
     for c, r in f["per_action"].items():
         b, s = r["billed_usd"], r["seconds"]
         lines.append(f"| {c} | {r['runs']} | {b['low']:.3f} / {b['central']:.3f} / "
-                     f"{b['high']:.3f} | {s['low']:.0f} / {s['central']:.0f} / {s['high']:.0f} |")
-    lines += ["", "Score-level designs (every run assumed to fail, 12-hour clock):", "",
-              ("| Design | Runs per arm | Actions | Central billed $ | Block (stops) $ | "
-               "Central hours in sequence |"),
-              "|---|---|---:|---:|---:|---:|"]
+                     f"{b['high']:.3f} | {s['low']:.0f} / {s['central']:.0f} / "
+                     f"{s['high']:.0f} | {r['calls_per_action']:.2f} |")
+    lines += ["", "G50T rates per arm (path figures raised by the G50T token arithmetic):", "",
+              ("| Arm | Billed $/action (central / high) | List $/action high | "
+               "Seconds/action central |"), "|---|---|---:|---:|"]
+    for a, r in f["g50t_rates"].items():
+        lines.append(f"| {a} | {r['billed_usd']['central']:.3f} / {r['billed_usd']['high']:.3f}"
+                     f" | {r['list_usd']['high']:.3f} | {r['seconds']['central']:.0f} |")
+    lines += ["", "Score-level designs (every run uses all the actions that fit, 12-hour clock):",
+              "",
+              ("| Design | Runs per arm | Actions | Central billed $ | Stops billed $ | "
+               "Block (guards + re-run reserve) $ | Central hours in sequence |"),
+              "|---|---|---:|---:|---:|---:|---:|"]
     for name, d in f["score_level"].items():
         n = ", ".join(f"{a} x{d['runs_per_arm'][a]}" for a in d["arms"])
         lines.append(f"| {name} | {n} | {d['actions']} | {d['central_billed_usd']:.0f} | "
-                     f"{d['block_billed_usd']:.0f} | {d['central_hours_in_sequence']:.0f} |")
-    lines += ["", "Actions that fit before the clock, central case, at each scope:", ""]
+                     f"{d['stops_billed_usd']:.0f} | {d['block_usd']:.0f} | "
+                     f"{d['central_hours_in_sequence']:.0f} |")
+    lines += ["", "Actions that fit before the clock, central case:", ""]
     for name, d in f["score_level"].items():
         fits = ", ".join(f"{a} {v['central']['actions']}"
                          + (" (clock)" if v["central"]["clock_bound"] else "")
@@ -228,11 +326,14 @@ def markdown(f: dict) -> str:
     for name in ("sol_one_step_back", "sol_three_steps_back"):
         r = rq[name]
         lines.append(f"- {name}: the two GPT-6.1 Sol settings' {r['steps']} matched steps "
-                     f"(all 9 games) x {r['samples']} samples, arm B "
-                     f"{r['arm_b_tokens'] / 1000:.0f}k tokens: ${r['usd']:.0f}")
-    for s, r in rq["all_g50t_settings_three_steps_back"].items():
-        lines.append(f"- 336 steps (G50T's count) at {s}'s price, three steps back: "
+                     f"(all 9 games) x {r['samples']} samples, restored arm "
+                     f"{r['restored_tokens'] / 1000:.0f}k tokens: ${r['usd']:.0f}")
+    total = 0.0
+    for s, r in rq["each_setting_own_steps_three_back"].items():
+        total += r["usd"]
+        lines.append(f"- {s}, its own {r['steps']} matched steps, three steps back: "
                      f"${r['usd']:.0f}")
+    lines.append(f"- all three, each at its own steps: ${total:.0f}")
     p = f["phase_1b"]
     lines += ["", (f"Phase 1b: ${p['spent_usd']:.2f} spent of ${p['cap_usd']:.0f}, headroom "
                    f"${p['headroom_usd']:.2f}. Gemini runs must finish before "
@@ -261,7 +362,9 @@ def main(argv: list[str] | None = None) -> int:
         out, git=runmeta.git_state(), experiment="g50t_forecast", run_id=run_id,
         cell_or_config="R14 draft",
         config={"actions": a.actions, "runs_per_arm": a.runs, "clock_s": CLOCK_S,
-                "s0nk_block_share": S0NK_BLOCK_SHARE, "requery_prices": REQUERY_PRICES,
+                "s0nk_block_share": S0NK_BLOCK_SHARE, "bridge_tokens": BRIDGE_TOKENS,
+                "g50t_summary_calls_per_action": G50T_SUMMARY_CALLS_PER_ACTION,
+                "requery_prices": REQUERY_PRICES,
                 "requery_output_tokens": REQUERY_OUTPUT_TOKENS,
                 "price_source_date": "2026-11-29"},
         model_requested=None, model_returned=None, reasoning_effort=None,

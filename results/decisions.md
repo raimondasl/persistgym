@@ -2333,6 +2333,6 @@ The counts:
   - `arc/realplay`, with its pair list;
   - the run `results/realplay_verify/20261129T004532Z/`.
 - **The tag itself.** The repository's only tag today is `preprint-v1`. No tag is made here.
-- **The private copy.** The list's private copy of the exact sentences, `drafts/preprint/v2_changes.md` §5, still says "at or after 0969c29". This entry replaces that line.
+- **The private copy.** The list's private copy of the exact sentences, `drafts/preprint/v2_changes.md` §5, was updated the same day to say the same.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the change. It adds no spending approval. The pull request is $0.

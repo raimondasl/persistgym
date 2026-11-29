@@ -2256,7 +2256,7 @@ On the 2 not-recoverable far cells, R9's W-n-0 (2026-10-24) had 2.0% and 4.5% on
 - **The tests:** 199 pass, and 1 is skipped (a check that needs no cache).
 - **The engine:** arc-agi 0.9.8 and arcengine 0.9.3, the versions the pinned harness locks, now a default dependency group (`arc-replay`).
 
-**The run** (`results/realplay_verify/20261129T002653Z/`, commit b847e29, clean tree, 10 minutes on 4 workers, no network, definitions `realplay-spec-2026-11-29.3`).
+**The run** (`results/realplay_verify/20261129T004532Z/`, commit 619566b, clean tree, 10 minutes on 4 workers, no network, definitions `realplay-spec-2026-11-29.3`).
 - It replays both moments of each pair offline from this repository's own cached recordings and game files, and checks every frame against the recording.
 - It rebuilds each moment's Standard window from the pinned harness's rules. A step shows at most 7 frames (`agent.py:344-354`). The window is the newest whole steps that total at most 13 shown frames, since the harness drops whole steps from the oldest (`agent.py:1105-1124`).
 - It applies each listed witness, and the run's next action, to both states.

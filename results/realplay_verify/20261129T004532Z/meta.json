@@ -1,9 +1,9 @@
 {
   "experiment": "realplay_verify",
-  "run_id": "20261129T002653Z",
+  "run_id": "20261129T004532Z",
   "definitions_version": "realplay-spec-2026-11-29.3",
   "prereg_version": "1.0",
-  "git_commit": "b847e29ee0ae0f460b98838c8b55acec1a667453",
+  "git_commit": "619566b4234d19f96a1eeab748f1da61d15a89a2",
   "git_dirty": false,
   "allow_dirty": false,
   "versions": {
@@ -26,7 +26,7 @@
     "io.py": "116467463a768b42d08b226f8b006ccfeadf5459351c1d5b925e878a3cb963f9",
     "netguard.py": "77366328da1473aa2fc4720a2aed386cbbf0250ea7b29bbcc3711bc2441fe0cf",
     "observe.py": "10a3c4666d11e6ae76253640dcd4241f76a386944b7217095a2d8ff7b4ea4a01",
-    "recount.py": "0e4c6050b1c0278a053272bf0f24800e454c1e3979bfffdb23f0fb2f3ad033d7",
+    "recount.py": "546a2decae77e0f4bb5cea80ac1b559fa4b14ad16c02f795944bc275bea0d455",
     "replay.py": "379f9fc2045164fa3d7ae0859a15da63812a02f5e22029b4f37c2e474b702884",
     "sessions.py": "5f38ac1514830a150c7165a9c43b67d25e1fec6922b16447154aa9b343a183e1",
     "source_counts.py": "bd5454edae1ddc2c398184c396fa009bd664a17826b29a73cac3fedcbec9716e",
@@ -459,23 +459,23 @@
     "during_pairs": 0
   },
   "timing_s": {
-    "context_d10": 72.6,
-    "hash_inputs": 8.6,
-    "pairs_total": 1769.2,
-    "per_pair_median": 4.94,
-    "per_pair_max": 83.77,
-    "wall": 591.6
+    "context_d10": 75.5,
+    "hash_inputs": 8.8,
+    "pairs_total": 1810.5,
+    "per_pair_median": 4.9,
+    "per_pair_max": 83.19,
+    "wall": 609.1
   },
-  "raw_rows": "results/raw/realplay_verify/20261129T002653Z/per_pair.jsonl",
-  "started_utc": "2026-11-29T00:27:04+00:00",
-  "finished_utc": "2026-11-29T00:36:56+00:00",
+  "raw_rows": "results/raw/realplay_verify/20261129T004532Z/per_pair.jsonl",
+  "started_utc": "2026-11-29T00:45:34+00:00",
+  "finished_utc": "2026-11-29T00:55:43+00:00",
   "exit_reason": "completed",
   "n_invocations": 1,
   "invocations": [
     {
-      "started_utc": "2026-11-29T00:27:04+00:00",
-      "finished_utc": "2026-11-29T00:36:56+00:00",
-      "git_commit": "b847e29ee0ae0f460b98838c8b55acec1a667453",
+      "started_utc": "2026-11-29T00:45:34+00:00",
+      "finished_utc": "2026-11-29T00:55:43+00:00",
+      "git_commit": "619566b4234d19f96a1eeab748f1da61d15a89a2",
       "git_dirty": false,
       "git_dirty_paths": 0,
       "allow_dirty": false,

@@ -59,7 +59,7 @@ def test_run_forecast_clock_bound_stop_and_guard():
     # the stop and the guard: the most actions that fit (fastest rate) plus one, at the highest
     # billed and list cost per action
     assert f["stop_billed_usd"] == pytest.approx(391 * 0.3)
-    assert f["guard_list_usd"] == pytest.approx(391 * 0.4)
+    assert f["guard_list_usd"] == pytest.approx(gf.GUARD_MARGIN * 391 * 0.4)
     f150 = gf.run_forecast(RATE, 150)
     assert not f150["low"]["clock_bound"] and not f150["central"]["clock_bound"]
     # at 300 s per action, 150 actions take 45,000 s, past the 43,200 s clock: 144 fit
@@ -68,12 +68,15 @@ def test_run_forecast_clock_bound_stop_and_guard():
 
 def test_score_level_sums_runs_arms_and_the_reserve():
     fast = {**RATE, "seconds": {"low": 10.0, "central": 10.0, "high": 10.0}}
-    d = gf.score_level({"S0": fast, "S1": fast}, 100, 3, ("S0", "S1"))
+    dear = {**fast, "list_usd": {"low": 0.1, "central": 0.25, "high": 0.5}}
+    d = gf.score_level({"S0": fast, "S1": dear}, 100, 3, ("S0", "S1"))
+    m = gf.GUARD_MARGIN
     assert d["central_billed_usd"] == pytest.approx(2 * 3 * 100 * 0.2)
     assert d["stops_billed_usd"] == pytest.approx(2 * 3 * 101 * 0.3)
-    assert d["guards_list_usd"] == pytest.approx(2 * 3 * 101 * 0.4)
-    assert d["rerun_reserve_list_usd"] == pytest.approx(101 * 0.4)
-    assert d["block_usd"] == pytest.approx(7 * 101 * 0.4)
+    assert d["guards_list_usd"] == pytest.approx(3 * m * 101 * 0.4 + 3 * m * 101 * 0.5)
+    # the reserve is the largest arm guard (here S1's), for one re-run of any arm
+    assert d["rerun_reserve_list_usd"] == pytest.approx(m * 101 * 0.5)
+    assert d["block_usd"] == pytest.approx(d["guards_list_usd"] + m * 101 * 0.5)
     assert d["central_hours_in_sequence"] == pytest.approx(2 * 3 * 100 * 10 / 3600)
     per = gf.score_level({"S0": fast, "S1": fast}, 100, {"S0": 3, "S1": 1}, ("S0", "S1"))
     assert per["runs_per_arm"] == {"S0": 3, "S1": 1}
@@ -152,6 +155,11 @@ def test_forecast_on_the_committed_records():
     for arm in ("S0", "S1", "S4"):
         assert (f["g50t_rates"][arm]["billed_usd"]["central"]
                 >= f["per_action"][arm]["billed_usd"]["central"])
+        # billed stays billed: the high billed case never exceeds the high list case
+        assert (f["g50t_rates"][arm]["billed_usd"]["high"]
+                <= f["g50t_rates"][arm]["list_usd"]["high"] + 1e-12)
+    assert f["pilots"]["actions"] == gf.PILOT_ACTIONS < 17
+    assert f["pilots"]["arms"] == list(gf.PILOT_ARMS)
     assert f["phase_1b"]["cap_usd"] == 900.0
     assert 0 < f["phase_1b"]["headroom_usd"] < 900
     assert gf.markdown(f).startswith("# G50T causal test")

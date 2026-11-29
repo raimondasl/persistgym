@@ -34,8 +34,12 @@ high thinking.
 - **The stop and the guard.** The registered ARC cost guard counts list cost with no cache
   discount (patch 0010), and it checks after each step, so a run can pass its stop by one
   action. A run's stop is its arm's highest billed cost per action x (actions + 1). Its guard
-  is the same at the highest list cost. The block is the sum of every run's guard plus one S0
-  guard as a reserve for an error re-run (D19).
+  is `GUARD_MARGIN` x the same at the highest list cost, so a run near its costliest case is
+  not cut short. The block is the sum of every run's guard, plus the largest guard as a
+  reserve for one error re-run (D19).
+- **Pilots** play `PILOT_ACTIONS` actions per arm, fewer than the shortest level-1 solution
+  (17, found by option C's scratch probe), so no pilot can clear level 1. They are costed by
+  the same rules.
 
 **2. A decision-level re-query** of the published runs' own model settings at their matched
 steps. The window arm is the recorded one-step window, and the restored arm adds dropped
@@ -74,6 +78,9 @@ G50T_FRAMES_PER_STEP = 7
 G50T_SUMMARY_CALLS_PER_ACTION = 0.5
 BRIDGE_TOKENS = 8000  # a summary bridge or a pinned block, at most about this size
 S0_RETRY_CALLS_PER_ACTION = 1.02  # the path S0 runs' calls per action (retries)
+GUARD_MARGIN = 1.2  # a run's guard sits 20% above its costliest case
+PILOT_ACTIONS = 15  # below the 17-action shortest level-1 solution, so a pilot cannot clear
+PILOT_ARMS = ("S4", "S0", "S1")
 PUBLISHED_G50T = {  # docs/background.md §4, Gemini 3.8 Flash high, public set, list (no cache)
     "standard": {"list_usd": 73.30, "actions": 390},
     "adapter": {"list_usd": 181.49, "actions": 929},
@@ -176,7 +183,7 @@ def arm_rates(pa: dict, step_tokens: float | None = None) -> dict:
             "billed_usd": {"low": row["billed_usd"]["low"],
                            "central": max(row["billed_usd"]["central"],
                                           est["central"]["billed_usd"]),
-                           "high": max(row["billed_usd"]["high"], est["high"]["list_usd"])},
+                           "high": max(row["billed_usd"]["high"], est["high"]["billed_usd"])},
             "list_usd": {"low": row["list_usd"]["low"],
                          "central": max(row["list_usd"]["central"], est["central"]["list_usd"]),
                          "high": max(row["list_usd"]["high"], est["high"]["list_usd"])},
@@ -198,7 +205,7 @@ def run_forecast(rate: dict, actions: int) -> dict:
     # The costliest case per run: the fastest rate lets the most actions fit.
     most = min(actions, int(CLOCK_S // rate["seconds"]["low"]))
     out["stop_billed_usd"] = (most + 1) * rate["billed_usd"]["high"]
-    out["guard_list_usd"] = (most + 1) * rate["list_usd"]["high"]
+    out["guard_list_usd"] = GUARD_MARGIN * (most + 1) * rate["list_usd"]["high"]
     return out
 
 
@@ -207,7 +214,7 @@ def score_level(rates: dict, actions: int, runs: int | dict, arms: tuple[str, ..
     n = runs if isinstance(runs, dict) else {arm: runs for arm in arms}
     per_arm = {arm: run_forecast(rates[arm], actions) for arm in arms}
     guards = sum(n[arm] * per_arm[arm]["guard_list_usd"] for arm in arms)
-    reserve = per_arm["S0"]["guard_list_usd"] if "S0" in per_arm else 0.0
+    reserve = max(per_arm[arm]["guard_list_usd"] for arm in arms)  # one re-run, any arm
     return {"actions": actions, "runs_per_arm": n, "arms": list(arms), "per_arm": per_arm,
             "central_billed_usd": sum(n[a] * per_arm[a]["central"]["billed_usd"] for a in arms),
             "stops_billed_usd": sum(n[a] * per_arm[a]["stop_billed_usd"] for a in arms),
@@ -284,6 +291,7 @@ def forecast(actions: int, runs: int, root: Path = REPO_ROOT) -> dict:
             "each_setting_own_steps_three_back": {
                 s: requery(_steps(own, s), 5, sol, 3, s) for s in REQUERY_PRICES},
         },
+        "pilots": score_level(rates, PILOT_ACTIONS, 1, PILOT_ARMS),
         "phase_1b": phase_1b(root),
         "gemini_deadline": GEMINI_DEADLINE,
     }
@@ -321,8 +329,13 @@ def markdown(f: dict) -> str:
                          + (" (clock)" if v["central"]["clock_bound"] else "")
                          for a, v in d["per_arm"].items())
         lines.append(f"- {name}: {fits}")
+    pl = f["pilots"]
+    lines += ["", (f"Pilots ({pl['actions']} actions each, {', '.join(pl['arms'])}): "
+                   f"${pl['central_billed_usd']:.1f} central, ${pl['stops_billed_usd']:.1f} by "
+                   f"their stops, guards ${pl['guards_list_usd']:.1f} (list).")]
     rq = f["requery"]
-    lines += ["", "Decision-level re-query (Batch prices, 8k output tokens per call):", ""]
+    lines += ["", "Decision-level re-query (Batch prices, 8k output tokens per call, every step "
+              "priced as one 7-frame window):", ""]
     for name in ("sol_one_step_back", "sol_three_steps_back"):
         r = rq[name]
         lines.append(f"- {name}: the two GPT-6.1 Sol settings' {r['steps']} matched steps "
@@ -363,6 +376,7 @@ def main(argv: list[str] | None = None) -> int:
         cell_or_config="R14 draft",
         config={"actions": a.actions, "runs_per_arm": a.runs, "clock_s": CLOCK_S,
                 "s0nk_block_share": S0NK_BLOCK_SHARE, "bridge_tokens": BRIDGE_TOKENS,
+                "guard_margin": GUARD_MARGIN, "pilot_actions": PILOT_ACTIONS,
                 "g50t_summary_calls_per_action": G50T_SUMMARY_CALLS_PER_ACTION,
                 "requery_prices": REQUERY_PRICES,
                 "requery_output_tokens": REQUERY_OUTPUT_TOKENS,

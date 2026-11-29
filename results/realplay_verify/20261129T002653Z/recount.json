@@ -1,0 +1,4873 @@
+{
+  "format": "realplay-recount-v3",
+  "definitions_version": "realplay-spec-2026-11-29.3",
+  "g50t_summary_rows_not_recounted": [],
+  "n_values": 420,
+  "n_agree": 420,
+  "n_disagree": 0,
+  "n_missing": 0,
+  "row_checks_failed": [],
+  "all_agree": true,
+  "values": {
+    "pairs/overall/listed": 283,
+    "pairs/overall/in_cache": 281,
+    "pairs/overall/replayed_exactly": 281,
+    "pairs/overall/counted": 281,
+    "pairs/overall/shown": 281,
+    "pairs/overall/verified": 281,
+    "pairs/per_game/bp35-0a0ad940/listed": 14,
+    "pairs/per_game/bp35-0a0ad940/in_cache": 14,
+    "pairs/per_game/bp35-0a0ad940/replayed_exactly": 14,
+    "pairs/per_game/bp35-0a0ad940/counted": 14,
+    "pairs/per_game/bp35-0a0ad940/shown": 14,
+    "pairs/per_game/bp35-0a0ad940/verified": 14,
+    "pairs/per_game/dc22-fdcac232/listed": 7,
+    "pairs/per_game/dc22-fdcac232/in_cache": 7,
+    "pairs/per_game/dc22-fdcac232/replayed_exactly": 7,
+    "pairs/per_game/dc22-fdcac232/counted": 7,
+    "pairs/per_game/dc22-fdcac232/shown": 7,
+    "pairs/per_game/dc22-fdcac232/verified": 7,
+    "pairs/per_game/g50t-5849a774/listed": 229,
+    "pairs/per_game/g50t-5849a774/in_cache": 229,
+    "pairs/per_game/g50t-5849a774/replayed_exactly": 229,
+    "pairs/per_game/g50t-5849a774/counted": 229,
+    "pairs/per_game/g50t-5849a774/shown": 229,
+    "pairs/per_game/g50t-5849a774/verified": 229,
+    "pairs/per_game/re86-8af5384d/listed": 9,
+    "pairs/per_game/re86-8af5384d/in_cache": 9,
+    "pairs/per_game/re86-8af5384d/replayed_exactly": 9,
+    "pairs/per_game/re86-8af5384d/counted": 9,
+    "pairs/per_game/re86-8af5384d/shown": 9,
+    "pairs/per_game/re86-8af5384d/verified": 9,
+    "pairs/per_game/sb26-7fbdac44/listed": 11,
+    "pairs/per_game/sb26-7fbdac44/in_cache": 9,
+    "pairs/per_game/sb26-7fbdac44/replayed_exactly": 9,
+    "pairs/per_game/sb26-7fbdac44/counted": 9,
+    "pairs/per_game/sb26-7fbdac44/shown": 9,
+    "pairs/per_game/sb26-7fbdac44/verified": 9,
+    "pairs/per_game/sc25-635fd71a/listed": 8,
+    "pairs/per_game/sc25-635fd71a/in_cache": 8,
+    "pairs/per_game/sc25-635fd71a/replayed_exactly": 8,
+    "pairs/per_game/sc25-635fd71a/counted": 8,
+    "pairs/per_game/sc25-635fd71a/shown": 8,
+    "pairs/per_game/sc25-635fd71a/verified": 8,
+    "pairs/per_game/sp80-589a99af/listed": 2,
+    "pairs/per_game/sp80-589a99af/in_cache": 2,
+    "pairs/per_game/sp80-589a99af/replayed_exactly": 2,
+    "pairs/per_game/sp80-589a99af/counted": 2,
+    "pairs/per_game/sp80-589a99af/shown": 2,
+    "pairs/per_game/sp80-589a99af/verified": 2,
+    "pairs/per_game/su15-1944f8ab/listed": 2,
+    "pairs/per_game/su15-1944f8ab/in_cache": 2,
+    "pairs/per_game/su15-1944f8ab/replayed_exactly": 2,
+    "pairs/per_game/su15-1944f8ab/counted": 2,
+    "pairs/per_game/su15-1944f8ab/shown": 2,
+    "pairs/per_game/su15-1944f8ab/verified": 2,
+    "pairs/per_game/tn36-ef4dde99/listed": 1,
+    "pairs/per_game/tn36-ef4dde99/in_cache": 1,
+    "pairs/per_game/tn36-ef4dde99/replayed_exactly": 1,
+    "pairs/per_game/tn36-ef4dde99/counted": 1,
+    "pairs/per_game/tn36-ef4dde99/shown": 1,
+    "pairs/per_game/tn36-ef4dde99/verified": 1,
+    "keys/pairs/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "episodes/listed": 146,
+    "episodes/with_verified_pair": 145,
+    "episodes/per_game/bp35-0a0ad940/listed": 8,
+    "episodes/per_game/bp35-0a0ad940/with_verified_pair": 8,
+    "episodes/per_game/dc22-fdcac232/listed": 4,
+    "episodes/per_game/dc22-fdcac232/with_verified_pair": 4,
+    "episodes/per_game/g50t-5849a774/listed": 113,
+    "episodes/per_game/g50t-5849a774/with_verified_pair": 113,
+    "episodes/per_game/re86-8af5384d/listed": 5,
+    "episodes/per_game/re86-8af5384d/with_verified_pair": 5,
+    "episodes/per_game/sb26-7fbdac44/listed": 5,
+    "episodes/per_game/sb26-7fbdac44/with_verified_pair": 4,
+    "episodes/per_game/sc25-635fd71a/listed": 7,
+    "episodes/per_game/sc25-635fd71a/with_verified_pair": 7,
+    "episodes/per_game/sp80-589a99af/listed": 2,
+    "episodes/per_game/sp80-589a99af/with_verified_pair": 2,
+    "episodes/per_game/su15-1944f8ab/listed": 1,
+    "episodes/per_game/su15-1944f8ab/with_verified_pair": 1,
+    "episodes/per_game/tn36-ef4dde99/listed": 1,
+    "episodes/per_game/tn36-ef4dde99/with_verified_pair": 1,
+    "keys/episodes/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "episodes/n_games_listed": 9,
+    "episodes/n_games_with_verified_pair": 9,
+    "matched_moments/total": 493,
+    "matched_moments/distinct_moments": 404,
+    "matched_moments/per_game/bp35-0a0ad940": 21,
+    "matched_moments/per_game/dc22-fdcac232": 7,
+    "matched_moments/per_game/g50t-5849a774": 418,
+    "matched_moments/per_game/re86-8af5384d": 18,
+    "matched_moments/per_game/sb26-7fbdac44": 12,
+    "matched_moments/per_game/sc25-635fd71a": 10,
+    "matched_moments/per_game/sp80-589a99af": 3,
+    "matched_moments/per_game/su15-1944f8ab": 3,
+    "matched_moments/per_game/tn36-ef4dde99": 1,
+    "keys/matched_moments/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "matched_moments/per_config": {
+      "anthropic-claude-opus-5-high": 70,
+      "openai-gpt-6-1-sol-low": 70,
+      "openai-gpt-6-1-sol-medium": 105,
+      "openai-gpt-6-astra-high": 131,
+      "openai-gpt-6-astra-low": 117
+    },
+    "matched_moments/per_harness": {
+      "standard": 493
+    },
+    "matched_moments/matched_and_lost_any_harness": {
+      "provider adapter": 33,
+      "standard": 493
+    },
+    "notes_in_context/bp35-0a0ad940/matched_moments": 21,
+    "notes_in_context/bp35-0a0ad940/has_notes": 14,
+    "notes_in_context/bp35-0a0ad940/measured_context": 21,
+    "notes_in_context/bp35-0a0ad940/window_context": 0,
+    "notes_in_context/bp35-0a0ad940/k_reasons": {
+      "measured": 21
+    },
+    "notes_in_context/bp35-0a0ad940/median_notes_length": 140.5,
+    "notes_in_context/bp35-0a0ad940/n_replies": 14,
+    "notes_in_context/dc22-fdcac232/matched_moments": 7,
+    "notes_in_context/dc22-fdcac232/has_notes": 7,
+    "notes_in_context/dc22-fdcac232/measured_context": 7,
+    "notes_in_context/dc22-fdcac232/window_context": 0,
+    "notes_in_context/dc22-fdcac232/k_reasons": {
+      "measured": 7
+    },
+    "notes_in_context/dc22-fdcac232/median_notes_length": 330,
+    "notes_in_context/dc22-fdcac232/n_replies": 79,
+    "notes_in_context/g50t-5849a774/matched_moments": 418,
+    "notes_in_context/g50t-5849a774/has_notes": 3,
+    "notes_in_context/g50t-5849a774/measured_context": 417,
+    "notes_in_context/g50t-5849a774/window_context": 1,
+    "notes_in_context/g50t-5849a774/k_reasons": {
+      "measured": 417,
+      "no line s+1": 1
+    },
+    "notes_in_context/g50t-5849a774/median_notes_length": 148.0,
+    "notes_in_context/g50t-5849a774/n_replies": 4,
+    "notes_in_context/re86-8af5384d/matched_moments": 18,
+    "notes_in_context/re86-8af5384d/has_notes": 0,
+    "notes_in_context/re86-8af5384d/measured_context": 18,
+    "notes_in_context/re86-8af5384d/window_context": 0,
+    "notes_in_context/re86-8af5384d/k_reasons": {
+      "measured": 18
+    },
+    "notes_in_context/re86-8af5384d/median_notes_length": null,
+    "notes_in_context/re86-8af5384d/n_replies": 0,
+    "notes_in_context/sb26-7fbdac44/matched_moments": 12,
+    "notes_in_context/sb26-7fbdac44/has_notes": 8,
+    "notes_in_context/sb26-7fbdac44/measured_context": 12,
+    "notes_in_context/sb26-7fbdac44/window_context": 0,
+    "notes_in_context/sb26-7fbdac44/k_reasons": {
+      "measured": 12
+    },
+    "notes_in_context/sb26-7fbdac44/median_notes_length": 75,
+    "notes_in_context/sb26-7fbdac44/n_replies": 15,
+    "notes_in_context/sc25-635fd71a/matched_moments": 10,
+    "notes_in_context/sc25-635fd71a/has_notes": 10,
+    "notes_in_context/sc25-635fd71a/measured_context": 10,
+    "notes_in_context/sc25-635fd71a/window_context": 0,
+    "notes_in_context/sc25-635fd71a/k_reasons": {
+      "measured": 10
+    },
+    "notes_in_context/sc25-635fd71a/median_notes_length": 224.0,
+    "notes_in_context/sc25-635fd71a/n_replies": 38,
+    "notes_in_context/sp80-589a99af/matched_moments": 3,
+    "notes_in_context/sp80-589a99af/has_notes": 0,
+    "notes_in_context/sp80-589a99af/measured_context": 3,
+    "notes_in_context/sp80-589a99af/window_context": 0,
+    "notes_in_context/sp80-589a99af/k_reasons": {
+      "measured": 3
+    },
+    "notes_in_context/sp80-589a99af/median_notes_length": null,
+    "notes_in_context/sp80-589a99af/n_replies": 0,
+    "notes_in_context/su15-1944f8ab/matched_moments": 3,
+    "notes_in_context/su15-1944f8ab/has_notes": 3,
+    "notes_in_context/su15-1944f8ab/measured_context": 3,
+    "notes_in_context/su15-1944f8ab/window_context": 0,
+    "notes_in_context/su15-1944f8ab/k_reasons": {
+      "measured": 3
+    },
+    "notes_in_context/su15-1944f8ab/median_notes_length": 85,
+    "notes_in_context/su15-1944f8ab/n_replies": 3,
+    "notes_in_context/tn36-ef4dde99/matched_moments": 1,
+    "notes_in_context/tn36-ef4dde99/has_notes": 0,
+    "notes_in_context/tn36-ef4dde99/measured_context": 1,
+    "notes_in_context/tn36-ef4dde99/window_context": 0,
+    "notes_in_context/tn36-ef4dde99/k_reasons": {
+      "measured": 1
+    },
+    "notes_in_context/tn36-ef4dde99/median_notes_length": null,
+    "notes_in_context/tn36-ef4dde99/n_replies": 0,
+    "keys/notes_in_context": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "derived/notes_in_context/g50t/matched_moments": 418,
+    "derived/notes_in_context/g50t/has_notes": 3,
+    "derived/notes_in_context/other_games/matched_moments": 75,
+    "derived/notes_in_context/other_games/has_notes": 42,
+    "next_action_classes/bp35-0a0ad940": {
+      "none": 21
+    },
+    "derived/next_action/elsewhere_plus_status_differs/bp35-0a0ad940": 0,
+    "derived/next_action/with_recorded_next_action/bp35-0a0ad940": 21,
+    "next_action_classes/dc22-fdcac232": {
+      "edge rows only, one cell": 1,
+      "none": 6
+    },
+    "derived/next_action/elsewhere_plus_status_differs/dc22-fdcac232": 0,
+    "derived/next_action/with_recorded_next_action/dc22-fdcac232": 7,
+    "next_action_classes/g50t-5849a774": {
+      "edge rows only, one cell": 207,
+      "elsewhere": 7,
+      "game status differs": 7,
+      "none": 196,
+      "not asked": 1
+    },
+    "derived/next_action/elsewhere_plus_status_differs/g50t-5849a774": 14,
+    "derived/next_action/with_recorded_next_action/g50t-5849a774": 417,
+    "next_action_classes/re86-8af5384d": {
+      "edge rows only, one cell": 6,
+      "none": 12
+    },
+    "derived/next_action/elsewhere_plus_status_differs/re86-8af5384d": 0,
+    "derived/next_action/with_recorded_next_action/re86-8af5384d": 18,
+    "next_action_classes/sb26-7fbdac44": {
+      "none": 12
+    },
+    "derived/next_action/elsewhere_plus_status_differs/sb26-7fbdac44": 0,
+    "derived/next_action/with_recorded_next_action/sb26-7fbdac44": 12,
+    "next_action_classes/sc25-635fd71a": {
+      "none": 10
+    },
+    "derived/next_action/elsewhere_plus_status_differs/sc25-635fd71a": 0,
+    "derived/next_action/with_recorded_next_action/sc25-635fd71a": 10,
+    "next_action_classes/sp80-589a99af": {
+      "edge rows only, one cell": 3
+    },
+    "derived/next_action/elsewhere_plus_status_differs/sp80-589a99af": 0,
+    "derived/next_action/with_recorded_next_action/sp80-589a99af": 3,
+    "next_action_classes/su15-1944f8ab": {
+      "none": 3
+    },
+    "derived/next_action/elsewhere_plus_status_differs/su15-1944f8ab": 0,
+    "derived/next_action/with_recorded_next_action/su15-1944f8ab": 3,
+    "next_action_classes/tn36-ef4dde99": {
+      "edge rows only, one cell": 1
+    },
+    "derived/next_action/elsewhere_plus_status_differs/tn36-ef4dde99": 0,
+    "derived/next_action/with_recorded_next_action/tn36-ef4dde99": 1,
+    "keys/next_action_classes": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "derived/next_action/elsewhere_plus_status_differs/total": 14,
+    "derived/next_action/with_recorded_next_action/total": 492,
+    "witness_classes/probes/bp35-0a0ad940": {
+      "elsewhere": 13,
+      "frame count only": 1
+    },
+    "witness_classes/probes/dc22-fdcac232": {
+      "edge rows only, one cell": 7
+    },
+    "witness_classes/probes/g50t-5849a774": {
+      "edge rows only, one cell": 119,
+      "elsewhere": 106,
+      "game status differs": 4
+    },
+    "witness_classes/probes/re86-8af5384d": {
+      "edge rows only, one cell": 9
+    },
+    "witness_classes/probes/sb26-7fbdac44": {
+      "elsewhere": 9,
+      "not run": 2
+    },
+    "witness_classes/probes/sc25-635fd71a": {
+      "elsewhere": 1
+    },
+    "witness_classes/probes/sp80-589a99af": {
+      "edge rows only, one cell": 2
+    },
+    "witness_classes/probes/su15-1944f8ab": {
+      "elsewhere": 2
+    },
+    "witness_classes/probes/tn36-ef4dde99": {
+      "edge rows only, one cell": 1
+    },
+    "keys/witness_classes/probes": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "witness_classes/proposed_sequence/sc25-635fd71a": {
+      "elsewhere": 7
+    },
+    "keys/witness_classes/proposed_sequence": [
+      "sc25-635fd71a"
+    ],
+    "witness_classes/proposed_sequence_witnesses": [
+      {
+        "pair": 270,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 5,
+            "shown": true,
+            "first_step": 4,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 271,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 273,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 274,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 275,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 7,
+            "shown": true,
+            "first_step": 6,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": false,
+            "first_step": null,
+            "first_class": "none",
+            "last_class": "none"
+          }
+        ]
+      },
+      {
+        "pair": 276,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 277,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 7,
+            "shown": true,
+            "first_step": 6,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      }
+    ],
+    "skipped/n": 3,
+    "skipped/by_reason": {
+      "next action: not asked (no line s+1)": 1,
+      "not_in_cache": 2
+    },
+    "g50t_scores/n_recordings": 9,
+    "g50t_scores/n_rows": 9,
+    "g50t_scores/rows_per_harness": {
+      "provider_adapter": 4,
+      "standard": 5
+    },
+    "derived/g50t_scores/by_guid/1b59e915-a110-4f4d-8837-fd012cb2ce9e": {
+      "config": "openai-gpt-6-1-sol-medium-provider-adapter",
+      "base_config": "openai-gpt-6-1-sol-medium",
+      "harness": "provider_adapter",
+      "score": 100
+    },
+    "derived/g50t_scores/by_guid/2e430d6b-cbe7-403f-a755-c2593bdd8fb7": {
+      "config": "openai-gpt-6-astra-low-provider-adapter",
+      "base_config": "openai-gpt-6-astra-low",
+      "harness": "provider_adapter",
+      "score": 100
+    },
+    "derived/g50t_scores/by_guid/9ab081d6-34d8-4769-bdce-968b829f1091": {
+      "config": "openai-gpt-6-astra-high-provider-adapter",
+      "base_config": "openai-gpt-6-astra-high",
+      "harness": "provider_adapter",
+      "score": 100
+    },
+    "derived/g50t_scores/by_guid/9ec9ae2e-9625-40ce-bfa1-89ac0756c683": {
+      "config": "anthropic-claude-opus-5-high",
+      "base_config": "anthropic-claude-opus-5-high",
+      "harness": "standard",
+      "score": 0
+    },
+    "derived/g50t_scores/by_guid/a7d461a8-28ac-42fc-abe1-70668daabda6": {
+      "config": "openai-gpt-6-1-sol-low-provider-adapter",
+      "base_config": "openai-gpt-6-1-sol-low",
+      "harness": "provider_adapter",
+      "score": 95.8148871392386
+    },
+    "derived/g50t_scores/by_guid/b47b66b2-7c25-463d-a94e-60847dc4cf65": {
+      "config": "openai-gpt-6-astra-high",
+      "base_config": "openai-gpt-6-astra-high",
+      "harness": "standard",
+      "score": 0
+    },
+    "derived/g50t_scores/by_guid/c322dbc5-0164-41fe-bfce-95af3b741a6e": {
+      "config": "openai-gpt-6-1-sol-low",
+      "base_config": "openai-gpt-6-1-sol-low",
+      "harness": "standard",
+      "score": 0
+    },
+    "derived/g50t_scores/by_guid/e1cf861c-ca81-4b0f-8d6c-3b487d6a745e": {
+      "config": "openai-gpt-6-1-sol-medium",
+      "base_config": "openai-gpt-6-1-sol-medium",
+      "harness": "standard",
+      "score": 0
+    },
+    "derived/g50t_scores/by_guid/ef83ed9e-adff-43b7-ab5d-22af643b1b93": {
+      "config": "openai-gpt-6-astra-low",
+      "base_config": "openai-gpt-6-astra-low",
+      "harness": "standard",
+      "score": 0
+    },
+    "derived/g50t_scores/guids": [
+      "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+      "2e430d6b-cbe7-403f-a755-c2593bdd8fb7",
+      "9ab081d6-34d8-4769-bdce-968b829f1091",
+      "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+      "a7d461a8-28ac-42fc-abe1-70668daabda6",
+      "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+      "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+      "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+      "ef83ed9e-adff-43b7-ab5d-22af643b1b93"
+    ],
+    "g50t_scores/configs_with_both_harnesses": [
+      "openai-gpt-6-1-sol-low",
+      "openai-gpt-6-1-sol-medium",
+      "openai-gpt-6-astra-high",
+      "openai-gpt-6-astra-low"
+    ],
+    "matched_steps/total": 404,
+    "matched_steps/per_game/bp35-0a0ad940": 18,
+    "matched_steps/per_game/dc22-fdcac232": 6,
+    "matched_steps/per_game/g50t-5849a774": 336,
+    "matched_steps/per_game/re86-8af5384d": 17,
+    "matched_steps/per_game/sb26-7fbdac44": 11,
+    "matched_steps/per_game/sc25-635fd71a": 9,
+    "matched_steps/per_game/sp80-589a99af": 3,
+    "matched_steps/per_game/su15-1944f8ab": 3,
+    "matched_steps/per_game/tn36-ef4dde99": 1,
+    "keys/matched_steps/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "matched_steps/per_config/anthropic-claude-opus-5-high": 57,
+    "matched_steps/per_config/openai-gpt-6-1-sol-low": 57,
+    "matched_steps/per_config/openai-gpt-6-1-sol-medium": 78,
+    "matched_steps/per_config/openai-gpt-6-astra-high": 110,
+    "matched_steps/per_config/openai-gpt-6-astra-low": 102,
+    "keys/matched_steps/per_config": [
+      "anthropic-claude-opus-5-high",
+      "openai-gpt-6-1-sol-low",
+      "openai-gpt-6-1-sol-medium",
+      "openai-gpt-6-astra-high",
+      "openai-gpt-6-astra-low"
+    ],
+    "matched_steps/g50t": 336,
+    "matched_steps/other_games": 68,
+    "runs_with_matched_step/total": 23,
+    "runs_with_matched_step/per_game/bp35-0a0ad940": 4,
+    "runs_with_matched_step/per_game/dc22-fdcac232": 2,
+    "runs_with_matched_step/per_game/g50t-5849a774": 5,
+    "runs_with_matched_step/per_game/re86-8af5384d": 2,
+    "runs_with_matched_step/per_game/sb26-7fbdac44": 4,
+    "runs_with_matched_step/per_game/sc25-635fd71a": 1,
+    "runs_with_matched_step/per_game/sp80-589a99af": 2,
+    "runs_with_matched_step/per_game/su15-1944f8ab": 2,
+    "runs_with_matched_step/per_game/tn36-ef4dde99": 1,
+    "keys/runs_with_matched_step/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "runs_with_matched_step/per_config/anthropic-claude-opus-5-high": 4,
+    "runs_with_matched_step/per_config/openai-gpt-6-1-sol-low": 3,
+    "runs_with_matched_step/per_config/openai-gpt-6-1-sol-medium": 6,
+    "runs_with_matched_step/per_config/openai-gpt-6-astra-high": 6,
+    "runs_with_matched_step/per_config/openai-gpt-6-astra-low": 4,
+    "keys/runs_with_matched_step/per_config": [
+      "anthropic-claude-opus-5-high",
+      "openai-gpt-6-1-sol-low",
+      "openai-gpt-6-1-sol-medium",
+      "openai-gpt-6-astra-high",
+      "openai-gpt-6-astra-low"
+    ],
+    "runs_with_matched_step/g50t": 5,
+    "runs_with_matched_step/other_games": 18,
+    "notes_at_matched_steps/per_game/bp35-0a0ad940/steps": 18,
+    "notes_at_matched_steps/per_game/bp35-0a0ad940/has_notes": 14,
+    "notes_at_matched_steps/per_game/bp35-0a0ad940/inconsistent": 0,
+    "notes_at_matched_steps/per_game/dc22-fdcac232/steps": 6,
+    "notes_at_matched_steps/per_game/dc22-fdcac232/has_notes": 6,
+    "notes_at_matched_steps/per_game/dc22-fdcac232/inconsistent": 0,
+    "notes_at_matched_steps/per_game/g50t-5849a774/steps": 336,
+    "notes_at_matched_steps/per_game/g50t-5849a774/has_notes": 3,
+    "notes_at_matched_steps/per_game/g50t-5849a774/inconsistent": 0,
+    "notes_at_matched_steps/per_game/re86-8af5384d/steps": 17,
+    "notes_at_matched_steps/per_game/re86-8af5384d/has_notes": 0,
+    "notes_at_matched_steps/per_game/re86-8af5384d/inconsistent": 0,
+    "notes_at_matched_steps/per_game/sb26-7fbdac44/steps": 11,
+    "notes_at_matched_steps/per_game/sb26-7fbdac44/has_notes": 8,
+    "notes_at_matched_steps/per_game/sb26-7fbdac44/inconsistent": 0,
+    "notes_at_matched_steps/per_game/sc25-635fd71a/steps": 9,
+    "notes_at_matched_steps/per_game/sc25-635fd71a/has_notes": 9,
+    "notes_at_matched_steps/per_game/sc25-635fd71a/inconsistent": 0,
+    "notes_at_matched_steps/per_game/sp80-589a99af/steps": 3,
+    "notes_at_matched_steps/per_game/sp80-589a99af/has_notes": 0,
+    "notes_at_matched_steps/per_game/sp80-589a99af/inconsistent": 0,
+    "notes_at_matched_steps/per_game/su15-1944f8ab/steps": 3,
+    "notes_at_matched_steps/per_game/su15-1944f8ab/has_notes": 3,
+    "notes_at_matched_steps/per_game/su15-1944f8ab/inconsistent": 0,
+    "notes_at_matched_steps/per_game/tn36-ef4dde99/steps": 1,
+    "notes_at_matched_steps/per_game/tn36-ef4dde99/has_notes": 0,
+    "notes_at_matched_steps/per_game/tn36-ef4dde99/inconsistent": 0,
+    "keys/notes_at_matched_steps/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "notes_at_matched_steps/g50t/steps": 336,
+    "notes_at_matched_steps/g50t/has_notes": 3,
+    "notes_at_matched_steps/g50t/inconsistent": 0,
+    "notes_at_matched_steps/other_games/steps": 68,
+    "notes_at_matched_steps/other_games/has_notes": 40,
+    "notes_at_matched_steps/other_games/inconsistent": 0,
+    "next_action_at_matched_steps/per_game/bp35-0a0ad940/steps": 18,
+    "next_action_at_matched_steps/per_game/bp35-0a0ad940/with_next_action": 18,
+    "next_action_at_matched_steps/per_game/bp35-0a0ad940/play_area": 0,
+    "next_action_at_matched_steps/per_game/bp35-0a0ad940/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/bp35-0a0ad940/edge_cell_only": 0,
+    "next_action_at_matched_steps/per_game/bp35-0a0ad940/no_difference": 18,
+    "next_action_at_matched_steps/per_game/dc22-fdcac232/steps": 6,
+    "next_action_at_matched_steps/per_game/dc22-fdcac232/with_next_action": 6,
+    "next_action_at_matched_steps/per_game/dc22-fdcac232/play_area": 0,
+    "next_action_at_matched_steps/per_game/dc22-fdcac232/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/dc22-fdcac232/edge_cell_only": 1,
+    "next_action_at_matched_steps/per_game/dc22-fdcac232/no_difference": 5,
+    "next_action_at_matched_steps/per_game/g50t-5849a774/steps": 336,
+    "next_action_at_matched_steps/per_game/g50t-5849a774/with_next_action": 335,
+    "next_action_at_matched_steps/per_game/g50t-5849a774/play_area": 11,
+    "next_action_at_matched_steps/per_game/g50t-5849a774/ends_game_one_state": 5,
+    "next_action_at_matched_steps/per_game/g50t-5849a774/edge_cell_only": 174,
+    "next_action_at_matched_steps/per_game/g50t-5849a774/no_difference": 150,
+    "next_action_at_matched_steps/per_game/re86-8af5384d/steps": 17,
+    "next_action_at_matched_steps/per_game/re86-8af5384d/with_next_action": 17,
+    "next_action_at_matched_steps/per_game/re86-8af5384d/play_area": 0,
+    "next_action_at_matched_steps/per_game/re86-8af5384d/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/re86-8af5384d/edge_cell_only": 5,
+    "next_action_at_matched_steps/per_game/re86-8af5384d/no_difference": 12,
+    "next_action_at_matched_steps/per_game/sb26-7fbdac44/steps": 11,
+    "next_action_at_matched_steps/per_game/sb26-7fbdac44/with_next_action": 11,
+    "next_action_at_matched_steps/per_game/sb26-7fbdac44/play_area": 0,
+    "next_action_at_matched_steps/per_game/sb26-7fbdac44/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/sb26-7fbdac44/edge_cell_only": 0,
+    "next_action_at_matched_steps/per_game/sb26-7fbdac44/no_difference": 11,
+    "next_action_at_matched_steps/per_game/sc25-635fd71a/steps": 9,
+    "next_action_at_matched_steps/per_game/sc25-635fd71a/with_next_action": 9,
+    "next_action_at_matched_steps/per_game/sc25-635fd71a/play_area": 0,
+    "next_action_at_matched_steps/per_game/sc25-635fd71a/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/sc25-635fd71a/edge_cell_only": 0,
+    "next_action_at_matched_steps/per_game/sc25-635fd71a/no_difference": 9,
+    "next_action_at_matched_steps/per_game/sp80-589a99af/steps": 3,
+    "next_action_at_matched_steps/per_game/sp80-589a99af/with_next_action": 3,
+    "next_action_at_matched_steps/per_game/sp80-589a99af/play_area": 0,
+    "next_action_at_matched_steps/per_game/sp80-589a99af/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/sp80-589a99af/edge_cell_only": 3,
+    "next_action_at_matched_steps/per_game/sp80-589a99af/no_difference": 0,
+    "next_action_at_matched_steps/per_game/su15-1944f8ab/steps": 3,
+    "next_action_at_matched_steps/per_game/su15-1944f8ab/with_next_action": 3,
+    "next_action_at_matched_steps/per_game/su15-1944f8ab/play_area": 0,
+    "next_action_at_matched_steps/per_game/su15-1944f8ab/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/su15-1944f8ab/edge_cell_only": 0,
+    "next_action_at_matched_steps/per_game/su15-1944f8ab/no_difference": 3,
+    "next_action_at_matched_steps/per_game/tn36-ef4dde99/steps": 1,
+    "next_action_at_matched_steps/per_game/tn36-ef4dde99/with_next_action": 1,
+    "next_action_at_matched_steps/per_game/tn36-ef4dde99/play_area": 0,
+    "next_action_at_matched_steps/per_game/tn36-ef4dde99/ends_game_one_state": 0,
+    "next_action_at_matched_steps/per_game/tn36-ef4dde99/edge_cell_only": 1,
+    "next_action_at_matched_steps/per_game/tn36-ef4dde99/no_difference": 0,
+    "keys/next_action_at_matched_steps/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "next_action_at_matched_steps/g50t/steps": 336,
+    "next_action_at_matched_steps/g50t/with_next_action": 335,
+    "next_action_at_matched_steps/g50t/play_area": 11,
+    "next_action_at_matched_steps/g50t/ends_game_one_state": 5,
+    "next_action_at_matched_steps/g50t/edge_cell_only": 174,
+    "next_action_at_matched_steps/g50t/no_difference": 150,
+    "next_action_at_matched_steps/other_games/steps": 68,
+    "next_action_at_matched_steps/other_games/with_next_action": 68,
+    "next_action_at_matched_steps/other_games/play_area": 0,
+    "next_action_at_matched_steps/other_games/ends_game_one_state": 0,
+    "next_action_at_matched_steps/other_games/edge_cell_only": 10,
+    "next_action_at_matched_steps/other_games/no_difference": 58,
+    "episodes_play_area/total": 59,
+    "episodes_play_area/per_game/bp35-0a0ad940": 7,
+    "episodes_play_area/per_game/g50t-5849a774": 40,
+    "episodes_play_area/per_game/sb26-7fbdac44": 4,
+    "episodes_play_area/per_game/sc25-635fd71a": 7,
+    "episodes_play_area/per_game/su15-1944f8ab": 1,
+    "keys/episodes_play_area/per_game": [
+      "bp35-0a0ad940",
+      "g50t-5849a774",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "su15-1944f8ab"
+    ],
+    "episodes_play_area/g50t": 40,
+    "episodes_play_area/other_games": 19,
+    "matched_steps_extra/per_game/bp35-0a0ad940/steps": 18,
+    "matched_steps_extra/per_game/bp35-0a0ad940/witness_play_area": 16,
+    "matched_steps_extra/per_game/bp35-0a0ad940/measured": 18,
+    "matched_steps_extra/per_game/bp35-0a0ad940/measured_equals_window": 18,
+    "matched_steps_extra/per_game/dc22-fdcac232/steps": 6,
+    "matched_steps_extra/per_game/dc22-fdcac232/witness_play_area": 0,
+    "matched_steps_extra/per_game/dc22-fdcac232/measured": 6,
+    "matched_steps_extra/per_game/dc22-fdcac232/measured_equals_window": 6,
+    "matched_steps_extra/per_game/g50t-5849a774/steps": 336,
+    "matched_steps_extra/per_game/g50t-5849a774/witness_play_area": 181,
+    "matched_steps_extra/per_game/g50t-5849a774/measured": 335,
+    "matched_steps_extra/per_game/g50t-5849a774/measured_equals_window": 335,
+    "matched_steps_extra/per_game/re86-8af5384d/steps": 17,
+    "matched_steps_extra/per_game/re86-8af5384d/witness_play_area": 0,
+    "matched_steps_extra/per_game/re86-8af5384d/measured": 17,
+    "matched_steps_extra/per_game/re86-8af5384d/measured_equals_window": 17,
+    "matched_steps_extra/per_game/sb26-7fbdac44/steps": 11,
+    "matched_steps_extra/per_game/sb26-7fbdac44/witness_play_area": 11,
+    "matched_steps_extra/per_game/sb26-7fbdac44/measured": 11,
+    "matched_steps_extra/per_game/sb26-7fbdac44/measured_equals_window": 11,
+    "matched_steps_extra/per_game/sc25-635fd71a/steps": 9,
+    "matched_steps_extra/per_game/sc25-635fd71a/witness_play_area": 9,
+    "matched_steps_extra/per_game/sc25-635fd71a/measured": 9,
+    "matched_steps_extra/per_game/sc25-635fd71a/measured_equals_window": 9,
+    "matched_steps_extra/per_game/sp80-589a99af/steps": 3,
+    "matched_steps_extra/per_game/sp80-589a99af/witness_play_area": 0,
+    "matched_steps_extra/per_game/sp80-589a99af/measured": 3,
+    "matched_steps_extra/per_game/sp80-589a99af/measured_equals_window": 3,
+    "matched_steps_extra/per_game/su15-1944f8ab/steps": 3,
+    "matched_steps_extra/per_game/su15-1944f8ab/witness_play_area": 3,
+    "matched_steps_extra/per_game/su15-1944f8ab/measured": 3,
+    "matched_steps_extra/per_game/su15-1944f8ab/measured_equals_window": 3,
+    "matched_steps_extra/per_game/tn36-ef4dde99/steps": 1,
+    "matched_steps_extra/per_game/tn36-ef4dde99/witness_play_area": 0,
+    "matched_steps_extra/per_game/tn36-ef4dde99/measured": 1,
+    "matched_steps_extra/per_game/tn36-ef4dde99/measured_equals_window": 1,
+    "keys/matched_steps_extra/per_game": [
+      "bp35-0a0ad940",
+      "dc22-fdcac232",
+      "g50t-5849a774",
+      "re86-8af5384d",
+      "sb26-7fbdac44",
+      "sc25-635fd71a",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99"
+    ],
+    "matched_steps_extra/g50t/steps": 336,
+    "matched_steps_extra/g50t/witness_play_area": 181,
+    "matched_steps_extra/g50t/measured": 335,
+    "matched_steps_extra/g50t/measured_equals_window": 335,
+    "matched_steps_extra/other_games/steps": 68,
+    "matched_steps_extra/other_games/witness_play_area": 39,
+    "matched_steps_extra/other_games/measured": 68,
+    "matched_steps_extra/other_games/measured_equals_window": 68,
+    "definitions_version": "realplay-spec-2026-11-29.3"
+  },
+  "row_checks": {
+    "rows_match_pair_list": [],
+    "counts_flag": [],
+    "verified_flag": [],
+    "replayed_exactly_flag": [],
+    "matched_moment_flag": [],
+    "has_notes_flag": [],
+    "probe_witness_class": [],
+    "g50t_config_harness": [],
+    "witness_outcome_fields": [],
+    "next_action_outcome_fields": [],
+    "next_action_label_per_step": [],
+    "extra_per_step": [],
+    "g50t_session_records_present": []
+  },
+  "comparison": [
+    {
+      "value": "pairs/overall/listed",
+      "source": "field",
+      "recount": 283,
+      "summary": 283,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/overall/in_cache",
+      "source": "field",
+      "recount": 281,
+      "summary": 281,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/overall/replayed_exactly",
+      "source": "field",
+      "recount": 281,
+      "summary": 281,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/overall/counted",
+      "source": "field",
+      "recount": 281,
+      "summary": 281,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/overall/shown",
+      "source": "field",
+      "recount": 281,
+      "summary": 281,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/overall/verified",
+      "source": "field",
+      "recount": 281,
+      "summary": 281,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/bp35-0a0ad940/listed",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/bp35-0a0ad940/in_cache",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/bp35-0a0ad940/replayed_exactly",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/bp35-0a0ad940/counted",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/bp35-0a0ad940/shown",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/bp35-0a0ad940/verified",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/dc22-fdcac232/listed",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/dc22-fdcac232/in_cache",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/dc22-fdcac232/replayed_exactly",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/dc22-fdcac232/counted",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/dc22-fdcac232/shown",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/dc22-fdcac232/verified",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/g50t-5849a774/listed",
+      "source": "field",
+      "recount": 229,
+      "summary": 229,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/g50t-5849a774/in_cache",
+      "source": "field",
+      "recount": 229,
+      "summary": 229,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/g50t-5849a774/replayed_exactly",
+      "source": "field",
+      "recount": 229,
+      "summary": 229,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/g50t-5849a774/counted",
+      "source": "field",
+      "recount": 229,
+      "summary": 229,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/g50t-5849a774/shown",
+      "source": "field",
+      "recount": 229,
+      "summary": 229,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/g50t-5849a774/verified",
+      "source": "field",
+      "recount": 229,
+      "summary": 229,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/re86-8af5384d/listed",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/re86-8af5384d/in_cache",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/re86-8af5384d/replayed_exactly",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/re86-8af5384d/counted",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/re86-8af5384d/shown",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/re86-8af5384d/verified",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sb26-7fbdac44/listed",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sb26-7fbdac44/in_cache",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sb26-7fbdac44/replayed_exactly",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sb26-7fbdac44/counted",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sb26-7fbdac44/shown",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sb26-7fbdac44/verified",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sc25-635fd71a/listed",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sc25-635fd71a/in_cache",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sc25-635fd71a/replayed_exactly",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sc25-635fd71a/counted",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sc25-635fd71a/shown",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sc25-635fd71a/verified",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sp80-589a99af/listed",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sp80-589a99af/in_cache",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sp80-589a99af/replayed_exactly",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sp80-589a99af/counted",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sp80-589a99af/shown",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/sp80-589a99af/verified",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/su15-1944f8ab/listed",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/su15-1944f8ab/in_cache",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/su15-1944f8ab/replayed_exactly",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/su15-1944f8ab/counted",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/su15-1944f8ab/shown",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/su15-1944f8ab/verified",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/tn36-ef4dde99/listed",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/tn36-ef4dde99/in_cache",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/tn36-ef4dde99/replayed_exactly",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/tn36-ef4dde99/counted",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/tn36-ef4dde99/shown",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "pairs/per_game/tn36-ef4dde99/verified",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/pairs/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "episodes/listed",
+      "source": "field",
+      "recount": 146,
+      "summary": 146,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/with_verified_pair",
+      "source": "field",
+      "recount": 145,
+      "summary": 145,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/bp35-0a0ad940/listed",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/bp35-0a0ad940/with_verified_pair",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/dc22-fdcac232/listed",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/dc22-fdcac232/with_verified_pair",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/g50t-5849a774/listed",
+      "source": "field",
+      "recount": 113,
+      "summary": 113,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/g50t-5849a774/with_verified_pair",
+      "source": "field",
+      "recount": 113,
+      "summary": 113,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/re86-8af5384d/listed",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/re86-8af5384d/with_verified_pair",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/sb26-7fbdac44/listed",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/sb26-7fbdac44/with_verified_pair",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/sc25-635fd71a/listed",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/sc25-635fd71a/with_verified_pair",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/sp80-589a99af/listed",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/sp80-589a99af/with_verified_pair",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/su15-1944f8ab/listed",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/su15-1944f8ab/with_verified_pair",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/tn36-ef4dde99/listed",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/per_game/tn36-ef4dde99/with_verified_pair",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/episodes/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "episodes/n_games_listed",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "episodes/n_games_with_verified_pair",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/total",
+      "source": "field",
+      "recount": 493,
+      "summary": 493,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/distinct_moments",
+      "source": "field",
+      "recount": 404,
+      "summary": 404,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/bp35-0a0ad940",
+      "source": "field",
+      "recount": 21,
+      "summary": 21,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/dc22-fdcac232",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/g50t-5849a774",
+      "source": "field",
+      "recount": 418,
+      "summary": 418,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/re86-8af5384d",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/sb26-7fbdac44",
+      "source": "field",
+      "recount": 12,
+      "summary": 12,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/sc25-635fd71a",
+      "source": "field",
+      "recount": 10,
+      "summary": 10,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/sp80-589a99af",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/su15-1944f8ab",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_game/tn36-ef4dde99",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/matched_moments/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_config",
+      "source": "field",
+      "recount": {
+        "anthropic-claude-opus-5-high": 70,
+        "openai-gpt-6-1-sol-low": 70,
+        "openai-gpt-6-1-sol-medium": 105,
+        "openai-gpt-6-astra-high": 131,
+        "openai-gpt-6-astra-low": 117
+      },
+      "summary": {
+        "anthropic-claude-opus-5-high": 70,
+        "openai-gpt-6-1-sol-low": 70,
+        "openai-gpt-6-1-sol-medium": 105,
+        "openai-gpt-6-astra-high": 131,
+        "openai-gpt-6-astra-low": 117
+      },
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/per_harness",
+      "source": "field",
+      "recount": {
+        "standard": 493
+      },
+      "summary": {
+        "standard": 493
+      },
+      "result": "agree"
+    },
+    {
+      "value": "matched_moments/matched_and_lost_any_harness",
+      "source": "field",
+      "recount": {
+        "provider adapter": 33,
+        "standard": 493
+      },
+      "summary": {
+        "provider adapter": 33,
+        "standard": 493
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/matched_moments",
+      "source": "field",
+      "recount": 21,
+      "summary": 21,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/has_notes",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/measured_context",
+      "source": "field",
+      "recount": 21,
+      "summary": 21,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 21
+      },
+      "summary": {
+        "measured": 21
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/median_notes_length",
+      "source": "field",
+      "recount": 140.5,
+      "summary": 140.5,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/bp35-0a0ad940/n_replies",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/matched_moments",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/has_notes",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/measured_context",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 7
+      },
+      "summary": {
+        "measured": 7
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/median_notes_length",
+      "source": "field",
+      "recount": 330,
+      "summary": 330,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/dc22-fdcac232/n_replies",
+      "source": "field",
+      "recount": 79,
+      "summary": 79,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/matched_moments",
+      "source": "field",
+      "recount": 418,
+      "summary": 418,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/has_notes",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/measured_context",
+      "source": "field",
+      "recount": 417,
+      "summary": 417,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/window_context",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 417,
+        "no line s+1": 1
+      },
+      "summary": {
+        "measured": 417,
+        "no line s+1": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/median_notes_length",
+      "source": "field",
+      "recount": 148.0,
+      "summary": 148.0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/g50t-5849a774/n_replies",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/matched_moments",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/has_notes",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/measured_context",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 18
+      },
+      "summary": {
+        "measured": 18
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/median_notes_length",
+      "source": "field",
+      "recount": null,
+      "summary": null,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/re86-8af5384d/n_replies",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/matched_moments",
+      "source": "field",
+      "recount": 12,
+      "summary": 12,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/has_notes",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/measured_context",
+      "source": "field",
+      "recount": 12,
+      "summary": 12,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 12
+      },
+      "summary": {
+        "measured": 12
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/median_notes_length",
+      "source": "field",
+      "recount": 75,
+      "summary": 75,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sb26-7fbdac44/n_replies",
+      "source": "field",
+      "recount": 15,
+      "summary": 15,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/matched_moments",
+      "source": "field",
+      "recount": 10,
+      "summary": 10,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/has_notes",
+      "source": "field",
+      "recount": 10,
+      "summary": 10,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/measured_context",
+      "source": "field",
+      "recount": 10,
+      "summary": 10,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 10
+      },
+      "summary": {
+        "measured": 10
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/median_notes_length",
+      "source": "field",
+      "recount": 224.0,
+      "summary": 224.0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sc25-635fd71a/n_replies",
+      "source": "field",
+      "recount": 38,
+      "summary": 38,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/matched_moments",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/has_notes",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/measured_context",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 3
+      },
+      "summary": {
+        "measured": 3
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/median_notes_length",
+      "source": "field",
+      "recount": null,
+      "summary": null,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/sp80-589a99af/n_replies",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/matched_moments",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/has_notes",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/measured_context",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 3
+      },
+      "summary": {
+        "measured": 3
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/median_notes_length",
+      "source": "field",
+      "recount": 85,
+      "summary": 85,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/su15-1944f8ab/n_replies",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/matched_moments",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/has_notes",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/measured_context",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/window_context",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/k_reasons",
+      "source": "field",
+      "recount": {
+        "measured": 1
+      },
+      "summary": {
+        "measured": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/median_notes_length",
+      "source": "field",
+      "recount": null,
+      "summary": null,
+      "result": "agree"
+    },
+    {
+      "value": "notes_in_context/tn36-ef4dde99/n_replies",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "keys/notes_in_context",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "derived/notes_in_context/g50t/matched_moments",
+      "source": "derived",
+      "recount": 418,
+      "summary": 418,
+      "result": "agree"
+    },
+    {
+      "value": "derived/notes_in_context/g50t/has_notes",
+      "source": "derived",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "derived/notes_in_context/other_games/matched_moments",
+      "source": "derived",
+      "recount": 75,
+      "summary": 75,
+      "result": "agree"
+    },
+    {
+      "value": "derived/notes_in_context/other_games/has_notes",
+      "source": "derived",
+      "recount": 42,
+      "summary": 42,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/bp35-0a0ad940",
+      "source": "field",
+      "recount": {
+        "none": 21
+      },
+      "summary": {
+        "none": 21
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/bp35-0a0ad940",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/bp35-0a0ad940",
+      "source": "derived",
+      "recount": 21,
+      "summary": 21,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/dc22-fdcac232",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 1,
+        "none": 6
+      },
+      "summary": {
+        "edge rows only, one cell": 1,
+        "none": 6
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/dc22-fdcac232",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/dc22-fdcac232",
+      "source": "derived",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/g50t-5849a774",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 207,
+        "elsewhere": 7,
+        "game status differs": 7,
+        "none": 196,
+        "not asked": 1
+      },
+      "summary": {
+        "edge rows only, one cell": 207,
+        "elsewhere": 7,
+        "game status differs": 7,
+        "none": 196,
+        "not asked": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/g50t-5849a774",
+      "source": "derived",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/g50t-5849a774",
+      "source": "derived",
+      "recount": 417,
+      "summary": 417,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/re86-8af5384d",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 6,
+        "none": 12
+      },
+      "summary": {
+        "edge rows only, one cell": 6,
+        "none": 12
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/re86-8af5384d",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/re86-8af5384d",
+      "source": "derived",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/sb26-7fbdac44",
+      "source": "field",
+      "recount": {
+        "none": 12
+      },
+      "summary": {
+        "none": 12
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/sb26-7fbdac44",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/sb26-7fbdac44",
+      "source": "derived",
+      "recount": 12,
+      "summary": 12,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/sc25-635fd71a",
+      "source": "field",
+      "recount": {
+        "none": 10
+      },
+      "summary": {
+        "none": 10
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/sc25-635fd71a",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/sc25-635fd71a",
+      "source": "derived",
+      "recount": 10,
+      "summary": 10,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/sp80-589a99af",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 3
+      },
+      "summary": {
+        "edge rows only, one cell": 3
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/sp80-589a99af",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/sp80-589a99af",
+      "source": "derived",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/su15-1944f8ab",
+      "source": "field",
+      "recount": {
+        "none": 3
+      },
+      "summary": {
+        "none": 3
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/su15-1944f8ab",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/su15-1944f8ab",
+      "source": "derived",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_classes/tn36-ef4dde99",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 1
+      },
+      "summary": {
+        "edge rows only, one cell": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/tn36-ef4dde99",
+      "source": "derived",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/tn36-ef4dde99",
+      "source": "derived",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/next_action_classes",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/elsewhere_plus_status_differs/total",
+      "source": "derived",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "derived/next_action/with_recorded_next_action/total",
+      "source": "derived",
+      "recount": 492,
+      "summary": 492,
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/bp35-0a0ad940",
+      "source": "field",
+      "recount": {
+        "elsewhere": 13,
+        "frame count only": 1
+      },
+      "summary": {
+        "elsewhere": 13,
+        "frame count only": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/dc22-fdcac232",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 7
+      },
+      "summary": {
+        "edge rows only, one cell": 7
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/g50t-5849a774",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 119,
+        "elsewhere": 106,
+        "game status differs": 4
+      },
+      "summary": {
+        "edge rows only, one cell": 119,
+        "elsewhere": 106,
+        "game status differs": 4
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/re86-8af5384d",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 9
+      },
+      "summary": {
+        "edge rows only, one cell": 9
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/sb26-7fbdac44",
+      "source": "field",
+      "recount": {
+        "elsewhere": 9,
+        "not run": 2
+      },
+      "summary": {
+        "elsewhere": 9,
+        "not run": 2
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/sc25-635fd71a",
+      "source": "field",
+      "recount": {
+        "elsewhere": 1
+      },
+      "summary": {
+        "elsewhere": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/sp80-589a99af",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 2
+      },
+      "summary": {
+        "edge rows only, one cell": 2
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/su15-1944f8ab",
+      "source": "field",
+      "recount": {
+        "elsewhere": 2
+      },
+      "summary": {
+        "elsewhere": 2
+      },
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/probes/tn36-ef4dde99",
+      "source": "field",
+      "recount": {
+        "edge rows only, one cell": 1
+      },
+      "summary": {
+        "edge rows only, one cell": 1
+      },
+      "result": "agree"
+    },
+    {
+      "value": "keys/witness_classes/probes",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/proposed_sequence/sc25-635fd71a",
+      "source": "field",
+      "recount": {
+        "elsewhere": 7
+      },
+      "summary": {
+        "elsewhere": 7
+      },
+      "result": "agree"
+    },
+    {
+      "value": "keys/witness_classes/proposed_sequence",
+      "source": "derived",
+      "recount": [
+        "sc25-635fd71a"
+      ],
+      "summary": [
+        "sc25-635fd71a"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "witness_classes/proposed_sequence_witnesses",
+      "source": "field",
+      "recount": [
+        {
+          "pair": 270,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 5,
+              "shown": true,
+              "first_step": 4,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 271,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 273,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 274,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 275,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 7,
+              "shown": true,
+              "first_step": 6,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": false,
+              "first_step": null,
+              "first_class": "none",
+              "last_class": "none"
+            }
+          ]
+        },
+        {
+          "pair": 276,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 277,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 7,
+              "shown": true,
+              "first_step": 6,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "pair": 270,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 5,
+              "shown": true,
+              "first_step": 4,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 271,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 273,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 274,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 275,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 7,
+              "shown": true,
+              "first_step": 6,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": false,
+              "first_step": null,
+              "first_class": "none",
+              "last_class": "none"
+            }
+          ]
+        },
+        {
+          "pair": 276,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        },
+        {
+          "pair": 277,
+          "game_id": "sc25-635fd71a",
+          "counted": true,
+          "witnesses": [
+            {
+              "witness": 0,
+              "n_steps": 4,
+              "shown": true,
+              "first_step": 3,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 1,
+              "n_steps": 7,
+              "shown": true,
+              "first_step": 6,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            },
+            {
+              "witness": 2,
+              "n_steps": 3,
+              "shown": true,
+              "first_step": 2,
+              "first_class": "elsewhere",
+              "last_class": "elsewhere"
+            }
+          ]
+        }
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "skipped/n",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "skipped/by_reason",
+      "source": "field",
+      "recount": {
+        "next action: not asked (no line s+1)": 1,
+        "not_in_cache": 2
+      },
+      "summary": {
+        "next action: not asked (no line s+1)": 1,
+        "not_in_cache": 2
+      },
+      "result": "agree"
+    },
+    {
+      "value": "g50t_scores/n_recordings",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "g50t_scores/n_rows",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "g50t_scores/rows_per_harness",
+      "source": "field",
+      "recount": {
+        "provider_adapter": 4,
+        "standard": 5
+      },
+      "summary": {
+        "standard": 5,
+        "provider_adapter": 4
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-1-sol-medium-provider-adapter",
+        "base_config": "openai-gpt-6-1-sol-medium",
+        "harness": "provider_adapter",
+        "score": 100
+      },
+      "summary": {
+        "config": "openai-gpt-6-1-sol-medium-provider-adapter",
+        "base_config": "openai-gpt-6-1-sol-medium",
+        "harness": "provider_adapter",
+        "score": 100
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/2e430d6b-cbe7-403f-a755-c2593bdd8fb7",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-astra-low-provider-adapter",
+        "base_config": "openai-gpt-6-astra-low",
+        "harness": "provider_adapter",
+        "score": 100
+      },
+      "summary": {
+        "config": "openai-gpt-6-astra-low-provider-adapter",
+        "base_config": "openai-gpt-6-astra-low",
+        "harness": "provider_adapter",
+        "score": 100
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/9ab081d6-34d8-4769-bdce-968b829f1091",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-astra-high-provider-adapter",
+        "base_config": "openai-gpt-6-astra-high",
+        "harness": "provider_adapter",
+        "score": 100
+      },
+      "summary": {
+        "config": "openai-gpt-6-astra-high-provider-adapter",
+        "base_config": "openai-gpt-6-astra-high",
+        "harness": "provider_adapter",
+        "score": 100
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+      "source": "derived",
+      "recount": {
+        "config": "anthropic-claude-opus-5-high",
+        "base_config": "anthropic-claude-opus-5-high",
+        "harness": "standard",
+        "score": 0
+      },
+      "summary": {
+        "config": "anthropic-claude-opus-5-high",
+        "base_config": "anthropic-claude-opus-5-high",
+        "harness": "standard",
+        "score": 0
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/a7d461a8-28ac-42fc-abe1-70668daabda6",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-1-sol-low-provider-adapter",
+        "base_config": "openai-gpt-6-1-sol-low",
+        "harness": "provider_adapter",
+        "score": 95.8148871392386
+      },
+      "summary": {
+        "config": "openai-gpt-6-1-sol-low-provider-adapter",
+        "base_config": "openai-gpt-6-1-sol-low",
+        "harness": "provider_adapter",
+        "score": 95.8148871392386
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/b47b66b2-7c25-463d-a94e-60847dc4cf65",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-astra-high",
+        "base_config": "openai-gpt-6-astra-high",
+        "harness": "standard",
+        "score": 0
+      },
+      "summary": {
+        "config": "openai-gpt-6-astra-high",
+        "base_config": "openai-gpt-6-astra-high",
+        "harness": "standard",
+        "score": 0
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/c322dbc5-0164-41fe-bfce-95af3b741a6e",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-1-sol-low",
+        "base_config": "openai-gpt-6-1-sol-low",
+        "harness": "standard",
+        "score": 0
+      },
+      "summary": {
+        "config": "openai-gpt-6-1-sol-low",
+        "base_config": "openai-gpt-6-1-sol-low",
+        "harness": "standard",
+        "score": 0
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-1-sol-medium",
+        "base_config": "openai-gpt-6-1-sol-medium",
+        "harness": "standard",
+        "score": 0
+      },
+      "summary": {
+        "config": "openai-gpt-6-1-sol-medium",
+        "base_config": "openai-gpt-6-1-sol-medium",
+        "harness": "standard",
+        "score": 0
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/by_guid/ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+      "source": "derived",
+      "recount": {
+        "config": "openai-gpt-6-astra-low",
+        "base_config": "openai-gpt-6-astra-low",
+        "harness": "standard",
+        "score": 0
+      },
+      "summary": {
+        "config": "openai-gpt-6-astra-low",
+        "base_config": "openai-gpt-6-astra-low",
+        "harness": "standard",
+        "score": 0
+      },
+      "result": "agree"
+    },
+    {
+      "value": "derived/g50t_scores/guids",
+      "source": "derived",
+      "recount": [
+        "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+        "2e430d6b-cbe7-403f-a755-c2593bdd8fb7",
+        "9ab081d6-34d8-4769-bdce-968b829f1091",
+        "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "a7d461a8-28ac-42fc-abe1-70668daabda6",
+        "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "ef83ed9e-adff-43b7-ab5d-22af643b1b93"
+      ],
+      "summary": [
+        "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+        "2e430d6b-cbe7-403f-a755-c2593bdd8fb7",
+        "9ab081d6-34d8-4769-bdce-968b829f1091",
+        "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "a7d461a8-28ac-42fc-abe1-70668daabda6",
+        "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "ef83ed9e-adff-43b7-ab5d-22af643b1b93"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "g50t_scores/configs_with_both_harnesses",
+      "source": "field",
+      "recount": [
+        "openai-gpt-6-1-sol-low",
+        "openai-gpt-6-1-sol-medium",
+        "openai-gpt-6-astra-high",
+        "openai-gpt-6-astra-low"
+      ],
+      "summary": [
+        "openai-gpt-6-1-sol-low",
+        "openai-gpt-6-1-sol-medium",
+        "openai-gpt-6-astra-high",
+        "openai-gpt-6-astra-low"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/total",
+      "source": "field",
+      "recount": 404,
+      "summary": 404,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/bp35-0a0ad940",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/dc22-fdcac232",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/g50t-5849a774",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/re86-8af5384d",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/sb26-7fbdac44",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/sc25-635fd71a",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/sp80-589a99af",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/su15-1944f8ab",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_game/tn36-ef4dde99",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/matched_steps/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_config/anthropic-claude-opus-5-high",
+      "source": "field",
+      "recount": 57,
+      "summary": 57,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_config/openai-gpt-6-1-sol-low",
+      "source": "field",
+      "recount": 57,
+      "summary": 57,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_config/openai-gpt-6-1-sol-medium",
+      "source": "field",
+      "recount": 78,
+      "summary": 78,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_config/openai-gpt-6-astra-high",
+      "source": "field",
+      "recount": 110,
+      "summary": 110,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/per_config/openai-gpt-6-astra-low",
+      "source": "field",
+      "recount": 102,
+      "summary": 102,
+      "result": "agree"
+    },
+    {
+      "value": "keys/matched_steps/per_config",
+      "source": "derived",
+      "recount": [
+        "anthropic-claude-opus-5-high",
+        "openai-gpt-6-1-sol-low",
+        "openai-gpt-6-1-sol-medium",
+        "openai-gpt-6-astra-high",
+        "openai-gpt-6-astra-low"
+      ],
+      "summary": [
+        "anthropic-claude-opus-5-high",
+        "openai-gpt-6-1-sol-low",
+        "openai-gpt-6-1-sol-medium",
+        "openai-gpt-6-astra-high",
+        "openai-gpt-6-astra-low"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/g50t",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps/other_games",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/total",
+      "source": "field",
+      "recount": 23,
+      "summary": 23,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/bp35-0a0ad940",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/dc22-fdcac232",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/g50t-5849a774",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/re86-8af5384d",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/sb26-7fbdac44",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/sc25-635fd71a",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/sp80-589a99af",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/su15-1944f8ab",
+      "source": "field",
+      "recount": 2,
+      "summary": 2,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_game/tn36-ef4dde99",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/runs_with_matched_step/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_config/anthropic-claude-opus-5-high",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_config/openai-gpt-6-1-sol-low",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_config/openai-gpt-6-1-sol-medium",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_config/openai-gpt-6-astra-high",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/per_config/openai-gpt-6-astra-low",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "keys/runs_with_matched_step/per_config",
+      "source": "derived",
+      "recount": [
+        "anthropic-claude-opus-5-high",
+        "openai-gpt-6-1-sol-low",
+        "openai-gpt-6-1-sol-medium",
+        "openai-gpt-6-astra-high",
+        "openai-gpt-6-astra-low"
+      ],
+      "summary": [
+        "anthropic-claude-opus-5-high",
+        "openai-gpt-6-1-sol-low",
+        "openai-gpt-6-1-sol-medium",
+        "openai-gpt-6-astra-high",
+        "openai-gpt-6-astra-low"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/g50t",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "runs_with_matched_step/other_games",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/bp35-0a0ad940/steps",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/bp35-0a0ad940/has_notes",
+      "source": "field",
+      "recount": 14,
+      "summary": 14,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/bp35-0a0ad940/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/dc22-fdcac232/steps",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/dc22-fdcac232/has_notes",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/dc22-fdcac232/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/g50t-5849a774/steps",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/g50t-5849a774/has_notes",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/g50t-5849a774/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/re86-8af5384d/steps",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/re86-8af5384d/has_notes",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/re86-8af5384d/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sb26-7fbdac44/steps",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sb26-7fbdac44/has_notes",
+      "source": "field",
+      "recount": 8,
+      "summary": 8,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sb26-7fbdac44/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sc25-635fd71a/steps",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sc25-635fd71a/has_notes",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sc25-635fd71a/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sp80-589a99af/steps",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sp80-589a99af/has_notes",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/sp80-589a99af/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/su15-1944f8ab/steps",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/su15-1944f8ab/has_notes",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/su15-1944f8ab/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/tn36-ef4dde99/steps",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/tn36-ef4dde99/has_notes",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/per_game/tn36-ef4dde99/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "keys/notes_at_matched_steps/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/g50t/steps",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/g50t/has_notes",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/g50t/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/other_games/steps",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/other_games/has_notes",
+      "source": "field",
+      "recount": 40,
+      "summary": 40,
+      "result": "agree"
+    },
+    {
+      "value": "notes_at_matched_steps/other_games/inconsistent",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/bp35-0a0ad940/steps",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/bp35-0a0ad940/with_next_action",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/bp35-0a0ad940/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/bp35-0a0ad940/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/bp35-0a0ad940/edge_cell_only",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/bp35-0a0ad940/no_difference",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/dc22-fdcac232/steps",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/dc22-fdcac232/with_next_action",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/dc22-fdcac232/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/dc22-fdcac232/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/dc22-fdcac232/edge_cell_only",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/dc22-fdcac232/no_difference",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/g50t-5849a774/steps",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/g50t-5849a774/with_next_action",
+      "source": "field",
+      "recount": 335,
+      "summary": 335,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/g50t-5849a774/play_area",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/g50t-5849a774/ends_game_one_state",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/g50t-5849a774/edge_cell_only",
+      "source": "field",
+      "recount": 174,
+      "summary": 174,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/g50t-5849a774/no_difference",
+      "source": "field",
+      "recount": 150,
+      "summary": 150,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/re86-8af5384d/steps",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/re86-8af5384d/with_next_action",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/re86-8af5384d/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/re86-8af5384d/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/re86-8af5384d/edge_cell_only",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/re86-8af5384d/no_difference",
+      "source": "field",
+      "recount": 12,
+      "summary": 12,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sb26-7fbdac44/steps",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sb26-7fbdac44/with_next_action",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sb26-7fbdac44/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sb26-7fbdac44/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sb26-7fbdac44/edge_cell_only",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sb26-7fbdac44/no_difference",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sc25-635fd71a/steps",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sc25-635fd71a/with_next_action",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sc25-635fd71a/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sc25-635fd71a/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sc25-635fd71a/edge_cell_only",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sc25-635fd71a/no_difference",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sp80-589a99af/steps",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sp80-589a99af/with_next_action",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sp80-589a99af/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sp80-589a99af/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sp80-589a99af/edge_cell_only",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/sp80-589a99af/no_difference",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/su15-1944f8ab/steps",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/su15-1944f8ab/with_next_action",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/su15-1944f8ab/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/su15-1944f8ab/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/su15-1944f8ab/edge_cell_only",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/su15-1944f8ab/no_difference",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/tn36-ef4dde99/steps",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/tn36-ef4dde99/with_next_action",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/tn36-ef4dde99/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/tn36-ef4dde99/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/tn36-ef4dde99/edge_cell_only",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/per_game/tn36-ef4dde99/no_difference",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "keys/next_action_at_matched_steps/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/g50t/steps",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/g50t/with_next_action",
+      "source": "field",
+      "recount": 335,
+      "summary": 335,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/g50t/play_area",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/g50t/ends_game_one_state",
+      "source": "field",
+      "recount": 5,
+      "summary": 5,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/g50t/edge_cell_only",
+      "source": "field",
+      "recount": 174,
+      "summary": 174,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/g50t/no_difference",
+      "source": "field",
+      "recount": 150,
+      "summary": 150,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/other_games/steps",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/other_games/with_next_action",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/other_games/play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/other_games/ends_game_one_state",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/other_games/edge_cell_only",
+      "source": "field",
+      "recount": 10,
+      "summary": 10,
+      "result": "agree"
+    },
+    {
+      "value": "next_action_at_matched_steps/other_games/no_difference",
+      "source": "field",
+      "recount": 58,
+      "summary": 58,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/total",
+      "source": "field",
+      "recount": 59,
+      "summary": 59,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/per_game/bp35-0a0ad940",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/per_game/g50t-5849a774",
+      "source": "field",
+      "recount": 40,
+      "summary": 40,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/per_game/sb26-7fbdac44",
+      "source": "field",
+      "recount": 4,
+      "summary": 4,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/per_game/sc25-635fd71a",
+      "source": "field",
+      "recount": 7,
+      "summary": 7,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/per_game/su15-1944f8ab",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/episodes_play_area/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "g50t-5849a774",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "su15-1944f8ab"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "g50t-5849a774",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "su15-1944f8ab"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/g50t",
+      "source": "field",
+      "recount": 40,
+      "summary": 40,
+      "result": "agree"
+    },
+    {
+      "value": "episodes_play_area/other_games",
+      "source": "field",
+      "recount": 19,
+      "summary": 19,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/bp35-0a0ad940/steps",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/bp35-0a0ad940/witness_play_area",
+      "source": "field",
+      "recount": 16,
+      "summary": 16,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/bp35-0a0ad940/measured",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/bp35-0a0ad940/measured_equals_window",
+      "source": "field",
+      "recount": 18,
+      "summary": 18,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/dc22-fdcac232/steps",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/dc22-fdcac232/witness_play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/dc22-fdcac232/measured",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/dc22-fdcac232/measured_equals_window",
+      "source": "field",
+      "recount": 6,
+      "summary": 6,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/g50t-5849a774/steps",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/g50t-5849a774/witness_play_area",
+      "source": "field",
+      "recount": 181,
+      "summary": 181,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/g50t-5849a774/measured",
+      "source": "field",
+      "recount": 335,
+      "summary": 335,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/g50t-5849a774/measured_equals_window",
+      "source": "field",
+      "recount": 335,
+      "summary": 335,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/re86-8af5384d/steps",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/re86-8af5384d/witness_play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/re86-8af5384d/measured",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/re86-8af5384d/measured_equals_window",
+      "source": "field",
+      "recount": 17,
+      "summary": 17,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sb26-7fbdac44/steps",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sb26-7fbdac44/witness_play_area",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sb26-7fbdac44/measured",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sb26-7fbdac44/measured_equals_window",
+      "source": "field",
+      "recount": 11,
+      "summary": 11,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sc25-635fd71a/steps",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sc25-635fd71a/witness_play_area",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sc25-635fd71a/measured",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sc25-635fd71a/measured_equals_window",
+      "source": "field",
+      "recount": 9,
+      "summary": 9,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sp80-589a99af/steps",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sp80-589a99af/witness_play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sp80-589a99af/measured",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/sp80-589a99af/measured_equals_window",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/su15-1944f8ab/steps",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/su15-1944f8ab/witness_play_area",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/su15-1944f8ab/measured",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/su15-1944f8ab/measured_equals_window",
+      "source": "field",
+      "recount": 3,
+      "summary": 3,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/tn36-ef4dde99/steps",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/tn36-ef4dde99/witness_play_area",
+      "source": "field",
+      "recount": 0,
+      "summary": 0,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/tn36-ef4dde99/measured",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/per_game/tn36-ef4dde99/measured_equals_window",
+      "source": "field",
+      "recount": 1,
+      "summary": 1,
+      "result": "agree"
+    },
+    {
+      "value": "keys/matched_steps_extra/per_game",
+      "source": "derived",
+      "recount": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "summary": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "g50t-5849a774",
+        "re86-8af5384d",
+        "sb26-7fbdac44",
+        "sc25-635fd71a",
+        "sp80-589a99af",
+        "su15-1944f8ab",
+        "tn36-ef4dde99"
+      ],
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/g50t/steps",
+      "source": "field",
+      "recount": 336,
+      "summary": 336,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/g50t/witness_play_area",
+      "source": "field",
+      "recount": 181,
+      "summary": 181,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/g50t/measured",
+      "source": "field",
+      "recount": 335,
+      "summary": 335,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/g50t/measured_equals_window",
+      "source": "field",
+      "recount": 335,
+      "summary": 335,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/other_games/steps",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/other_games/witness_play_area",
+      "source": "field",
+      "recount": 39,
+      "summary": 39,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/other_games/measured",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "matched_steps_extra/other_games/measured_equals_window",
+      "source": "field",
+      "recount": 68,
+      "summary": 68,
+      "result": "agree"
+    },
+    {
+      "value": "definitions_version",
+      "source": "field",
+      "recount": "realplay-spec-2026-11-29.3",
+      "summary": "realplay-spec-2026-11-29.3",
+      "result": "agree"
+    }
+  ],
+  "inputs": {
+    "summary_sha256": "3623ac3f022d0b29ce92320c14faaeac807bcc43279f29d8e674fafaaf9c9087",
+    "rows_sha256": "55896584285a70ae47a961398c50a080cb0f1b28f6fbc7fae9fecbd38bfd0dc4",
+    "pairs_sha256": "1274f8bccea3022581634302e6e277e6a7e6f806ee56a5a146e426a69cfcca26",
+    "g50t_recordings": "PERSISTGYM_RAW_DIR/arc_public/recordings/g50t-5849a774/*.ndjson",
+    "sessions": "PERSISTGYM_RAW_DIR/arc_public/sessions/<guid>.json, field environments[0].runs[0].score"
+  }
+}

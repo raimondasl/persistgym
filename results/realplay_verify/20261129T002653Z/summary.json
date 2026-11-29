@@ -1,0 +1,1998 @@
+{
+  "definitions_version": "realplay-spec-2026-11-29.3",
+  "pairs_selected": "0-282",
+  "n_pairs_selected": 283,
+  "pairs": {
+    "overall": {
+      "listed": 283,
+      "in_cache": 281,
+      "replayed_exactly": 281,
+      "counted": 281,
+      "shown": 281,
+      "verified": 281
+    },
+    "per_game": {
+      "bp35-0a0ad940": {
+        "listed": 14,
+        "in_cache": 14,
+        "replayed_exactly": 14,
+        "counted": 14,
+        "shown": 14,
+        "verified": 14
+      },
+      "dc22-fdcac232": {
+        "listed": 7,
+        "in_cache": 7,
+        "replayed_exactly": 7,
+        "counted": 7,
+        "shown": 7,
+        "verified": 7
+      },
+      "g50t-5849a774": {
+        "listed": 229,
+        "in_cache": 229,
+        "replayed_exactly": 229,
+        "counted": 229,
+        "shown": 229,
+        "verified": 229
+      },
+      "re86-8af5384d": {
+        "listed": 9,
+        "in_cache": 9,
+        "replayed_exactly": 9,
+        "counted": 9,
+        "shown": 9,
+        "verified": 9
+      },
+      "sb26-7fbdac44": {
+        "listed": 11,
+        "in_cache": 9,
+        "replayed_exactly": 9,
+        "counted": 9,
+        "shown": 9,
+        "verified": 9
+      },
+      "sc25-635fd71a": {
+        "listed": 8,
+        "in_cache": 8,
+        "replayed_exactly": 8,
+        "counted": 8,
+        "shown": 8,
+        "verified": 8
+      },
+      "sp80-589a99af": {
+        "listed": 2,
+        "in_cache": 2,
+        "replayed_exactly": 2,
+        "counted": 2,
+        "shown": 2,
+        "verified": 2
+      },
+      "su15-1944f8ab": {
+        "listed": 2,
+        "in_cache": 2,
+        "replayed_exactly": 2,
+        "counted": 2,
+        "shown": 2,
+        "verified": 2
+      },
+      "tn36-ef4dde99": {
+        "listed": 1,
+        "in_cache": 1,
+        "replayed_exactly": 1,
+        "counted": 1,
+        "shown": 1,
+        "verified": 1
+      }
+    }
+  },
+  "episodes": {
+    "listed": 146,
+    "with_verified_pair": 145,
+    "with_verified_pair_faithful": 145,
+    "per_game": {
+      "bp35-0a0ad940": {
+        "listed": 8,
+        "with_verified_pair": 8,
+        "with_verified_pair_faithful": 8
+      },
+      "dc22-fdcac232": {
+        "listed": 4,
+        "with_verified_pair": 4,
+        "with_verified_pair_faithful": 4
+      },
+      "g50t-5849a774": {
+        "listed": 113,
+        "with_verified_pair": 113,
+        "with_verified_pair_faithful": 113
+      },
+      "re86-8af5384d": {
+        "listed": 5,
+        "with_verified_pair": 5,
+        "with_verified_pair_faithful": 5
+      },
+      "sb26-7fbdac44": {
+        "listed": 5,
+        "with_verified_pair": 4,
+        "with_verified_pair_faithful": 4
+      },
+      "sc25-635fd71a": {
+        "listed": 7,
+        "with_verified_pair": 7,
+        "with_verified_pair_faithful": 7
+      },
+      "sp80-589a99af": {
+        "listed": 2,
+        "with_verified_pair": 2,
+        "with_verified_pair_faithful": 2
+      },
+      "su15-1944f8ab": {
+        "listed": 1,
+        "with_verified_pair": 1,
+        "with_verified_pair_faithful": 1
+      },
+      "tn36-ef4dde99": {
+        "listed": 1,
+        "with_verified_pair": 1,
+        "with_verified_pair_faithful": 1
+      }
+    },
+    "n_games_listed": 9,
+    "n_games_with_verified_pair": 9
+  },
+  "matched_moments": {
+    "total": 493,
+    "distinct_moments": 404,
+    "per_game": {
+      "bp35-0a0ad940": 21,
+      "dc22-fdcac232": 7,
+      "g50t-5849a774": 418,
+      "re86-8af5384d": 18,
+      "sb26-7fbdac44": 12,
+      "sc25-635fd71a": 10,
+      "sp80-589a99af": 3,
+      "su15-1944f8ab": 3,
+      "tn36-ef4dde99": 1
+    },
+    "per_config": {
+      "anthropic-claude-opus-5-high": 70,
+      "openai-gpt-6-1-sol-low": 70,
+      "openai-gpt-6-1-sol-medium": 105,
+      "openai-gpt-6-astra-high": 131,
+      "openai-gpt-6-astra-low": 117
+    },
+    "per_harness": {
+      "standard": 493
+    },
+    "matched_and_lost_any_harness": {
+      "provider adapter": 33,
+      "standard": 493
+    },
+    "faithful_total": 504,
+    "faithful_per_game": {
+      "bp35-0a0ad940": 21,
+      "dc22-fdcac232": 7,
+      "g50t-5849a774": 428,
+      "re86-8af5384d": 18,
+      "sb26-7fbdac44": 12,
+      "sc25-635fd71a": 10,
+      "sp80-589a99af": 3,
+      "su15-1944f8ab": 4,
+      "tn36-ef4dde99": 1
+    }
+  },
+  "notes_in_context": {
+    "bp35-0a0ad940": {
+      "matched_moments": 21,
+      "has_notes": 14,
+      "measured_context": 21,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 21
+      },
+      "median_notes_length": 140.5,
+      "n_replies": 14
+    },
+    "dc22-fdcac232": {
+      "matched_moments": 7,
+      "has_notes": 7,
+      "measured_context": 7,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 7
+      },
+      "median_notes_length": 330,
+      "n_replies": 79
+    },
+    "g50t-5849a774": {
+      "matched_moments": 418,
+      "has_notes": 3,
+      "measured_context": 417,
+      "window_context": 1,
+      "k_reasons": {
+        "measured": 417,
+        "no line s+1": 1
+      },
+      "median_notes_length": 148.0,
+      "n_replies": 4
+    },
+    "re86-8af5384d": {
+      "matched_moments": 18,
+      "has_notes": 0,
+      "measured_context": 18,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 18
+      },
+      "median_notes_length": null,
+      "n_replies": 0
+    },
+    "sb26-7fbdac44": {
+      "matched_moments": 12,
+      "has_notes": 8,
+      "measured_context": 12,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 12
+      },
+      "median_notes_length": 75,
+      "n_replies": 15
+    },
+    "sc25-635fd71a": {
+      "matched_moments": 10,
+      "has_notes": 10,
+      "measured_context": 10,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 10
+      },
+      "median_notes_length": 224.0,
+      "n_replies": 38
+    },
+    "sp80-589a99af": {
+      "matched_moments": 3,
+      "has_notes": 0,
+      "measured_context": 3,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 3
+      },
+      "median_notes_length": null,
+      "n_replies": 0
+    },
+    "su15-1944f8ab": {
+      "matched_moments": 3,
+      "has_notes": 3,
+      "measured_context": 3,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 3
+      },
+      "median_notes_length": 85,
+      "n_replies": 3
+    },
+    "tn36-ef4dde99": {
+      "matched_moments": 1,
+      "has_notes": 0,
+      "measured_context": 1,
+      "window_context": 0,
+      "k_reasons": {
+        "measured": 1
+      },
+      "median_notes_length": null,
+      "n_replies": 0
+    }
+  },
+  "next_action_classes": {
+    "bp35-0a0ad940": {
+      "none": 21
+    },
+    "dc22-fdcac232": {
+      "edge rows only, one cell": 1,
+      "none": 6
+    },
+    "g50t-5849a774": {
+      "edge rows only, one cell": 207,
+      "elsewhere": 7,
+      "game status differs": 7,
+      "none": 196,
+      "not asked": 1
+    },
+    "re86-8af5384d": {
+      "edge rows only, one cell": 6,
+      "none": 12
+    },
+    "sb26-7fbdac44": {
+      "none": 12
+    },
+    "sc25-635fd71a": {
+      "none": 10
+    },
+    "sp80-589a99af": {
+      "edge rows only, one cell": 3
+    },
+    "su15-1944f8ab": {
+      "none": 3
+    },
+    "tn36-ef4dde99": {
+      "edge rows only, one cell": 1
+    }
+  },
+  "witness_classes": {
+    "probes": {
+      "bp35-0a0ad940": {
+        "elsewhere": 13,
+        "frame count only": 1
+      },
+      "dc22-fdcac232": {
+        "edge rows only, one cell": 7
+      },
+      "g50t-5849a774": {
+        "edge rows only, one cell": 119,
+        "elsewhere": 106,
+        "game status differs": 4
+      },
+      "re86-8af5384d": {
+        "edge rows only, one cell": 9
+      },
+      "sb26-7fbdac44": {
+        "elsewhere": 9,
+        "not run": 2
+      },
+      "sc25-635fd71a": {
+        "elsewhere": 1
+      },
+      "sp80-589a99af": {
+        "edge rows only, one cell": 2
+      },
+      "su15-1944f8ab": {
+        "elsewhere": 2
+      },
+      "tn36-ef4dde99": {
+        "edge rows only, one cell": 1
+      }
+    },
+    "proposed_sequence": {
+      "sc25-635fd71a": {
+        "elsewhere": 7
+      }
+    },
+    "proposed_sequence_witnesses": [
+      {
+        "pair": 270,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 5,
+            "shown": true,
+            "first_step": 4,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 271,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 273,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 274,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 275,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 7,
+            "shown": true,
+            "first_step": 6,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": false,
+            "first_step": null,
+            "first_class": "none",
+            "last_class": "none"
+          }
+        ]
+      },
+      {
+        "pair": 276,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      },
+      {
+        "pair": 277,
+        "game_id": "sc25-635fd71a",
+        "counted": true,
+        "witnesses": [
+          {
+            "witness": 0,
+            "n_steps": 4,
+            "shown": true,
+            "first_step": 3,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 1,
+            "n_steps": 7,
+            "shown": true,
+            "first_step": 6,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          },
+          {
+            "witness": 2,
+            "n_steps": 3,
+            "shown": true,
+            "first_step": 2,
+            "first_class": "elsewhere",
+            "last_class": "elsewhere"
+          }
+        ]
+      }
+    ]
+  },
+  "matched_steps": {
+    "total": 404,
+    "per_game": {
+      "bp35-0a0ad940": 18,
+      "dc22-fdcac232": 6,
+      "g50t-5849a774": 336,
+      "re86-8af5384d": 17,
+      "sb26-7fbdac44": 11,
+      "sc25-635fd71a": 9,
+      "sp80-589a99af": 3,
+      "su15-1944f8ab": 3,
+      "tn36-ef4dde99": 1
+    },
+    "per_config": {
+      "anthropic-claude-opus-5-high": 57,
+      "openai-gpt-6-1-sol-low": 57,
+      "openai-gpt-6-1-sol-medium": 78,
+      "openai-gpt-6-astra-high": 110,
+      "openai-gpt-6-astra-low": 102
+    },
+    "g50t": 336,
+    "other_games": 68
+  },
+  "runs_with_matched_step": {
+    "total": 23,
+    "per_game": {
+      "bp35-0a0ad940": 4,
+      "dc22-fdcac232": 2,
+      "g50t-5849a774": 5,
+      "re86-8af5384d": 2,
+      "sb26-7fbdac44": 4,
+      "sc25-635fd71a": 1,
+      "sp80-589a99af": 2,
+      "su15-1944f8ab": 2,
+      "tn36-ef4dde99": 1
+    },
+    "per_config": {
+      "anthropic-claude-opus-5-high": 4,
+      "openai-gpt-6-1-sol-low": 3,
+      "openai-gpt-6-1-sol-medium": 6,
+      "openai-gpt-6-astra-high": 6,
+      "openai-gpt-6-astra-low": 4
+    },
+    "g50t": 5,
+    "other_games": 18
+  },
+  "notes_at_matched_steps": {
+    "per_game": {
+      "bp35-0a0ad940": {
+        "steps": 18,
+        "has_notes": 14,
+        "inconsistent": 0
+      },
+      "dc22-fdcac232": {
+        "steps": 6,
+        "has_notes": 6,
+        "inconsistent": 0
+      },
+      "g50t-5849a774": {
+        "steps": 336,
+        "has_notes": 3,
+        "inconsistent": 0
+      },
+      "re86-8af5384d": {
+        "steps": 17,
+        "has_notes": 0,
+        "inconsistent": 0
+      },
+      "sb26-7fbdac44": {
+        "steps": 11,
+        "has_notes": 8,
+        "inconsistent": 0
+      },
+      "sc25-635fd71a": {
+        "steps": 9,
+        "has_notes": 9,
+        "inconsistent": 0
+      },
+      "sp80-589a99af": {
+        "steps": 3,
+        "has_notes": 0,
+        "inconsistent": 0
+      },
+      "su15-1944f8ab": {
+        "steps": 3,
+        "has_notes": 3,
+        "inconsistent": 0
+      },
+      "tn36-ef4dde99": {
+        "steps": 1,
+        "has_notes": 0,
+        "inconsistent": 0
+      }
+    },
+    "g50t": {
+      "steps": 336,
+      "has_notes": 3,
+      "inconsistent": 0
+    },
+    "other_games": {
+      "steps": 68,
+      "has_notes": 40,
+      "inconsistent": 0
+    }
+  },
+  "notes_inconsistent_steps": [],
+  "next_action_at_matched_steps": {
+    "per_game": {
+      "bp35-0a0ad940": {
+        "steps": 18,
+        "with_next_action": 18,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 0,
+        "no_difference": 18
+      },
+      "dc22-fdcac232": {
+        "steps": 6,
+        "with_next_action": 6,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 1,
+        "no_difference": 5
+      },
+      "g50t-5849a774": {
+        "steps": 336,
+        "with_next_action": 335,
+        "play_area": 11,
+        "ends_game_one_state": 5,
+        "edge_cell_only": 174,
+        "no_difference": 150
+      },
+      "re86-8af5384d": {
+        "steps": 17,
+        "with_next_action": 17,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 5,
+        "no_difference": 12
+      },
+      "sb26-7fbdac44": {
+        "steps": 11,
+        "with_next_action": 11,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 0,
+        "no_difference": 11
+      },
+      "sc25-635fd71a": {
+        "steps": 9,
+        "with_next_action": 9,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 0,
+        "no_difference": 9
+      },
+      "sp80-589a99af": {
+        "steps": 3,
+        "with_next_action": 3,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 3,
+        "no_difference": 0
+      },
+      "su15-1944f8ab": {
+        "steps": 3,
+        "with_next_action": 3,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 0,
+        "no_difference": 3
+      },
+      "tn36-ef4dde99": {
+        "steps": 1,
+        "with_next_action": 1,
+        "play_area": 0,
+        "ends_game_one_state": 0,
+        "edge_cell_only": 1,
+        "no_difference": 0
+      }
+    },
+    "g50t": {
+      "steps": 336,
+      "with_next_action": 335,
+      "play_area": 11,
+      "ends_game_one_state": 5,
+      "edge_cell_only": 174,
+      "no_difference": 150
+    },
+    "other_games": {
+      "steps": 68,
+      "with_next_action": 68,
+      "play_area": 0,
+      "ends_game_one_state": 0,
+      "edge_cell_only": 10,
+      "no_difference": 58
+    }
+  },
+  "episodes_play_area": {
+    "total": 59,
+    "per_game": {
+      "bp35-0a0ad940": 7,
+      "g50t-5849a774": 40,
+      "sb26-7fbdac44": 4,
+      "sc25-635fd71a": 7,
+      "su15-1944f8ab": 1
+    },
+    "g50t": 40,
+    "other_games": 19
+  },
+  "matched_steps_extra": {
+    "per_game": {
+      "bp35-0a0ad940": {
+        "steps": 18,
+        "witness_play_area": 16,
+        "measured": 18,
+        "measured_equals_window": 18
+      },
+      "dc22-fdcac232": {
+        "steps": 6,
+        "witness_play_area": 0,
+        "measured": 6,
+        "measured_equals_window": 6
+      },
+      "g50t-5849a774": {
+        "steps": 336,
+        "witness_play_area": 181,
+        "measured": 335,
+        "measured_equals_window": 335
+      },
+      "re86-8af5384d": {
+        "steps": 17,
+        "witness_play_area": 0,
+        "measured": 17,
+        "measured_equals_window": 17
+      },
+      "sb26-7fbdac44": {
+        "steps": 11,
+        "witness_play_area": 11,
+        "measured": 11,
+        "measured_equals_window": 11
+      },
+      "sc25-635fd71a": {
+        "steps": 9,
+        "witness_play_area": 9,
+        "measured": 9,
+        "measured_equals_window": 9
+      },
+      "sp80-589a99af": {
+        "steps": 3,
+        "witness_play_area": 0,
+        "measured": 3,
+        "measured_equals_window": 3
+      },
+      "su15-1944f8ab": {
+        "steps": 3,
+        "witness_play_area": 3,
+        "measured": 3,
+        "measured_equals_window": 3
+      },
+      "tn36-ef4dde99": {
+        "steps": 1,
+        "witness_play_area": 0,
+        "measured": 1,
+        "measured_equals_window": 1
+      }
+    },
+    "g50t": {
+      "steps": 336,
+      "witness_play_area": 181,
+      "measured": 335,
+      "measured_equals_window": 335
+    },
+    "other_games": {
+      "steps": 68,
+      "witness_play_area": 39,
+      "measured": 68,
+      "measured_equals_window": 68
+    }
+  },
+  "extra": {
+    "what": "D5 harness-faithful variant and the status-line check (extra counts, never in place of the primary definition)",
+    "overall": {
+      "counted_faithful": 281,
+      "verified_faithful": 281,
+      "status_equal_in_cache": 281,
+      "status_equal_counted": 281,
+      "status_equal_verified": 281,
+      "status_parts_differ_in_cache": {
+        "state": 0,
+        "levels_completed": 0,
+        "actions": 0
+      }
+    },
+    "per_game": {
+      "bp35-0a0ad940": {
+        "counted_faithful": 14,
+        "verified_faithful": 14,
+        "status_equal_in_cache": 14,
+        "status_equal_counted": 14,
+        "status_equal_verified": 14,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "dc22-fdcac232": {
+        "counted_faithful": 7,
+        "verified_faithful": 7,
+        "status_equal_in_cache": 7,
+        "status_equal_counted": 7,
+        "status_equal_verified": 7,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "g50t-5849a774": {
+        "counted_faithful": 229,
+        "verified_faithful": 229,
+        "status_equal_in_cache": 229,
+        "status_equal_counted": 229,
+        "status_equal_verified": 229,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "re86-8af5384d": {
+        "counted_faithful": 9,
+        "verified_faithful": 9,
+        "status_equal_in_cache": 9,
+        "status_equal_counted": 9,
+        "status_equal_verified": 9,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "sb26-7fbdac44": {
+        "counted_faithful": 9,
+        "verified_faithful": 9,
+        "status_equal_in_cache": 9,
+        "status_equal_counted": 9,
+        "status_equal_verified": 9,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "sc25-635fd71a": {
+        "counted_faithful": 8,
+        "verified_faithful": 8,
+        "status_equal_in_cache": 8,
+        "status_equal_counted": 8,
+        "status_equal_verified": 8,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "sp80-589a99af": {
+        "counted_faithful": 2,
+        "verified_faithful": 2,
+        "status_equal_in_cache": 2,
+        "status_equal_counted": 2,
+        "status_equal_verified": 2,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "su15-1944f8ab": {
+        "counted_faithful": 2,
+        "verified_faithful": 2,
+        "status_equal_in_cache": 2,
+        "status_equal_counted": 2,
+        "status_equal_verified": 2,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      },
+      "tn36-ef4dde99": {
+        "counted_faithful": 1,
+        "verified_faithful": 1,
+        "status_equal_in_cache": 1,
+        "status_equal_counted": 1,
+        "status_equal_verified": 1,
+        "status_parts_differ_in_cache": {
+          "state": 0,
+          "levels_completed": 0,
+          "actions": 0
+        }
+      }
+    }
+  },
+  "measured_context": {
+    "scope": "every Standard recording in the cache",
+    "n_standard_runs": 135,
+    "n_adapter_runs": 110,
+    "unknown_config": [],
+    "configurations": {
+      "anthropic-claude-opus-5-high": {
+        "fit": {
+          "config": "anthropic-claude-opus-5-high",
+          "unit": "chars",
+          "overhead": 107.12967339415674,
+          "per_frame": 12441.627762863005,
+          "per_unit": 0.5398477686085243,
+          "tolerance": 3110.4069407157513,
+          "max_context_chars": 175000,
+          "n_runs": 25,
+          "n_calls": 10500,
+          "n_fit_calls": 197,
+          "n_within": 197,
+          "ok": true,
+          "reason": "",
+          "by_unit": {
+            "chars": {
+              "unit": "chars",
+              "overhead": 107.12967339415674,
+              "per_frame": 12441.627762863005,
+              "per_unit": 0.5398477686085243,
+              "n_fit_calls": 197,
+              "n_within": 197,
+              "iterations": 2,
+              "rms_within": 352.65214230466387,
+              "median_abs_all": 97.48060399961832,
+              "p90_abs_all": 512.4778210794611,
+              "max_abs_within": 2060.775080794905,
+              "ok": true,
+              "reason": ""
+            },
+            "visible_tokens": {
+              "unit": "visible_tokens",
+              "overhead": -309.40312676848515,
+              "per_frame": 12908.32377341967,
+              "per_unit": 0.03049431065119279,
+              "n_fit_calls": 197,
+              "n_within": 193,
+              "iterations": 3,
+              "rms_within": 961.3959756540243,
+              "median_abs_all": 341.8943834829115,
+              "p90_abs_all": 2033.897463927031,
+              "max_abs_within": 3125.101504371836,
+              "ok": true,
+              "reason": ""
+            }
+          },
+          "rule": "fit-set calls: whole-history char estimate <= max_context_chars; QuantReg q=0.5 start, then OLS on calls within per_frame/4 until stable; unit = more calls within tolerance, then lower RMS"
+        },
+        "n_runs": 25,
+        "n_calls": 10500,
+        "n_measured": 10500,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 12.0,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held": {
+          "median": 9.0,
+          "p90": 12,
+          "max": 13
+        },
+        "frames_held_monotone": {
+          "median": 12.0,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held_monotone": {
+          "median": 9.0,
+          "p90": 12,
+          "max": 13
+        },
+        "abs_residual_measured": {
+          "median": 423.8782842616638,
+          "max": 2755.2969254717173
+        }
+      },
+      "google-gemini-3-8-flash-high": {
+        "fit": {
+          "config": "google-gemini-3-8-flash-high",
+          "unit": "chars",
+          "overhead": 43.40834671607615,
+          "per_frame": 12548.388171296008,
+          "per_unit": 0.451065553481385,
+          "tolerance": 3137.097042824002,
+          "max_context_chars": 175000,
+          "n_runs": 10,
+          "n_calls": 1869,
+          "n_fit_calls": 96,
+          "n_within": 82,
+          "ok": true,
+          "reason": "",
+          "by_unit": {
+            "chars": {
+              "unit": "chars",
+              "overhead": 43.40834671607615,
+              "per_frame": 12548.388171296008,
+              "per_unit": 0.451065553481385,
+              "n_fit_calls": 96,
+              "n_within": 82,
+              "iterations": 2,
+              "rms_within": 558.2512005082164,
+              "median_abs_all": 399.3059153080103,
+              "p90_abs_all": 21719.14454822775,
+              "max_abs_within": 1299.4527732672286,
+              "ok": true,
+              "reason": ""
+            },
+            "visible_tokens": {
+              "unit": "visible_tokens",
+              "overhead": 52.02530057895724,
+              "per_frame": 12559.649007997445,
+              "per_unit": 1.075006477700299,
+              "n_fit_calls": 96,
+              "n_within": 82,
+              "iterations": 2,
+              "rms_within": 578.6218868614902,
+              "median_abs_all": 388.2274846168475,
+              "p90_abs_all": 21834.3017842493,
+              "max_abs_within": 1495.8272570445843,
+              "ok": true,
+              "reason": ""
+            }
+          },
+          "rule": "fit-set calls: whole-history char estimate <= max_context_chars; QuantReg q=0.5 start, then OLS on calls within per_frame/4 until stable; unit = more calls within tolerance, then lower RMS"
+        },
+        "n_runs": 10,
+        "n_calls": 1869,
+        "n_measured": 1582,
+        "n_not_measured": 287,
+        "not_measured_reasons": {
+          "not measured": 287
+        },
+        "n_measured_non_monotone": 14,
+        "frames_held": {
+          "median": 13.0,
+          "p90": 13,
+          "max": 39
+        },
+        "steps_held": {
+          "median": 7.0,
+          "p90": 13,
+          "max": 38
+        },
+        "frames_held_monotone": {
+          "median": 13.0,
+          "p90": 13,
+          "max": 25
+        },
+        "steps_held_monotone": {
+          "median": 7.0,
+          "p90": 13,
+          "max": 19
+        },
+        "abs_residual_measured": {
+          "median": 963.6505701452552,
+          "max": 3125.4882167020696
+        }
+      },
+      "openai-gpt-6-1-sol-low": {
+        "fit": {
+          "config": "openai-gpt-6-1-sol-low",
+          "unit": "visible_tokens",
+          "overhead": 86.43767655639523,
+          "per_frame": 12381.191964487743,
+          "per_unit": 1.609332307754812,
+          "tolerance": 3095.297991121936,
+          "max_context_chars": 175000,
+          "n_runs": 25,
+          "n_calls": 10556,
+          "n_fit_calls": 210,
+          "n_within": 210,
+          "ok": true,
+          "reason": "",
+          "by_unit": {
+            "chars": {
+              "unit": "chars",
+              "overhead": 81.37394468023871,
+              "per_frame": 12387.7551304561,
+              "per_unit": 0.49455618042520655,
+              "n_fit_calls": 210,
+              "n_within": 210,
+              "iterations": 2,
+              "rms_within": 96.9954241582022,
+              "median_abs_all": 63.96079966709658,
+              "p90_abs_all": 162.26871238436433,
+              "max_abs_within": 241.53884038838441,
+              "ok": true,
+              "reason": ""
+            },
+            "visible_tokens": {
+              "unit": "visible_tokens",
+              "overhead": 86.43767655639523,
+              "per_frame": 12381.191964487743,
+              "per_unit": 1.609332307754812,
+              "n_fit_calls": 210,
+              "n_within": 210,
+              "iterations": 2,
+              "rms_within": 92.8999128299273,
+              "median_abs_all": 55.17464279430715,
+              "p90_abs_all": 153.90618440962862,
+              "max_abs_within": 270.98712354383315,
+              "ok": true,
+              "reason": ""
+            }
+          },
+          "rule": "fit-set calls: whole-history char estimate <= max_context_chars; QuantReg q=0.5 start, then OLS on calls within per_frame/4 until stable; unit = more calls within tolerance, then lower RMS"
+        },
+        "n_runs": 25,
+        "n_calls": 10556,
+        "n_measured": 10555,
+        "n_not_measured": 1,
+        "not_measured_reasons": {
+          "not measured": 1
+        },
+        "n_measured_non_monotone": 1,
+        "frames_held": {
+          "median": 13,
+          "p90": 13,
+          "max": 39
+        },
+        "steps_held": {
+          "median": 12,
+          "p90": 13,
+          "max": 32
+        },
+        "frames_held_monotone": {
+          "median": 13.0,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held_monotone": {
+          "median": 12.0,
+          "p90": 13,
+          "max": 13
+        },
+        "abs_residual_measured": {
+          "median": 138.52240170886216,
+          "max": 763.5117226803268
+        }
+      },
+      "openai-gpt-6-1-sol-medium": {
+        "fit": {
+          "config": "openai-gpt-6-1-sol-medium",
+          "unit": "visible_tokens",
+          "overhead": 84.61690873297755,
+          "per_frame": 12382.56241221613,
+          "per_unit": 1.4484690334757033,
+          "tolerance": 3095.6406030540325,
+          "max_context_chars": 175000,
+          "n_runs": 25,
+          "n_calls": 15797,
+          "n_fit_calls": 209,
+          "n_within": 209,
+          "ok": true,
+          "reason": "",
+          "by_unit": {
+            "chars": {
+              "unit": "chars",
+              "overhead": 81.30547093181862,
+              "per_frame": 12386.680867298452,
+              "per_unit": 0.45704069171370065,
+              "n_fit_calls": 209,
+              "n_within": 209,
+              "iterations": 2,
+              "rms_within": 91.56207119467645,
+              "median_abs_all": 42.66720552872357,
+              "p90_abs_all": 159.69393831171328,
+              "max_abs_within": 282.0862996369833,
+              "ok": true,
+              "reason": ""
+            },
+            "visible_tokens": {
+              "unit": "visible_tokens",
+              "overhead": 84.61690873297755,
+              "per_frame": 12382.56241221613,
+              "per_unit": 1.4484690334757033,
+              "n_fit_calls": 209,
+              "n_within": 209,
+              "iterations": 2,
+              "rms_within": 89.04696419198036,
+              "median_abs_all": 27.247600941031124,
+              "p90_abs_all": 170.15242776329978,
+              "max_abs_within": 273.53919372920063,
+              "ok": true,
+              "reason": ""
+            }
+          },
+          "rule": "fit-set calls: whole-history char estimate <= max_context_chars; QuantReg q=0.5 start, then OLS on calls within per_frame/4 until stable; unit = more calls within tolerance, then lower RMS"
+        },
+        "n_runs": 25,
+        "n_calls": 15797,
+        "n_measured": 15797,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 12,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held": {
+          "median": 10,
+          "p90": 13,
+          "max": 13
+        },
+        "frames_held_monotone": {
+          "median": 12,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held_monotone": {
+          "median": 10,
+          "p90": 13,
+          "max": 13
+        },
+        "abs_residual_measured": {
+          "median": 122.51682597876061,
+          "max": 808.3484153523168
+        }
+      },
+      "openai-gpt-6-astra-high": {
+        "fit": {
+          "config": "openai-gpt-6-astra-high",
+          "unit": "visible_tokens",
+          "overhead": 75.25954965942064,
+          "per_frame": 12384.880321066985,
+          "per_unit": 1.3299227916922973,
+          "tolerance": 3096.220080266746,
+          "max_context_chars": 175000,
+          "n_runs": 25,
+          "n_calls": 14034,
+          "n_fit_calls": 209,
+          "n_within": 209,
+          "ok": true,
+          "reason": "",
+          "by_unit": {
+            "chars": {
+              "unit": "chars",
+              "overhead": 70.08398881215116,
+              "per_frame": 12386.635716356688,
+              "per_unit": 0.454343257655637,
+              "n_fit_calls": 209,
+              "n_within": 209,
+              "iterations": 2,
+              "rms_within": 106.27569708399514,
+              "median_abs_all": 50.111580006319855,
+              "p90_abs_all": 191.27838201422128,
+              "max_abs_within": 308.5624865446298,
+              "ok": true,
+              "reason": ""
+            },
+            "visible_tokens": {
+              "unit": "visible_tokens",
+              "overhead": 75.25954965942064,
+              "per_frame": 12384.880321066985,
+              "per_unit": 1.3299227916922973,
+              "n_fit_calls": 209,
+              "n_within": 209,
+              "iterations": 2,
+              "rms_within": 105.09044827459142,
+              "median_abs_all": 41.85660813213326,
+              "p90_abs_all": 185.52972473776026,
+              "max_abs_within": 318.1941486688447,
+              "ok": true,
+              "reason": ""
+            }
+          },
+          "rule": "fit-set calls: whole-history char estimate <= max_context_chars; QuantReg q=0.5 start, then OLS on calls within per_frame/4 until stable; unit = more calls within tolerance, then lower RMS"
+        },
+        "n_runs": 25,
+        "n_calls": 14034,
+        "n_measured": 14033,
+        "n_not_measured": 1,
+        "not_measured_reasons": {
+          "not measured": 1
+        },
+        "n_measured_non_monotone": 3,
+        "frames_held": {
+          "median": 13,
+          "p90": 13,
+          "max": 26
+        },
+        "steps_held": {
+          "median": 8,
+          "p90": 13,
+          "max": 18
+        },
+        "frames_held_monotone": {
+          "median": 13.0,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held_monotone": {
+          "median": 8.0,
+          "p90": 13,
+          "max": 13
+        },
+        "abs_residual_measured": {
+          "median": 161.44755601053475,
+          "max": 1035.3537509244343
+        }
+      },
+      "openai-gpt-6-astra-low": {
+        "fit": {
+          "config": "openai-gpt-6-astra-low",
+          "unit": "visible_tokens",
+          "overhead": 90.41469115355605,
+          "per_frame": 12376.243985719604,
+          "per_unit": 1.5982241227848135,
+          "tolerance": 3094.060996429901,
+          "max_context_chars": 175000,
+          "n_runs": 25,
+          "n_calls": 20599,
+          "n_fit_calls": 205,
+          "n_within": 205,
+          "ok": true,
+          "reason": "",
+          "by_unit": {
+            "chars": {
+              "unit": "chars",
+              "overhead": 83.4913977868413,
+              "per_frame": 12382.58187184355,
+              "per_unit": 0.4737449996355281,
+              "n_fit_calls": 205,
+              "n_within": 205,
+              "iterations": 2,
+              "rms_within": 95.56509407607429,
+              "median_abs_all": 34.70702771260403,
+              "p90_abs_all": 179.29946352631669,
+              "max_abs_within": 325.66608365267166,
+              "ok": true,
+              "reason": ""
+            },
+            "visible_tokens": {
+              "unit": "visible_tokens",
+              "overhead": 90.41469115355605,
+              "per_frame": 12376.243985719604,
+              "per_unit": 1.5982241227848135,
+              "n_fit_calls": 205,
+              "n_within": 205,
+              "iterations": 2,
+              "rms_within": 86.44784887876341,
+              "median_abs_all": 35.78149173135898,
+              "p90_abs_all": 149.45591301604873,
+              "max_abs_within": 301.9096383599099,
+              "ok": true,
+              "reason": ""
+            }
+          },
+          "rule": "fit-set calls: whole-history char estimate <= max_context_chars; QuantReg q=0.5 start, then OLS on calls within per_frame/4 until stable; unit = more calls within tolerance, then lower RMS"
+        },
+        "n_runs": 25,
+        "n_calls": 20599,
+        "n_measured": 20599,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 13,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held": {
+          "median": 9,
+          "p90": 13,
+          "max": 13
+        },
+        "frames_held_monotone": {
+          "median": 13,
+          "p90": 13,
+          "max": 13
+        },
+        "steps_held_monotone": {
+          "median": 9,
+          "p90": 13,
+          "max": 13
+        },
+        "abs_residual_measured": {
+          "median": 146.45591301604873,
+          "max": 916.7128896755166
+        }
+      }
+    },
+    "g50t_runs": {
+      "9ec9ae2e-9625-40ce-bfa1-89ac0756c683": {
+        "game_id": "g50t-5849a774",
+        "config": "anthropic-claude-opus-5-high",
+        "n_calls": 388,
+        "n_measured": 388,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 7.0,
+          "p90": 9,
+          "max": 12
+        },
+        "steps_held": {
+          "median": 1.0,
+          "p90": 3,
+          "max": 5
+        },
+        "frames_held_monotone": {
+          "median": 7.0,
+          "p90": 9,
+          "max": 12
+        },
+        "steps_held_monotone": {
+          "median": 1.0,
+          "p90": 3,
+          "max": 5
+        },
+        "abs_residual_measured": {
+          "median": 105.52401343519159,
+          "max": 448.79712468286743
+        }
+      },
+      "b47b66b2-7c25-463d-a94e-60847dc4cf65": {
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-astra-high",
+        "n_calls": 388,
+        "n_measured": 388,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 7.0,
+          "p90": 7,
+          "max": 8
+        },
+        "steps_held": {
+          "median": 1.0,
+          "p90": 1,
+          "max": 2
+        },
+        "frames_held_monotone": {
+          "median": 7.0,
+          "p90": 7,
+          "max": 8
+        },
+        "steps_held_monotone": {
+          "median": 1.0,
+          "p90": 1,
+          "max": 2
+        },
+        "abs_residual_measured": {
+          "median": 184.42179712830693,
+          "max": 192.78802615498716
+        }
+      },
+      "c322dbc5-0164-41fe-bfce-95af3b741a6e": {
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-1-sol-low",
+        "n_calls": 388,
+        "n_measured": 388,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 7.0,
+          "p90": 8,
+          "max": 11
+        },
+        "steps_held": {
+          "median": 1.0,
+          "p90": 2,
+          "max": 5
+        },
+        "frames_held_monotone": {
+          "median": 7.0,
+          "p90": 8,
+          "max": 11
+        },
+        "steps_held_monotone": {
+          "median": 1.0,
+          "p90": 2,
+          "max": 5
+        },
+        "abs_residual_measured": {
+          "median": 169.78142797059263,
+          "max": 210.83843362520565
+        }
+      },
+      "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e": {
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-1-sol-medium",
+        "n_calls": 388,
+        "n_measured": 388,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 7.0,
+          "p90": 9,
+          "max": 12
+        },
+        "steps_held": {
+          "median": 1.0,
+          "p90": 3,
+          "max": 6
+        },
+        "frames_held_monotone": {
+          "median": 7.0,
+          "p90": 9,
+          "max": 12
+        },
+        "steps_held_monotone": {
+          "median": 1.0,
+          "p90": 3,
+          "max": 6
+        },
+        "abs_residual_measured": {
+          "median": 177.55379424589046,
+          "max": 220.8647420971538
+        }
+      },
+      "ef83ed9e-adff-43b7-ab5d-22af643b1b93": {
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-astra-low",
+        "n_calls": 388,
+        "n_measured": 388,
+        "n_not_measured": 0,
+        "not_measured_reasons": {},
+        "n_measured_non_monotone": 0,
+        "frames_held": {
+          "median": 7.0,
+          "p90": 7,
+          "max": 8
+        },
+        "steps_held": {
+          "median": 1.0,
+          "p90": 1,
+          "max": 2
+        },
+        "frames_held_monotone": {
+          "median": 7.0,
+          "p90": 7,
+          "max": 8
+        },
+        "steps_held_monotone": {
+          "median": 1.0,
+          "p90": 1,
+          "max": 2
+        },
+        "abs_residual_measured": {
+          "median": 139.12259119078226,
+          "max": 151.27778304961976
+        }
+      }
+    }
+  },
+  "g50t_scores": {
+    "definition": "D12",
+    "game_id": "g50t-5849a774",
+    "score_field": "environments[0].runs[0].score",
+    "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+    "n_recordings": 9,
+    "n_rows": 9,
+    "rows_per_harness": {
+      "standard": 5,
+      "provider_adapter": 4
+    },
+    "configs_with_both_harnesses": [
+      "openai-gpt-6-1-sol-low",
+      "openai-gpt-6-1-sol-medium",
+      "openai-gpt-6-astra-high",
+      "openai-gpt-6-astra-low"
+    ],
+    "rows": [
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "game_id": "g50t-5849a774",
+        "config": "anthropic-claude-opus-5-high",
+        "base_config": "anthropic-claude-opus-5-high",
+        "harness": "standard",
+        "config_tag": "anthropic-claude-opus-5-high",
+        "config_tag_agrees": true,
+        "model": "claude-opus-5",
+        "score_field": "environments[0].runs[0].score",
+        "score": 0,
+        "score_fields": {
+          "score": 0,
+          "environments[0].score": 0,
+          "environments[0].runs[0].score": 0
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "GAME_OVER",
+        "levels_completed": 0,
+        "level_count": 7,
+        "total_actions": 390,
+        "inferred_ending": "ACTION_BUDGET"
+      },
+      {
+        "guid": "a7d461a8-28ac-42fc-abe1-70668daabda6",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-1-sol-low-provider-adapter",
+        "base_config": "openai-gpt-6-1-sol-low",
+        "harness": "provider_adapter",
+        "config_tag": "openai-gpt-6-1-sol-low-provider-adapter",
+        "config_tag_agrees": true,
+        "model": "gpt-6-1-sol",
+        "score_field": "environments[0].runs[0].score",
+        "score": 95.8148871392386,
+        "score_fields": {
+          "score": 95.8148871392386,
+          "environments[0].score": 95.8148871392386,
+          "environments[0].runs[0].score": 95.8148871392386
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          115,
+          115,
+          115,
+          115,
+          115,
+          25.469473316446845,
+          115
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "WIN",
+        "levels_completed": 7,
+        "level_count": 7,
+        "total_actions": 384,
+        "inferred_ending": "GAME_WIN"
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-1-sol-low",
+        "base_config": "openai-gpt-6-1-sol-low",
+        "harness": "standard",
+        "config_tag": "openai-gpt-6-1-sol-low",
+        "config_tag_agrees": true,
+        "model": "gpt-6-1-sol",
+        "score_field": "environments[0].runs[0].score",
+        "score": 0,
+        "score_fields": {
+          "score": 0,
+          "environments[0].score": 0,
+          "environments[0].runs[0].score": 0
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "GAME_OVER",
+        "levels_completed": 0,
+        "level_count": 7,
+        "total_actions": 390,
+        "inferred_ending": "ACTION_BUDGET"
+      },
+      {
+        "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-1-sol-medium-provider-adapter",
+        "base_config": "openai-gpt-6-1-sol-medium",
+        "harness": "provider_adapter",
+        "config_tag": "openai-gpt-6-1-sol-medium-provider-adapter",
+        "config_tag_agrees": true,
+        "model": "gpt-6-1-sol",
+        "score_field": "environments[0].runs[0].score",
+        "score": 100,
+        "score_fields": {
+          "score": 100,
+          "environments[0].score": 100,
+          "environments[0].runs[0].score": 100
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          115,
+          115,
+          115,
+          115,
+          115,
+          115,
+          81.97589481373264
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "WIN",
+        "levels_completed": 7,
+        "level_count": 7,
+        "total_actions": 330,
+        "inferred_ending": "GAME_WIN"
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-1-sol-medium",
+        "base_config": "openai-gpt-6-1-sol-medium",
+        "harness": "standard",
+        "config_tag": "openai-gpt-6-1-sol-medium",
+        "config_tag_agrees": true,
+        "model": "gpt-6-1-sol",
+        "score_field": "environments[0].runs[0].score",
+        "score": 0,
+        "score_fields": {
+          "score": 0,
+          "environments[0].score": 0,
+          "environments[0].runs[0].score": 0
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "GAME_OVER",
+        "levels_completed": 0,
+        "level_count": 7,
+        "total_actions": 390,
+        "inferred_ending": "ACTION_BUDGET"
+      },
+      {
+        "guid": "9ab081d6-34d8-4769-bdce-968b829f1091",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-astra-high-provider-adapter",
+        "base_config": "openai-gpt-6-astra-high",
+        "harness": "provider_adapter",
+        "config_tag": "openai-gpt-6-astra-high-provider-adapter",
+        "config_tag_agrees": true,
+        "model": "gpt-6-astra",
+        "score_field": "environments[0].runs[0].score",
+        "score": 100,
+        "score_fields": {
+          "score": 100,
+          "environments[0].score": 100,
+          "environments[0].runs[0].score": 100
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          115,
+          115,
+          115,
+          115,
+          115,
+          115,
+          115
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "WIN",
+        "levels_completed": 7,
+        "level_count": 7,
+        "total_actions": 296,
+        "inferred_ending": "GAME_WIN"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-astra-high",
+        "base_config": "openai-gpt-6-astra-high",
+        "harness": "standard",
+        "config_tag": "openai-gpt-6-astra-high",
+        "config_tag_agrees": true,
+        "model": "gpt-6-astra",
+        "score_field": "environments[0].runs[0].score",
+        "score": 0,
+        "score_fields": {
+          "score": 0,
+          "environments[0].score": 0,
+          "environments[0].runs[0].score": 0
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "GAME_OVER",
+        "levels_completed": 0,
+        "level_count": 7,
+        "total_actions": 390,
+        "inferred_ending": "ACTION_BUDGET"
+      },
+      {
+        "guid": "2e430d6b-cbe7-403f-a755-c2593bdd8fb7",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-astra-low-provider-adapter",
+        "base_config": "openai-gpt-6-astra-low",
+        "harness": "provider_adapter",
+        "config_tag": "openai-gpt-6-astra-low-provider-adapter",
+        "config_tag_agrees": true,
+        "model": "gpt-6-astra",
+        "score_field": "environments[0].runs[0].score",
+        "score": 100,
+        "score_fields": {
+          "score": 100,
+          "environments[0].score": 100,
+          "environments[0].runs[0].score": 100
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          115,
+          115,
+          115,
+          115,
+          115,
+          69.01775147928994,
+          115
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "WIN",
+        "levels_completed": 7,
+        "level_count": 7,
+        "total_actions": 313,
+        "inferred_ending": "GAME_WIN"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "game_id": "g50t-5849a774",
+        "config": "openai-gpt-6-astra-low",
+        "base_config": "openai-gpt-6-astra-low",
+        "harness": "standard",
+        "config_tag": "openai-gpt-6-astra-low",
+        "config_tag_agrees": true,
+        "model": "gpt-6-astra",
+        "score_field": "environments[0].runs[0].score",
+        "score": 0,
+        "score_fields": {
+          "score": 0,
+          "environments[0].score": 0,
+          "environments[0].runs[0].score": 0
+        },
+        "score_fields_agree": true,
+        "score_meaning": "per-game RHAE score, 0-100 (docs/background.md §1 'Scoring', §4 'Score = per-game RHAE'): cleared level = min((baseline/actions)^2 x 100, 115), uncleared = 0; game score = mean weighted by 1-indexed level number, capped at the weighted share of cleared levels x 100; copied from the record, not recomputed",
+        "level_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "level_scores_meaning": "per-level RHAE, 0-115 each, one per level (field level_scores)",
+        "state": "GAME_OVER",
+        "levels_completed": 0,
+        "level_count": 7,
+        "total_actions": 390,
+        "inferred_ending": "ACTION_BUDGET"
+      }
+    ],
+    "skipped": []
+  },
+  "skipped": {
+    "n": 3,
+    "by_reason": {
+      "next action: not asked (no line s+1)": 1,
+      "not_in_cache": 2
+    },
+    "items": [
+      {
+        "pair": 104,
+        "moment": 1,
+        "reason": "next action: not asked (no line s+1)"
+      },
+      {
+        "pair": 268,
+        "moment": 0,
+        "reason": "not_in_cache"
+      },
+      {
+        "pair": 269,
+        "moment": 0,
+        "reason": "not_in_cache"
+      }
+    ]
+  },
+  "network_blocked": 0
+}

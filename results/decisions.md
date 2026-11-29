@@ -2237,9 +2237,9 @@ On the 2 not-recoverable far cells, R9's W-n-0 (2026-10-24) had 2.0% and 4.5% on
 **Decisions** (the researcher, 2026-11-28, in this session, after the entry above was merged in PR #105):
 - **Re-derivation:** route A (the researcher: "route A, verify pairs").
 - **ARC Prize's terms:** "Go with counts". v2 publishes counts, without asking ARC Prize first.
-- **Credit:** no credit note. The researcher asked "It's clearly the work of the same author as before, why do we need a note at all?" So the paragraph says "we". The Reproducibility section says in one clause that the pair list came from an earlier search of the same recordings, which probed only part of its candidates.
+- **Credit:** no credit note. The researcher asked "It's clearly the work of the same author as before, why do we need a note at all?" So the paragraph says "we". The Reproducibility section says that the pair list came from an earlier search of the same recordings, which probed only part of its candidates.
 - **The close-out sentence:** "No, leave it out".
-- **The two pairs not in the cache:** Claude proposed that v2 use what this repository can verify: 281 pairs and 145 episodes. The researcher's later replies did not object, and the merge of this entry records it.
+- **The two pairs not in the cache:** Claude proposed that v2 use what this repository can verify (281 pairs). The researcher's later replies did not object, and the merge of this entry records it.
 
 **What was built** ($0, local CPU). `arc/realplay/` was written from `arc/realplay/SPEC.md` alone.
 - **The pair list,** `data/pairs_v1.json`: 283 pairs, identifiers and action names only. `export_pairs.py` exported it once from the source analysis's local files.
@@ -2247,74 +2247,80 @@ On the 2 not-recoverable far cells, R9's W-n-0 (2026-10-24) had 2.0% and 4.5% on
   - They were told never to read the source analysis's code, raw files or results.
   - None of the source's numbers appears in the spec or reached them.
   - The reviewers' three findings were all minor, both skeptics confirmed each one, and all three are fixed.
-- **The audit.** Three more reviewers audited the first results text, and two skeptics checked each finding. The text counted a step once for every pair it appears in. It never defined an episode. It also rested two claims on fields the verifier did not record.
-  - SPEC.md therefore gained the D7 addition (the statuses and the play-area positions at the first difference) and D13 (distinct steps, runs and play-area episodes).
-  - Two agents implemented them separately, in the verifier and in the recount. A reviewer and two skeptics then found two minor problems, both fixed.
-  - The run was repeated. The first run's outputs are superseded and not kept.
-- **The tests:** 195 pass.
+- **Two audits of the results text**, each by three reviewers with two skeptics per finding. They found:
+  - that the text counted a step once for every pair it appears in;
+  - that it never defined an episode, which also means something else in v1 (one PersistGym-lite playthrough);
+  - that several claims rested on fields the verifier did not record.
+
+  SPEC.md therefore gained the D7 addition (the statuses and the play-area positions at the first difference) and D13 with its addition (distinct steps and runs, and at matched steps the notes, the next actions, the witnesses' play-area differences, and the measured context against the window). Each time, two agents implemented the change separately, in the verifier and in the recount, and a reviewer checked both. The run was repeated after each change. Earlier runs' outputs are superseded and not kept.
+- **The tests:** 199 pass, and 1 is skipped (a check that needs no cache).
 - **The engine:** arc-agi 0.9.8 and arcengine 0.9.3, the versions the pinned harness locks, now a default dependency group (`arc-replay`).
 
-**The run** (`results/realplay_verify/20261128T235141Z/`, commit 7b28656, clean tree, 13 minutes on 4 workers, no network, definitions `realplay-spec-2026-11-28.2`). It does five things:
-- it replays both moments of each pair offline from this repository's own cached recordings and game files, and checks every frame against the recording;
-- it rebuilds each moment's Standard window from the pinned harness's rules: at most 7 shown frames per step (`agent.py:344-354`), and whole steps dropped from the oldest (`agent.py:1105-1124`);
-- it applies each listed witness, and the run's next action, to both states;
-- it measures each call's context from its recorded input tokens;
-- it counts the notes in that context.
+**The run** (`results/realplay_verify/20261129T002653Z/`, commit b847e29, clean tree, 10 minutes on 4 workers, no network, definitions `realplay-spec-2026-11-29.3`).
+- It replays both moments of each pair offline from this repository's own cached recordings and game files, and checks every frame against the recording.
+- It rebuilds each moment's Standard window from the pinned harness's rules. A step shows at most 7 frames (`agent.py:344-354`). The window is the newest whole steps that total at most 13 shown frames, since the harness drops whole steps from the oldest (`agent.py:1105-1124`).
+- It applies each listed witness, and the run's next action, to both states.
+- It measures each call's context from its recorded input tokens.
+- It counts the notes in that context.
 
 The units:
 - A **step** is one recorded step of a run.
-- A **matched step** is a step of a Standard run whose window matched the window that another recorded history produced, while the two true states differ (SPEC D5, D8, D13).
-- An **episode** is two recorded runs of one game, compared at one alignment of their steps.
+- A **matched step** is a step of a Standard run where two things hold. First, its window's frames and action labels, and the step's own status line, equal those after a different recorded history (another run, or the same run at another step). Second, the two true states differ, as a listed witness shows (SPEC D5, D8, D13).
+- An **episode** is one alignment, at a fixed step offset, of two recorded histories of one game. They can be two runs, or one run against itself. v2 does not use the word, because v1 uses it for a PersistGym-lite playthrough.
 - A **pair** is one example pair of moments, the unit of the list.
 - A step has **notes in context** when an earlier reply of the model, with at least 40 characters besides the action it names, is inside the measured context (D11).
 - The **play area** is the screen without its top two and bottom two rows.
 
 The counts:
-- **Pairs:** 283 listed and 281 in the cache. All 281 replay exactly, match under the strictest window (13 frames, action labels included) and show a difference.
-  - Their status lines (`State`, `Levels completed` and the available actions) are equal in all 281.
+- **Pairs:** 283 listed, 281 in the cache. All 281 replay exactly, match under the primary window (13 frames, action labels included) and show a difference.
+  - The status lines at the moment (`State`, `Levels completed` and the available actions) are equal in all 281. The status lines of older steps in the window were not compared.
   - The harness-faithful variant, which ignores the action label of the window's oldest step, also counts all 281.
-- **Matched steps:** 404, from 23 Standard runs of five configurations from two providers, in 9 of the 25 games. By game:
+- **Matched steps:** 404, from 23 Standard runs of five model and effort settings from two providers, in 9 games. By game:
 
   | Game | BP35 | DC22 | G50T | RE86 | SB26 | SC25 | SP80 | SU15 | TN36 |
   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
   | Steps | 18 | 6 | 336 | 17 | 11 | 9 | 3 | 3 | 1 |
   | Runs | 4 | 2 | 5 | 2 | 4 | 1 | 2 | 2 | 1 |
+  | Steps whose witness reaches the play area | 16 | 0 | 181 | 0 | 11 | 9 | 0 | 3 | 0 |
 
-  - G50T's 336 steps come from 5 runs, one per configuration. Those 5 runs score 0 on G50T and end in GAME_OVER.
-  - The 404 steps are the 493 matched moments with each step counted once.
-- **Episodes:** at least 145 have a verified pair (G50T 113, the others 32).
-  - In 59 of them a witness's first difference reaches the play area (G50T 40 of 113, the others 19 of 32).
-  - The rest differ in one cell of the top or bottom two rows, or only in status or frame count.
-  - 6 of SC25's 7 episodes rest only on longer action sequences that the source proposed (7 pairs). The engine confirms each one.
-- **The context held:** a median of 12 or 13 shown frames for each configuration, and a 90th percentile of 13. A few calls held more, at most 39. In each of the 5 G50T Standard runs the median is a single step of 7 frames. All 388 calls of each G50T run are measured.
-- **Notes in context at matched steps:** 3 of G50T's 336, and 40 of the other games' 68. No step gives different answers in different pairs.
-- **The models' next actions at matched steps:** 403 steps have one recorded, 335 in G50T and 68 elsewhere.
+  - G50T's 336 steps come from 5 runs, one per setting. All 5 score 0 on G50T and end in GAME_OVER.
+  - The 404 steps are the 493 matched moments, each step counted once.
+  - The steps whose witness does not reach the play area differ, at the witness's first difference, only in the top or bottom two rows, in status or in frame count.
+- **Episodes:** 145 have a verified pair (G50T 113, the others 32), a lower bound. In 59 of them a witness's first difference reaches the play area (G50T 40, the others 19).
+  - 6 of SC25's 7 episodes rest only on the 7 pairs whose witnesses are multi-action sequences that the source proposed.
+  - The engine shows a difference in each of those 7 pairs, with 20 of their 21 witnesses.
+- **The context held:** in each of the six Standard configurations in the cache, a median of 12 or 13 shown frames and a 90th percentile of 13. The maximum is 39.
+  - In each of the 5 G50T Standard runs, the median is a single step of 7 frames. All 388 calls of each G50T run are measured.
+  - At every matched step whose context was measured, the measured context holds exactly the steps of the 13-frame window: 335 of G50T's 336 steps and all 68 of the others. The one other G50T step is a recording's last line, with no later call to measure.
+- **Notes in context at matched steps:** 3 of G50T's 336, and 40 of the other games' 68. A step's notes flag is the same in every pair it appears in.
+- **The models' next actions at matched steps:** 403 steps have one recorded (335 in G50T, 68 elsewhere).
   - At 11 of them, all in G50T and spread over all 5 of its runs, the action gives different play areas in the two states in at least one of the step's pairs.
-  - At 5 of those 11, the action also ends the game in one state only (GAME_OVER against NOT_FINISHED).
+  - At 5 of those 11, it also ends the game in one state only (GAME_OVER against NOT_FINISHED).
   - At 184 steps (G50T 174, the others 10) the only difference is one cell of the top or bottom two rows. At 208 (G50T 150, the others 58) there is no difference.
-- **G50T under both harnesses** (the per-game score in the cached session records, `environments[0].runs[0].score`, for all 9 cached G50T recordings): four of the five configurations also have a cached Provider Adapter run, scoring 95.81, 100, 100 and 100. The fifth configuration has no cached Adapter run of G50T.
+- **G50T under both harnesses** (the per-game score in the cached session records, `environments[0].runs[0].score`, for all 9 cached G50T recordings): four of the five settings also have a cached Provider Adapter run, scoring 95.81, 100, 100 and 100. The fifth has no cached Adapter run of G50T.
 
 **The checks:**
-- **The recount** (`recount.json`, from `arc/realplay/recount.py`): it recomputes the summary from the per-pair rows and the session records, without the verifier's summary code. It agrees on all 375 values, and all of its row checks pass.
+- **The recount** (`recount.json`, from `arc/realplay/recount.py`): it recomputes the summary from the per-pair rows and the session records, without the verifier's summary code. It agrees on all 420 values, and all of its row checks pass.
 - **Against the source's committed counts** (`comparison.md` and `comparison.json`, from `arc/realplay/compare.py` and `data/source_counts_v1.json`): of 127 quantities, 109 agree and 18 differ. Each difference has its reason and, where the files allow, the arithmetic.
   - **Not in the cache.** Two SB26 pairs (one episode) use a recording downloaded by hand for the source, so they cannot be verified here. They account for episodes 146 against 145, matched moments 497 against 493, and SB26's notes and next-action counts.
   - **Class precedence.** SPEC D7 puts "game status differs" before the cell classes. The source's 14 next-action "elsewhere" matched moments in G50T are, here, 7 "elsewhere" plus 7 "game status differs".
-  - **Classes the source did not compute.** The source did not classify its proposed-sequence witnesses. Here all 7 differ in the play area.
+  - **Classes the source did not compute.** The source did not classify its proposed-sequence witnesses. Here all 7 pairs differ in the play area.
   - **The Gemini 3.8 Flash token fit.** Its tokens per frame depend on the frame's content. The source's fit measures 1,631 of its 1,869 calls (at most 44 frames), and this run's fit measures 1,582 (at most 39). The median and the 90th percentile agree.
-- **Pair by pair against the source's own rows** (`source_rows_check.json`, from `arc/realplay/check_source_rows.py`). The source's rows stay local, and only the counts and the inputs' hashes are written.
-  - The depth agrees in 281 of 281 pairs.
-  - The matched-moment flag agrees in 562 of 562 moments.
-  - The witness class agrees in 270 of 274 probe pairs, and the next-action class in 486 of 493 matched moments. The other 4 and 7 are the class-precedence rows.
+- **Pair by pair against the source's own rows** (`source_rows_check.json`, from `arc/realplay/check_source_rows.py`). The source's rows stay local, and only the counts and the inputs' hashes are written. The depth agrees in 281 of 281 pairs, and the matched-moment flag in 562 of 562 moments. The witness class agrees in 270 of 274 probe pairs, and the next-action class in 486 of 493 matched moments. The other 4 and 7 are the class-precedence rows.
 
 **What this does not show:**
 - **No decisions.** A different later screen is a prediction difference, not a different best move. Nothing here shows that the dropped state changed what the models did.
 - **No share of any gap.** The steps do not show whether the dropped state explains any of G50T's published gap.
 - **Not independent.** G50T's 336 steps come from 5 runs, none of which cleared its first level. Failing play may produce such steps, rather than result from them.
-- **Lower bounds.** The source's search probed only part of its candidates, so 145 episodes and 404 steps are lower bounds, not rates. The search itself is not re-run here.
-- **Replies not compared.** Earlier replies still in context were not compared between the two histories. Outside G50T, replies with notes were in context at 40 of 68 steps, so there they may have told the states apart.
+- **Lower bounds.** The source's search probed only part of its candidates, so the counts are lower bounds, not rates. The search itself is not re-run here.
+- **Replies not compared.** The earlier replies still in context were not compared between the two histories. Outside G50T, replies with notes were in context at 40 of 68 steps, so there they may have told the states apart.
 - **A reconstruction.** The window follows the harness this study pins (4ca00e6). ARC has not published the revision its runs used.
-- **Selection.** These are the public games and the runs ARC published.
+- **Selection.** These are the public games and the single runs ARC published.
 
-**For preprint v2** (adds to the list of the entries of 2026-11-10 and 2026-11-25). The paragraph and its table use the counts above, labelled exploratory, in steps and runs, and they say what the counts do not show. The exact text stays with the draft. The close-out sentence is left out. The Reproducibility section names `arc/realplay` and the pair list, and says in one clause where the pair list came from.
+**For preprint v2** (adds to the list of the entries of 2026-11-10 and 2026-11-25).
+- The paragraph and its table use the counts above, in steps and runs, labelled exploratory, and they say what the counts do not show.
+- The exact text stays with the draft.
+- The close-out sentence is left out.
+- The Reproducibility section names `arc/realplay` and the pair list, and says where the pair list came from.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the run, the checks and the decisions above. It adds no spending approval. The pull request is $0.

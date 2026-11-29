@@ -1,0 +1,27 @@
+{
+ "what": "Per-pair agreement between the verifier's rows and the source analysis's own per-pair rows, for every verified pair. Counts only.",
+ "inputs_sha256": {
+  "rows": "55896584285a70ae47a961398c50a080cb0f1b28f6fbc7fae9fecbd38bfd0dc4",
+  "pairs": "1274f8bccea3022581634302e6e277e6a7e6f806ee56a5a146e426a69cfcca26",
+  "source_moments": "fdf569b924439a24de5d9aa127cdd8e736f9773d9c4aba9296cb9c98ff59bc6e",
+  "source_rows": "be2dc456dee523b09c2e7c7b6ccb9934a27861c998dce3ce17568ce519b50ec2"
+ },
+ "n_pairs_checked": 281,
+ "depth": {
+  "agree": 281
+ },
+ "depth_frames": {
+  "agree": 281
+ },
+ "matched_moment": {
+  "agree": 562
+ },
+ "witness_class": {
+  "agree": 270,
+  "class precedence (SPEC D7)": 4
+ },
+ "next_action_class": {
+  "agree": 486,
+  "class precedence (SPEC D7)": 7
+ }
+}

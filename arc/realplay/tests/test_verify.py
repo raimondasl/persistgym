@@ -199,7 +199,7 @@ def test_synthetic_rows_and_summary(synth):
 
     # D13 by hand: verified pairs 0, 1 (GA@14, GB@14 in both) and 4 (GD@14; GE is Adapter).
     # Pair 3's GC@14 and GB@14 are matched moments of an unverified pair, so not counted.
-    assert s["definitions_version"] == "realplay-spec-2026-11-28.2"
+    assert s["definitions_version"] == "realplay-spec-2026-11-29.3"
     three = {"total": 3, "per_game": {GID: 3}, "per_config": {"cfg-std": 3}, "g50t": 0,
              "other_games": 3}
     assert s["matched_steps"] == three and s["runs_with_matched_step"] == three
@@ -217,6 +217,11 @@ def test_synthetic_rows_and_summary(synth):
     # episodes [GA, GB, 0] (pairs 0 and 1) and [GD, GE, 3] (pair 4): ACTION4 moves the player
     assert s["episodes_play_area"] == {"total": 2, "per_game": {GID: 2}, "g50t": 0,
                                        "other_games": 2}
+    # D13 addition: all three steps' pairs show ACTION4's play-area move; GD has no line
+    # s+1, so its notes context is the D5 window (not measured)
+    ex = s["matched_steps_extra"]["per_game"][GID]
+    assert (ex["steps"], ex["witness_play_area"]) == (3, 3)
+    assert ex["measured_equals_window"] <= ex["measured"] <= 2
 
 
 # ── D7 addition and D13 on a second test game ────────────────────────────────
@@ -351,7 +356,15 @@ def test_d7_addition_fields_and_d13_counts(synth13):
     assert s["episodes_play_area"] == {"total": 1, "per_game": {GID: 1}, "g50t": 0,
                                        "other_games": 1}
     assert s["episodes"]["with_verified_pair"] == 3
+    # D13 addition: S (pair B) and P2 (pair B) reach the play area; P1 (A) and Q (C) do not
+    ex = s["matched_steps_extra"]
+    assert set(ex) == {"per_game", "g50t", "other_games"} and set(ex["per_game"]) == {GID}
+    assert ex["other_games"] == ex["per_game"][GID]
+    assert ex["g50t"] == dict.fromkeys(V.EXTRA_KEYS, 0)
+    assert (ex["other_games"]["steps"], ex["other_games"]["witness_play_area"]) == (4, 2)
     md = (synth13["out"] / "d13" / "summary.md").read_text(encoding="utf-8")
+    assert "More counts at matched steps (D13 addition, a step counts once):" in md
+    assert ("| " + " | ".join(map(str, [GID, *ex["per_game"][GID].values()])) + " |") in md
     assert "## Distinct matched steps, runs and episodes (D13)" in md
     assert "Matched steps of verified pairs, each (game, run, s) once: 4" in md
     assert f"| {GID} | 4 | 4 | 1 | 1 | 1 | 1 |" in md     # the next-action table
@@ -422,6 +435,54 @@ def test_distinct_counts_by_hand():
     # episodes: [g,u1,1] (witness 1) and [g,u1,2]; not [g,x1,0] (unverified)
     assert d["episodes_play_area"] == {"total": 2, "per_game": {g: 2}, "g50t": 2,
                                        "other_games": 0}
+
+
+def _mk(guid: str, s: int, k_source: str, k: int, window: int, matched: bool = True) -> dict:
+    m = _m(guid, s, "c1", False, None, matched=matched)
+    m["notes"].update(k_source=k_source, k=k)
+    m["window_steps"] = window
+    return m
+
+
+def _w(*shown_play: tuple[bool, int | None]) -> list[dict]:
+    return [{"shown": sh, "first_n_positions_play": n} for sh, n in shown_play]
+
+
+def test_matched_steps_extra_by_hand():
+    """D13 addition on hand-made rows: witness_play_area, measured, measured_equals_window."""
+    g, o = V.G50T, "zzzz-1"
+    rows = [
+        # P: (u1,5) measured k 4 = window 4; (v1,9) measured k 2 = window 2. Its only witness
+        # with play-area cells is not shown, so P does not reach the play area.
+        _row(g, True, [_mk("u1", 5, "measured", 4, 4), _mk("v1", 9, "measured", 2, 2)],
+             _w((True, 0), (False, 7)), [g, "u1", 0]),
+        # Q: (u1,5) again, k 4 but this pair's window is 3; (w1,2) not measured (D5 window)
+        _row(g, True, [_mk("u1", 5, "measured", 4, 3), _mk("w1", 2, "window", 2, 2)],
+             _w((True, 3)), [g, "u1", 1]),
+        # R: the second shown witness reaches the play area; (v1,9) is not a matched moment
+        _row(g, True, [_mk("t1", 4, "measured", 6, 6),
+                       _mk("v1", 9, "window", 1, 1, matched=False)],
+             _w((True, 0), (True, 5)), [g, "t1", 0]),
+        # S: (t1,4) again, this time not measured
+        _row(g, True, [_mk("t1", 4, "window", 6, 6)], _w((True, 0)), [g, "t1", 1]),
+        # an unverified pair counts nowhere
+        _row(g, False, [_mk("x1", 1, "measured", 1, 1)], _w((True, 9)), [g, "x1", 0]),
+        # other game: (y1,3) measured k = window; (z1,3) measured k 5, window 2
+        _row(o, True, [_mk("y1", 3, "measured", 1, 1), _mk("z1", 3, "measured", 5, 2)],
+             _w((True, 0)), [o, "y1", 0]),
+    ]
+    x = V.matched_steps_extra(rows)
+    # G50T steps (t1,4) (u1,5) (v1,9) (w1,2).
+    # witness_play_area: (u1,5) via Q only, (w1,2) via Q, (t1,4) via R; (v1,9) is only in P.
+    # measured: (u1,5) and (v1,9); (w1,2) is not, (t1,4) is not in S.
+    # measured_equals_window: (v1,9); (u1,5) differs from Q's window.
+    g50t = {"steps": 4, "witness_play_area": 3, "measured": 2, "measured_equals_window": 1}
+    other = {"steps": 2, "witness_play_area": 0, "measured": 2, "measured_equals_window": 1}
+    assert x == {"per_game": {g: g50t, o: other}, "g50t": g50t, "other_games": other}
+    assert V.distinct_counts(rows)["matched_steps_extra"] == x
+    assert V.matched_steps_extra([]) == {"per_game": {},
+                                         "g50t": dict.fromkeys(V.EXTRA_KEYS, 0),
+                                         "other_games": dict.fromkeys(V.EXTRA_KEYS, 0)}
 
 
 def test_rows_hold_no_frames_and_no_reply_text(synth):

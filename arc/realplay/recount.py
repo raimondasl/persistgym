@@ -49,6 +49,21 @@ Distinct steps, runs and episodes (D13, definitions version ``realplay-spec-2026
 - an episode *has a play-area difference* when one of its verified pairs has a witness with a
   first difference (class not ``none``) and ``first_n_positions_play > 0``.
 
+Matched steps, extra (D13 addition, definitions version ``realplay-spec-2026-11-29.3``), in
+the section ``matched_steps_extra`` with ``per_game``, ``g50t`` and ``other_games``, each with:
+
+- ``steps``: the matched steps, as above;
+- ``witness_play_area``: the steps with an occurrence whose verified pair has a shown witness
+  (first difference, class not ``none``) with ``first_n_positions_play > 0``; the witness is
+  taken from that occurrence's own pair, not from another pair of the step;
+- ``measured``: the steps whose every occurrence has ``notes.k_source == "measured"`` (a
+  matched moment with no notes record is not measured);
+- ``measured_equals_window``: the ``measured`` steps whose every occurrence has an integer
+  ``notes.k`` equal to the moment's ``window_steps``.
+
+A step's ``k``, ``k_source`` and ``window_steps`` depend only on the step, so a row check
+(``extra_per_step``) lists every step whose occurrences disagree on them.
+
 Per-game and per-configuration keys of these sections are compared without their zero entries,
 so a summary may list a game with zero counts or leave it out.
 
@@ -80,8 +95,8 @@ if __package__ in (None, ""):
 
 from arc.realplay import io
 
-FORMAT = "realplay-recount-v2"
-DEFINITIONS_VERSION = "realplay-spec-2026-11-28.2"
+FORMAT = "realplay-recount-v3"
+DEFINITIONS_VERSION = "realplay-spec-2026-11-29.3"
 STANDARD = "standard"
 ADAPTER_SUFFIX = "-provider-adapter"
 NOTES_MIN_CHARS = 40
@@ -98,6 +113,7 @@ NULL_OUTCOME_CLASSES = ("none", "engine error")
 NOTES_STEP_FIELDS = ("steps", "has_notes", "inconsistent")
 NEXT_STEP_FIELDS = ("steps", "with_next_action", "play_area", "ends_game_one_state",
                     "edge_cell_only", "no_difference")
+EXTRA_STEP_FIELDS = ("steps", "witness_play_area", "measured", "measured_equals_window")
 MISSING_LABEL = "missing in summary"
 SCORE_FIELD = "environments[0].runs[0].score"
 PAIR_FIELDS = ("listed", "in_cache", "replayed_exactly", "counted", "shown", "verified")
@@ -113,7 +129,8 @@ NONZERO_KEYS = ("keys/matched_steps/per_game", "keys/matched_steps/per_config",
                 "keys/runs_with_matched_step/per_game", "keys/runs_with_matched_step/per_config",
                 "keys/notes_at_matched_steps/per_game",
                 "keys/next_action_at_matched_steps/per_game",
-                "keys/episodes_play_area/per_game")
+                "keys/episodes_play_area/per_game",
+                "keys/matched_steps_extra/per_game")
 
 
 # --------------------------------------------------------------------------------------------
@@ -201,16 +218,50 @@ def witness_play_area(w: dict) -> bool:
     return w.get("first_class") not in ("none", None) and positive(w.get("first_n_positions_play"))
 
 
-def step_occurrences(rows: list[dict]) -> dict[tuple, list[dict]]:
-    """(game_id, guid, s) -> the matched moments of verified pairs at that step (D13)."""
-    occ: dict[tuple, list[dict]] = {}
+def step_rows_occurrences(rows: list[dict]) -> dict[tuple, list[tuple[dict, dict]]]:
+    """(game_id, guid, s) -> (row, moment) of each matched moment of a verified pair (D13)."""
+    occ: dict[tuple, list[tuple[dict, dict]]] = {}
     for row in rows:
         if not pair_verified(row):
             continue
         for m in row["moments"]:
             if is_matched_moment(m):
-                occ.setdefault((row["game_id"], m["guid"], m["s"]), []).append(m)
+                occ.setdefault((row["game_id"], m["guid"], m["s"]), []).append((row, m))
     return occ
+
+
+def step_occurrences(rows: list[dict]) -> dict[tuple, list[dict]]:
+    """(game_id, guid, s) -> the matched moments of verified pairs at that step (D13)."""
+    return {st: [m for _, m in rms] for st, rms in step_rows_occurrences(rows).items()}
+
+
+def _int(x: Any) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def extra_at_step(occurrences: list[tuple[dict, dict]]) -> dict[str, int]:
+    """The ``matched_steps_extra`` counts of one step (D13 addition), from its occurrences."""
+    notes = [m.get("notes") or {} for _, m in occurrences]
+    measured = all(n.get("k_source") == "measured" for n in notes)
+    equal = measured and all(_int(n.get("k")) and _int(m.get("window_steps"))
+                             and n["k"] == m["window_steps"]
+                             for n, (_, m) in zip(notes, occurrences))
+    play = any(witness_play_area(w) for r, _ in occurrences for w in r.get("witnesses") or [])
+    return {"steps": 1, "witness_play_area": int(play), "measured": int(measured),
+            "measured_equals_window": int(equal)}
+
+
+def matched_steps_extra(rows: list[dict]) -> dict[str, Any]:
+    """The ``matched_steps_extra`` section as summary.json nests it (D13 addition)."""
+    per_step = {st: extra_at_step(o) for st, o in step_rows_occurrences(rows).items()}
+    zero = dict.fromkeys(EXTRA_STEP_FIELDS, 0)
+    out: dict[str, Any] = {"per_game": {}, "g50t": dict(zero), "other_games": dict(zero)}
+    for st, x in sorted(per_step.items()):
+        game = out["per_game"].setdefault(st[0], dict(zero))
+        for f in EXTRA_STEP_FIELDS:
+            game[f] += x[f]
+            out[side_of(st[0])][f] += x[f]
+    return out
 
 
 def notes_at_step(ms: list[dict]) -> dict[str, int]:
@@ -421,6 +472,9 @@ def recount_d13(rows: list[dict]) -> dict[str, Any]:
     eps = sorted({(r["game_id"], tuple(r["episode"])) for r in rows if pair_verified(r)
                   and any(witness_play_area(w) for w in r.get("witnesses") or [])})
     _put_distinct(v, "episodes_play_area", [(g, "") for g, _ in eps], per_config=False)
+    _put_per_step(v, "matched_steps_extra",
+                  {st: extra_at_step(o) for st, o in step_rows_occurrences(rows).items()},
+                  EXTRA_STEP_FIELDS)
     return v
 
 
@@ -494,7 +548,7 @@ def row_checks(rows: list[dict], pairs: dict, sessions_root: Path,
         "rows_match_pair_list", "counts_flag", "verified_flag", "replayed_exactly_flag",
         "matched_moment_flag", "has_notes_flag", "probe_witness_class", "g50t_config_harness",
         "witness_outcome_fields", "next_action_outcome_fields", "next_action_label_per_step",
-        "g50t_session_records_present")}
+        "extra_per_step", "g50t_session_records_present")}
     listed = {p["pair"]: p for p in pairs["pairs"]}
     seen = [r["pair"] for r in rows]
     if sorted(seen) != sorted(listed) or len(set(seen)) != len(seen):
@@ -530,6 +584,10 @@ def row_checks(rows: list[dict], pairs: dict, sessions_root: Path,
     for st, ms in sorted(step_occurrences(rows).items()):
         if len({(m.get("next_action") or {}).get("label") for m in ms}) > 1:
             bad["next_action_label_per_step"].append(list(st))
+        keys = {(n.get("k"), n.get("k_source"), m.get("window_steps"))
+                for m in ms for n in [m.get("notes") or {}]}
+        if len(keys) > 1:
+            bad["extra_per_step"].append(list(st))
     for x in g50t_records(pairs, sessions_root, recordings_root):
         if x["pair_list_config"] is None:
             continue

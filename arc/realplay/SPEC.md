@@ -71,6 +71,12 @@ Record the same two fields for each next action (D9). An outcome **ends the game
 - **Episodes with a play-area difference:** episodes with at least one verified pair, some shown witness of which has `first_n_positions_play > 0` at its first differing step.
 - **G50T scores (D12):** every G50T recording in the cache, whether or not it is in the pair list.
 
+**D13, addition (definitions version `realplay-spec-2026-11-29.3`).** Two more counts at matched steps, in a summary section `matched_steps_extra` = `{"per_game": {game_id: {...}}, "g50t": {...}, "other_games": {...}}`. Each value has these keys:
+- `steps`: the matched steps, as in `matched_steps`;
+- `witness_play_area`: the matched steps that are a matched moment of at least one verified pair with a shown witness whose `first_n_positions_play > 0`;
+- `measured`: the matched steps whose notes context (D11) was measured (`k_source == "measured"`) in every occurrence;
+- `measured_equals_window`: those of the `measured` steps whose measured k equals the moment's D5 window step count (`window_steps`) in every occurrence.
+
 ## Counts the verifier reports (`summary.json`)
 - pairs listed, in cache, replayed exactly (both moments), counted (D5), shown (D8) and verified, overall and per game;
 - episodes with at least one verified pair, overall and per game, and the number of games;

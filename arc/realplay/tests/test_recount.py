@@ -30,9 +30,10 @@ def moment(guid: str, config: str, harness: str = "standard", s: int = 5, *,
            matched: bool = True, lost: bool = True, exact: bool = True,
            next_class: str | None = "none", label: str | None = "ACTION1",
            next_play: int | None = None, next_status: list | None = None,
-           lengths=(), k_source: str = "measured", k_reason: str = "measured") -> dict:
+           lengths=(), k_source: str = "measured", k_reason: str = "measured",
+           k: int | None = 2, window_steps: int = 2) -> dict:
     m = {"guid": guid, "config": config, "harness": harness, "s": s, "in_cache": True,
-         "matched": matched, "lost": lost,
+         "matched": matched, "lost": lost, "window_steps": window_steps,
          "replay": {"exact": exact}}
     mm = harness == "standard" and matched and lost
     m["matched_moment"] = mm
@@ -42,7 +43,8 @@ def moment(guid: str, config: str, harness: str = "standard", s: int = 5, *,
         else:
             m["next_action"] = {"label": label, "class": next_class,
                                 **outcome(next_class, next_play, next_status)}
-        m["notes"] = {"k_source": k_source, "k_reason": k_reason, "n_replies": len(lengths),
+        m["notes"] = {"k": k, "k_source": k_source, "k_reason": k_reason,
+                      "n_replies": len(lengths),
                       "notes_lengths": list(lengths),
                       "has_notes": max(lengths, default=0) >= 40}
     else:
@@ -91,7 +93,7 @@ def fixture_rows() -> list[dict]:
                                  lengths=[10])], wplay=5),
         row(1, G50T, e1, [moment("g1", "cfg-a-provider-adapter", "provider adapter", s=6),
                           moment("g2", "cfg-a", s=6, next_class="game status differs",
-                                 next_status=[[NF, 0], [GO, 0]], lengths=[39, 120])],
+                                 next_status=[[NF, 0], [GO, 0]], lengths=[39, 120], k=3)],
             wclass=EDGE),
         row(2, G50T, e2, [moment("g1", "cfg-a-provider-adapter", "provider adapter"),
                           moment("g3", "cfg-b", label=None, k_source="window",
@@ -146,7 +148,9 @@ def expected_d13() -> dict:
     (o1,5) cfg-b, (o2,5) cfg-a. Runs: g2, g3, o1, o2. Next actions: (g2,5) elsewhere with 12
     play-area cells; (g2,6) NOT_FINISHED vs GAME_OVER; (g3,5) not asked; (o1,5) none; (o2,5)
     edge. Episodes with a play-area witness: e1 (pair 0, 5 cells) and e3 (pair 3, 3 cells);
-    pair 4 has 7 cells but is not verified.
+    pair 4 has 7 cells but is not verified. Extra: play-area witnesses at (g2,5) (pair 0) and
+    (o1,5), (o2,5) (pair 3); (g3,5) used the window, so it is not measured; (g2,6) is measured
+    with k 3 against a window of 2 steps.
     """
     return {
         "matched_steps": {"total": 5, "per_game": {G50T: 3, OTHER: 2},
@@ -172,6 +176,15 @@ def expected_d13() -> dict:
                             "no_difference": 1}},
         "episodes_play_area": {"total": 2, "per_game": {G50T: 1, OTHER: 1}, "g50t": 1,
                                "other_games": 1},
+        "matched_steps_extra": {
+            "per_game": {G50T: {"steps": 3, "witness_play_area": 1, "measured": 2,
+                                "measured_equals_window": 1},
+                         OTHER: {"steps": 2, "witness_play_area": 2, "measured": 2,
+                                 "measured_equals_window": 2}},
+            "g50t": {"steps": 3, "witness_play_area": 1, "measured": 2,
+                     "measured_equals_window": 1},
+            "other_games": {"steps": 2, "witness_play_area": 2, "measured": 2,
+                            "measured_equals_window": 2}},
     }
 
 
@@ -182,7 +195,7 @@ def expected_summary() -> dict:
           OTHER: {"listed": 3, "in_cache": 2, "replayed_exactly": 2, "counted": 1, "shown": 2,
                   "verified": 1}}
     return {
-        "definitions_version": "realplay-spec-2026-11-28.2",
+        "definitions_version": "realplay-spec-2026-11-29.3",
         "pairs": {"overall": {"listed": 6, "in_cache": 5, "replayed_exactly": 5, "counted": 4,
                               "shown": 5, "verified": 4}, "per_game": pg},
         "episodes": {"listed": 4, "with_verified_pair": 3,
@@ -260,7 +273,7 @@ def test_recount_matches_hand_counted_summary(tmp_path):
     assert v["derived/g50t_scores/by_guid/g3"] == {
         "config": "cfg-b", "base_config": "cfg-b", "harness": "standard", "score": 3}
     assert v["episodes_play_area/total"] == 2
-    assert v["definitions_version"] == "realplay-spec-2026-11-28.2"
+    assert v["definitions_version"] == "realplay-spec-2026-11-29.3"
 
 
 def test_score_is_read_from_the_run_field_not_the_top_level(tmp_path):
@@ -427,30 +440,36 @@ def step_rows() -> list[dict]:
     return [
         # step (a,4) is in pairs 0 and 1: edge in one, 6 play-area cells in the other, and
         # notes in context in pair 0 only (inconsistent has_notes)
+        # extra: (a,4) measured, k 2 = window 2; (c,7) measured, k 4 > window 2; (d,3) used
+        # the window (not measured); (o,2) and (p,2) measured, k = window; (p,5) not asked
         row(0, G50T, e1, [moment("a", "cfg-x", s=4, next_class=EDGE, lengths=[50]),
                           moment("b", "cfg-y", s=9, matched=False)]),
         row(1, G50T, e1, [moment("a", "cfg-x", s=4, next_class="elsewhere", next_play=6,
                                  lengths=[10]),
                           moment("c", "cfg-y", s=7, next_class="game status differs",
-                                 next_status=[[NF, 1], [GO, 1]])],
+                                 next_status=[[NF, 1], [GO, 1]], k=4)],
             found_by="proposed sequence",
             witnesses=[wit(0, "none"), wit(1, "elsewhere", 4, n_steps=2, first_step=1)]),
         # step (c,7) again: no difference here, but it ended the game in pair 1
-        row(2, G50T, e2, [moment("c", "cfg-y", s=7, next_class="none"),
-                          moment("d", "cfg-x", s=3, next_class=EDGE, lengths=[45])],
+        row(2, G50T, e2, [moment("c", "cfg-y", s=7, next_class="none", k=4),
+                          moment("d", "cfg-x", s=3, next_class=EDGE, lengths=[45],
+                                 k_source="window", k_reason="not measured")],
             wclass=EDGE),
         # not verified (not shown): its matched moment and witness must not count
         row(3, G50T, e2, [moment("e", "cfg-x", s=2, next_class="elsewhere", next_play=9),
                           moment("d", "cfg-x", s=11, matched=False)],
             shown=False, wclass="elsewhere", wplay=20),
         # other game: (p,2)'s statuses differ in levels only (both GAME_OVER)
-        row(4, OTHER, e4, [moment("o", "cfg-x", s=2, next_class="none"),
+        row(4, OTHER, e4, [moment("o", "cfg-x", s=2, next_class="none", k=1,
+                                  window_steps=1),
                            moment("p", "cfg-z", s=2, next_class="game status differs",
                                   next_status=[[GO, 0], [GO, 1]], lengths=[80])],
             wclass="game status differs", wplay=2, wstatus=[[NF, 0], [GO, 0]]),
         # (o,2) again; (p,5) has no line s+1
-        row(5, OTHER, e4, [moment("o", "cfg-x", s=2, next_class="none"),
-                           moment("p", "cfg-z", s=5, label=None)], wclass=EDGE),
+        row(5, OTHER, e4, [moment("o", "cfg-x", s=2, next_class="none", k=1,
+                                  window_steps=1),
+                           moment("p", "cfg-z", s=5, label=None, k_source="window",
+                                  k_reason="no line s+1")], wclass=EDGE),
     ]
 
 
@@ -498,6 +517,96 @@ def test_d13_counts_on_shared_steps(tmp_path):
     assert result["row_checks_failed"] == []
     # an empty summary has none of this
     assert result["n_agree"] == 0 and result["n_missing"] == result["n_values"]
+
+
+EXTRA_STEP_ROWS = {
+    # (a,4): play area via pair 1's second witness (pair 0's witness has 0 cells), k = window;
+    # (c,7): play area via pair 1 (pair 2's witness is edge), k 4 against window 2;
+    # (d,3): pair 2 only, edge witness, not measured
+    G50T: {"steps": 3, "witness_play_area": 2, "measured": 2, "measured_equals_window": 1},
+    # (o,2), (p,2): pair 4's status witness with 2 play-area cells, k = window;
+    # (p,5): pair 5 only, edge witness, not measured (no line s+1)
+    OTHER: {"steps": 3, "witness_play_area": 2, "measured": 2, "measured_equals_window": 2},
+}
+N_EXTRA_VALUES = 1 + 4 * len(recount.EXTRA_STEP_FIELDS)  # the keys, 2 games, g50t, other
+
+
+def extra_of(result: dict) -> list[dict]:
+    return [c for c in result["comparison"] if "matched_steps_extra" in c["value"]]
+
+
+def test_matched_steps_extra_on_shared_steps(tmp_path):
+    rows = step_rows()
+    assert recount.matched_steps_extra(rows) == {
+        "per_game": EXTRA_STEP_ROWS, "g50t": EXTRA_STEP_ROWS[G50T],
+        "other_games": EXTRA_STEP_ROWS[OTHER]}
+    result = run(tmp_path, summary={}, rows=rows, pairs_from=rows)
+    v = result["values"]
+    for g, side in ((G50T, "g50t"), (OTHER, "other_games")):
+        for f, n in EXTRA_STEP_ROWS[g].items():
+            assert v[f"matched_steps_extra/per_game/{g}/{f}"] == n
+            assert v[f"matched_steps_extra/{side}/{f}"] == n
+    assert v["keys/matched_steps_extra/per_game"] == sorted([G50T, OTHER])
+    assert result["row_checks"]["extra_per_step"] == []
+    # a summary holding the hand-counted section agrees on every extra value
+    s = {"matched_steps_extra": {"per_game": EXTRA_STEP_ROWS, "g50t": EXTRA_STEP_ROWS[G50T],
+                                 "other_games": EXTRA_STEP_ROWS[OTHER]}}
+    extra = extra_of(run(tmp_path / "b", summary=s, rows=rows, pairs_from=rows))
+    assert len(extra) == N_EXTRA_VALUES and all(c["result"] == "agree" for c in extra)
+
+
+def test_matched_steps_extra_needs_every_occurrence(tmp_path):
+    rows = step_rows()
+    # (a,4) used the window in pair 1 only: no longer measured; (c,7)'s window is 4 in pair 2
+    # only, so its k equals the window there but not in pair 1. The row check flags both.
+    rows[1]["moments"][0]["notes"]["k_source"] = "window"
+    rows[2]["moments"][0]["window_steps"] = 4
+    result = run(tmp_path, summary={}, rows=rows, pairs_from=rows)
+    v = result["values"]
+    assert {f: v[f"matched_steps_extra/g50t/{f}"] for f in recount.EXTRA_STEP_FIELDS} == {
+        "steps": 3, "witness_play_area": 2, "measured": 1, "measured_equals_window": 0}
+    assert result["row_checks"]["extra_per_step"] == [[G50T, "a", 4], [G50T, "c", 7]]
+    assert not result["all_agree"]
+
+
+def test_matched_steps_extra_counts_shown_witnesses_of_verified_pairs_only():
+    rows = step_rows()
+    # pair 3 is not verified: its 20-cell witness and its step (e,2) count nowhere
+    assert recount.matched_steps_extra(rows)["g50t"]["steps"] == 3
+    # pair 1's play-area witness becomes one with no difference (not shown), even with a
+    # positive play-area count: no G50T step has a shown play-area witness any more
+    rows[1]["witnesses"][1] = wit(1, "none")
+    rows[1]["witnesses"][1]["first_n_positions_play"] = 5
+    assert recount.matched_steps_extra(rows)["g50t"]["witness_play_area"] == 0
+    # pair 2 gets a second, shown witness with 3 play-area cells: (c,7) and (d,3) count
+    rows[2]["witnesses"].append(wit(1, "elsewhere", 3))
+    assert recount.matched_steps_extra(rows)["g50t"]["witness_play_area"] == 2
+    # a measured step with no integer k is not equal to its window
+    for r in (0, 1):
+        rows[r]["moments"][0]["notes"]["k"] = None
+    assert recount.matched_steps_extra(rows)["g50t"]["measured"] == 2
+    assert recount.matched_steps_extra(rows)["g50t"]["measured_equals_window"] == 0
+
+
+def test_a_summary_without_matched_steps_extra_reports_it_missing(tmp_path):
+    s = expected_summary()
+    del s["matched_steps_extra"]
+    result = run(tmp_path, s)
+    extra = extra_of(result)
+    assert len(extra) == N_EXTRA_VALUES
+    assert all(c["result"] == "missing in summary" for c in extra)
+    assert result["n_missing"] == len(extra) and result["n_disagree"] == 0
+    assert not result["all_agree"]
+    # an empty section is never agreement
+    s["matched_steps_extra"] = {"per_game": {}, "g50t": {}, "other_games": {}}
+    cmp = by_value(run(tmp_path / "b", s))
+    assert cmp["keys/matched_steps_extra/per_game"]["result"] == "disagree"
+    assert cmp["matched_steps_extra/g50t/steps"]["result"] == "missing in summary"
+    # one wrong value is one disagreement
+    s = expected_summary()
+    s["matched_steps_extra"]["g50t"]["measured_equals_window"] = 2
+    bad = [c["value"] for c in run(tmp_path / "c", s)["comparison"] if c["result"] != "agree"]
+    assert bad == ["matched_steps_extra/g50t/measured_equals_window"]
 
 
 def test_next_action_label_must_be_the_same_at_every_occurrence(tmp_path):

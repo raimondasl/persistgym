@@ -12,10 +12,11 @@ states and classifies the outcomes (D7, D8: ``observe.py``), applies each matche
 action (D9) and measures its notes in context (D10, D11: ``context.py``). The D10 tables and the
 D12 G50T scores (``sessions.py``) go into the summary, and so do the D13 counts without repeats
 (matched steps, runs, notes and next actions at matched steps, episodes with a play-area
-difference). The D12 scores cover every G50T recording in the cache, whether or not the pair
-list has it (D13, last item): ``sessions.g50t_scores()`` lists the cache folder itself and never
-looks at the selection. Everything runs offline inside ``netguard.no_network()``, in the main
-process and in every worker process.
+difference, and the D13 addition's ``matched_steps_extra``). The D12 scores cover every G50T
+recording in the cache, whether or not the pair list has it (D13, last item):
+``sessions.g50t_scores()`` lists the cache folder itself and never looks at the selection.
+Everything runs offline inside ``netguard.no_network()``, in the main process and in every
+worker process.
 
 **Row fields of the D7 addition** (definitions ``realplay-spec-2026-11-28.2``): each
 ``witnesses[i]`` holds ``first_status`` (``[[state_a, levels_a], [state_b, levels_b]]`` at the
@@ -129,6 +130,14 @@ the branch did not run (``not asked``, ``not run``, ``engine error``).
   of the last two (they claim something of every pair); the skip is in ``skipped``.
 - D13-e. An episode has a play-area difference when one of its verified pairs has a shown
   witness with ``first_n_positions_play > 0``.
+- D13-f. ``matched_steps_extra`` (definitions ``realplay-spec-2026-11-29.3``) reads the same
+  occurrences as D13-a (matched moments of verified pairs). ``witness_play_area``: any shown
+  witness of the occurrence's pair counts, not only the first shown one (as in D13-e).
+  ``measured``: ``notes.k_source == "measured"`` in every occurrence, a k that D10-e flags as
+  non-monotone included (D11-b). ``measured_equals_window``: a ``measured`` step whose
+  ``notes.k`` equals the occurrence's own ``window_steps`` in every occurrence. Both k and the
+  D5 window depend only on the recording and the step, so every occurrence of a step should
+  agree; checking each occurrence guards against a row that does not.
 """
 
 from __future__ import annotations
@@ -158,7 +167,7 @@ from arc.realplay import context, history, io, netguard, observe, replay, sessio
 from common import runmeta
 
 EXPERIMENT = "realplay_verify"
-DEFINITIONS_VERSION = "realplay-spec-2026-11-28.2"
+DEFINITIONS_VERSION = "realplay-spec-2026-11-29.3"
 SPEC_PATH = Path(__file__).resolve().parent / "SPEC.md"
 CODE_DIR = Path(__file__).resolve().parent
 OUT_ROOT = io.REPO / "results" / EXPERIMENT
@@ -595,17 +604,27 @@ NEXT_KEYS = ("steps", "with_next_action", "play_area", "ends_game_one_state", "e
              "no_difference")
 
 
-def matched_steps(rows: Sequence[dict]) -> dict[tuple[str, str, int], list[dict]]:
+EXTRA_KEYS = ("steps", "witness_play_area", "measured", "measured_equals_window")
+
+
+def matched_step_pairs(rows: Sequence[dict]) -> dict[tuple[str, str, int],
+                                                    list[tuple[dict, dict]]]:
     """D13-a: each distinct (game_id, guid, s) of a verified pair's matched moment, mapped to
-    its occurrences (the moment records), sorted by key."""
-    steps: dict[tuple[str, str, int], list[dict]] = {}
+    its occurrences as (pair row, moment record), sorted by key."""
+    steps: dict[tuple[str, str, int], list[tuple[dict, dict]]] = {}
     for r in rows:
         if not r["verified"]:
             continue
         for m in r["moments"]:
             if m.get("matched_moment"):
-                steps.setdefault((r["game_id"], m["guid"], m["s"]), []).append(m)
+                steps.setdefault((r["game_id"], m["guid"], m["s"]), []).append((r, m))
     return dict(sorted(steps.items()))
+
+
+def matched_steps(rows: Sequence[dict]) -> dict[tuple[str, str, int], list[dict]]:
+    """D13-a: each distinct (game_id, guid, s) of a verified pair's matched moment, mapped to
+    its occurrences (the moment records), sorted by key."""
+    return {k: [m for _, m in occ] for k, occ in matched_step_pairs(rows).items()}
 
 
 def _split(per_game: dict[str, int]) -> dict:
@@ -657,8 +676,37 @@ def _next_action_flags(occurrences: Sequence[dict]) -> dict:
     }
 
 
+def _play_witness(row: dict) -> bool:
+    return any(c["shown"] and (c.get("first_n_positions_play") or 0) > 0
+               for c in row["witnesses"])
+
+
+def _extra_flags(occurrences: Sequence[tuple[dict, dict]]) -> dict:
+    """D13-f for one step."""
+    notes = [m["notes"] or {} for _, m in occurrences]
+    measured = all(n.get("k_source") == "measured" for n in notes)
+    return {
+        "steps": 1,
+        "witness_play_area": int(any(_play_witness(r) for r, _ in occurrences)),
+        "measured": int(measured),
+        "measured_equals_window": int(measured and all(
+            n.get("k") == m.get("window_steps") for n, (_, m) in zip(notes, occurrences,
+                                                                     strict=True))),
+    }
+
+
+def matched_steps_extra(rows: Sequence[dict]) -> dict:
+    """The D13 addition's ``matched_steps_extra`` section (D13-f)."""
+    per_game: dict[str, dict] = {}
+    for key, occ in matched_step_pairs(rows).items():
+        d = per_game.setdefault(key[0], dict.fromkeys(EXTRA_KEYS, 0))
+        for k, v in _extra_flags(occ).items():
+            d[k] += v
+    return _with_split(dict(sorted(per_game.items())), EXTRA_KEYS)
+
+
 def distinct_counts(rows: Sequence[dict]) -> dict:
-    """The D13 summary sections (``matched_steps`` ... ``episodes_play_area``)."""
+    """The D13 summary sections (``matched_steps`` ... ``matched_steps_extra``)."""
     steps = matched_steps(rows)
     step_cfg = {(k, m["config"]) for k, occ in steps.items() for m in occ}
     run_cfg = {(k[:2], c) for k, c in step_cfg}
@@ -682,8 +730,7 @@ def distinct_counts(rows: Sequence[dict]) -> dict:
             d[k] += f[k]
 
     play_eps = {(r["game_id"], tuple(r["episode"])) for r in rows
-                if r["verified"] and any(c["shown"] and (c.get("first_n_positions_play") or 0) > 0
-                                         for c in r["witnesses"])}
+                if r["verified"] and _play_witness(r)}
     eps_game = _sorted_counter(Counter(g for g, _ in play_eps))
     return {
         "matched_steps": _distinct(step_cfg),
@@ -693,6 +740,7 @@ def distinct_counts(rows: Sequence[dict]) -> dict:
         "next_action_at_matched_steps": _with_split(dict(sorted(nxt.items())), NEXT_KEYS),
         "episodes_play_area": {"total": len(play_eps), "per_game": eps_game,
                                **_split(eps_game)},
+        "matched_steps_extra": matched_steps_extra(rows),
     }
 
 
@@ -938,6 +986,17 @@ def _d13_markdown(s: dict) -> list[str]:
                    "pairs; ends_game_one_state: exactly one state is GAME_OVER in at least one; "
                    "edge_cell_only: it differs only in one cell of rows 0, 1, 62 or 63 wherever "
                    "it differs; no_difference: no difference in any pair.")]
+    ex = s["matched_steps_extra"]
+    lines += ["", "More counts at matched steps (D13 addition, a step counts once):", ""]
+    lines += _table(["game", *EXTRA_KEYS],
+                    [[g, *(d[k] for k in EXTRA_KEYS)] for g, d in ex["per_game"].items()]
+                    + [["**G50T**", *(ex["g50t"][k] for k in EXTRA_KEYS)],
+                       ["**other games**", *(ex["other_games"][k] for k in EXTRA_KEYS)]])
+    lines += ["", ("witness_play_area: a matched moment of a verified pair with a shown witness "
+                   "whose first differing step differs in the play area; measured: the notes "
+                   "context (D11) was measured in every occurrence; measured_equals_window: "
+                   "measured, and the measured k equals the D5 window's step count in every "
+                   "occurrence.")]
     return lines
 
 

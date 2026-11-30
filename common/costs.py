@@ -87,6 +87,11 @@ EXPERIMENT_PHASE = {
     "persistgym_haiku_r13_sigma": "1a",
     "persistgym_haiku_r13_pinned": "1a",
     "arc_path": "1b",
+    # Amendment R14 (PREREG §17.14, 2026-11-29): G50T's level 1, S4 once and S0 and S1 three
+    # times each, in block 10-r14 only (common/approval.py BLOCK_OF_EXPERIMENT), whose
+    # approval line a later pull request adds. Its pilots are arc_pilot runs, in phase 0,
+    # under block 10-r14-pilots only (arc/run_path.py G50T_PILOT_BLOCK)
+    "arc_g50t": "1b",
     "statecarry_persistgym": "2",
     "statecarry_arc_dev": "2",
     "statecarry_heldout": "2",

@@ -2324,3 +2324,15 @@ The counts:
 - The Reproducibility section names `arc/realplay` and the pair list, and says where the pair list came from.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the run, the checks and the decisions above. It adds no spending approval. The pull request is $0.
+
+## 2026-11-29: The list for preprint v2: the data-availability tag now has to hold `arc/realplay`
+**The change** (the researcher, 2026-11-29: "Record the newer tag requirement").
+- **Where it comes from.** The entry of 2026-11-25 says that v2 names a tag at or after 0969c29, the merge of PR #100, that holds R9 to R13. Such a tag could predate the route A verifier. v2's real-play paragraph and its Reproducibility sentences cite that code and its run.
+- **The new rule.** v2 names a tag at or after 24f5c8c, the merge of PR #106. That tag holds:
+  - R9 to R13;
+  - `arc/realplay`, with its pair list;
+  - the run `results/realplay_verify/20261129T004532Z/`.
+- **The tag itself.** The repository's only tag today is `preprint-v1`. No tag is made here.
+- **The private copy.** The list's private copy of the exact sentences, `drafts/preprint/v2_changes.md` §5, was updated the same day to say the same.
+
+**Approval.** The researcher's merge of the pull request that adds this entry records the change. It adds no spending approval. The pull request is $0.

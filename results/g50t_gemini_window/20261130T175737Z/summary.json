@@ -1,0 +1,116 @@
+{
+ "game": "g50t-5849a774",
+ "config": "google-gemini-3-8-flash-high",
+ "standard_session": "0d230966-f913-4751-9154-7ae73ad4102b",
+ "adapter_session": "323ceca8-0839-49a8-b26f-6a41b65bcd29",
+ "fit_source": "results/realplay_verify/20261129T004532Z/summary.json",
+ "fit": {
+  "unit": "chars",
+  "overhead": 43.40834671607615,
+  "per_frame": 12548.388171296008,
+  "per_unit": 0.451065553481385,
+  "tolerance": 3137.097042824002
+ },
+ "standard": {
+  "n_calls": 388,
+  "n_measured": 382,
+  "reasons": {
+   "measured": 382,
+   "not measured": 6
+  },
+  "steps_held": {
+   "median": 2.0,
+   "p90": 3,
+   "max": 7,
+   "min": 1,
+   "n": 382
+  },
+  "frames_held": {
+   "median": 8.0,
+   "p90": 9,
+   "max": 18,
+   "min": 1,
+   "n": 382
+  },
+  "steps_held_counts": {
+   "1": 183,
+   "2": 109,
+   "3": 57,
+   "4": 20,
+   "5": 8,
+   "6": 3,
+   "7": 2
+  },
+  "frames_held_counts": {
+   "1": 1,
+   "2": 1,
+   "7": 182,
+   "8": 108,
+   "9": 57,
+   "10": 18,
+   "11": 7,
+   "12": 4,
+   "13": 2,
+   "16": 1,
+   "18": 1
+  },
+  "steps_frames_counts": {
+   "1 steps, 1 frames": 1,
+   "1 steps, 7 frames": 182,
+   "2 steps, 2 frames": 1,
+   "2 steps, 8 frames": 108,
+   "3 steps, 9 frames": 57,
+   "4 steps, 10 frames": 18,
+   "4 steps, 11 frames": 1,
+   "4 steps, 16 frames": 1,
+   "5 steps, 11 frames": 6,
+   "5 steps, 12 frames": 2,
+   "6 steps, 12 frames": 2,
+   "6 steps, 18 frames": 1,
+   "7 steps, 13 frames": 2
+  },
+  "n_one_step": 183,
+  "share_one_step": 0.4790575916230366,
+  "n_non_monotone": 1,
+  "other_runs_max_frames": 12,
+  "above_other_runs_max": [
+   {
+    "i": 53,
+    "steps": 6,
+    "frames": 18,
+    "monotone": false,
+    "residual": -2504.9
+   },
+   {
+    "i": 116,
+    "steps": 7,
+    "frames": 13,
+    "monotone": true,
+    "residual": -1908.3
+   },
+   {
+    "i": 117,
+    "steps": 7,
+    "frames": 13,
+    "monotone": true,
+    "residual": -1908.3
+   },
+   {
+    "i": 191,
+    "steps": 4,
+    "frames": 16,
+    "monotone": true,
+    "residual": -1929.2
+   }
+  ]
+ },
+ "adapter": {
+  "lines": 930,
+  "levels_completed": 6,
+  "state": "NOT_FINISHED"
+ },
+ "inputs_sha256": {
+  "0d230966-f913-4751-9154-7ae73ad4102b": "ece6caa9d0edae32892a1fc4cabf07b0a8e80418b89b6ee844d38d6cdd219410",
+  "323ceca8-0839-49a8-b26f-6a41b65bcd29": "3d1c4cfdaba498299e7a40c47a114dc7e803ad633cdecb19707a7b9063f11be9"
+ }
+}

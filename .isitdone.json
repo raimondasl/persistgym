@@ -2,6 +2,6 @@
   "timeout": 2280,
   "profile": "claim-gated",
   "checks": {
-    "test": "uv run pytest -q -n auto"
+    "test": "uv run pytest -q -n 4"
   }
 }

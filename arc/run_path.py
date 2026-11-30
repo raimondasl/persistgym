@@ -6,13 +6,30 @@ online through ARC's scorecard. One invocation is one run.
         --max-actions 50
     uv run --env-file .env python -m arc.run_path --approved-block <block> \\
         --experiment gemini_probe --acceptance-check --planned-usd 1
+    uv run --env-file .env python -m arc.run_path --approved-block 10-r14-pilots \\
+        --experiment arc_pilot --config S4 --game g50t-5849a774 --seed 1 --planned-usd 4.04 \\
+        --max-actions 15
+    uv run --env-file .env python -m arc.run_path --approved-block 10-r14 \\
+        --experiment arc_g50t --config S4 --game g50t-5849a774 --seed 1 --planned-usd 38.1
 
 It spends money only after every check below passes, in this order:
 1. The arguments make sense (`make_plan`): a plain block name, a known profile (S0, S1, S2,
    S4), a path game (FT09, SB26, R11L, CD82; never a held-out game), truncation only for
    the pilot, the experiment's mode, the price table valid today, the frozen profile asks
    for the standard tier, and GOOGLE_API_KEY (plus ARC_API_KEY for a game) is set. Keys
-   are never printed. An R7 replacement (`--r7-replaces`, amendment R7) is a counted S1 or
+   are never printed. Amendment R14 (PREREG §17.14, from docs/g50t-causal-design.md;
+   `g50t_rules`) lifts the path-game and truncation refusals for its own runs only:
+   experiment arc_g50t plays g50t-5849a774 under S0, S1 or S4, stops at level 1 cleared or
+   at 150 actions, has its arm's guard (S0 $42.2, S1 $46.1, S4 $38.1 list) as its harness
+   cost guard and planned spend, and runs under block 10-r14 only
+   (`common.approval.block_pin_refusal`). Its pilots are arc_pilot runs of 15 actions on
+   that game under those profiles, under block 10-r14-pilots only (which funds nothing
+   else), with their arm's pilot guard (S0 $4.48, S1 $4.89, S4 $4.04 list) as harness cost
+   guard and planned spend; their committed exit status is reduced to error or no error. A
+   counted run without a readable scorecard.json counts as UNKNOWN (PREREG §0.3 line 2), so
+   it is re-run as an error is. The seven counted runs go in the order S4, S0, S1, S1, S0, S0, S1
+   (`check_g50t_files`, run again under the lock), with one D19 re-run in all, right after
+   the run it replaces. An R7 replacement (`--r7-replaces`, amendment R7) is a counted S1 or
    S2 run with seed 201 or 202 under R7's summary budget, replacing its unit's counted run,
    which ended AGENT_ERROR by the summarizer failure (its meta.json and harness log are
    read, `check_r7_files`); its own D19 re-run is `--rerun-of` it with seed 301 or 302. A
@@ -74,8 +91,9 @@ The costs row and meta.json record the git state read once, before the harness s
 (common/runmeta.py): no git process runs after the run's model calls.
 
 The harness cost guard (patch 0010, ARC's no-cache list accounting) stops a run at
-`--planned-usd` for pilots and probes, and at D22's $120 for counted runs (which therefore
-need `--planned-usd` >= 120). Since list >= billed, a run's spend exceeds its planned spend
+`--planned-usd` for pilots and probes, at D22's $120 for counted path runs (which therefore
+need `--planned-usd` >= 120), and at its arm's R14 guard for arc_g50t runs (whose
+`--planned-usd` is that guard). Since list >= billed, a run's spend exceeds its planned spend
 by at most one model call. Pilot outcomes stay in results/raw/ only (pilot blinding,
 PREREG §11): the committed meta.json and costs.csv row of an `arc_pilot` run show errors,
 tokens (no reasoning tokens), latency and cost, not how the game went.
@@ -117,7 +135,8 @@ from common.approval import MAIN, PaidCallsNotAllowed, RemoteRef
 STREAM = paidlock.ARC                              # PREREG §0.3 line 15: its own lock
 PATH_GAMES = ("ft09", "sb26", "r11l", "cd82")      # D14: the path (dev) games
 HELD_OUT_GAMES = ("sp80", "vc33", "tn36")          # D14: never played by this launcher yet
-PLAY_EXPERIMENTS = {"arc_pilot": "M0", "arc_path": "M1"}   # experiment -> default milestone
+PLAY_EXPERIMENTS = {"arc_pilot": "M0", "arc_path": "M1",   # experiment -> default milestone
+                    "arc_g50t": "M1"}
 ACCEPT_EXPERIMENTS = {"gemini_probe": "M0"}
 BLINDED_EXPERIMENTS = frozenset({"arc_pilot"})     # PREREG §11 pilot blinding
 COUNTED_RUN_COST_GUARD_USD = 120.0                 # D22: harness cost guard, list accounting
@@ -145,6 +164,39 @@ PRE_R7_SUMMARY_BUDGET = 8_192       # ... before R7 (patches 0007-0017)
 # The harness's CompactionFailureError (benchmarking/compaction.py), in harness.log.
 SUMMARIZER_FAILURE = ("Harness summary compaction failed to produce a completed, non-empty "
                       "summary")
+# Amendment R14 (PREREG §17.14, from docs/g50t-causal-design.md, "Option B" and its appendix;
+# numbers from results/g50t_forecast/20261129T234440Z/forecast.json): G50T's level 1 under
+# S0, S1 and S4, with no new harness patch. Its own experiment; its pilots are arc_pilot runs.
+G50T_EXPERIMENT = "arc_g50t"
+G50T_GAME = "g50t-5849a774"
+G50T_BASE = "g50t"
+G50T_CONFIGS = ("S0", "S1", "S4")
+# The per-run guard at ARC's no-cache list accounting: 1.2 x 151 actions at the arm's highest
+# list cost per action (score_level.recommended.per_arm.<arm>.guard_list_usd, rounded as R14
+# states it). For these runs it replaces D22's $120, as the harness cost guard and as the
+# planned spend, so a run needs its guard of room in block 10-r14 and under the 1b cap.
+G50T_GUARD_USD = {"S0": 42.2, "S1": 46.1, "S4": 38.1}
+G50T_MAX_ACTIONS = 150                  # R14's stop: 150 actions ...
+G50T_STOP_LEVELS = 1                    # ... or level 1 cleared (levels_completed >= 1)
+# Its pilots: 15 actions, fewer than the 17 of the shortest level-1 solution option C's
+# scratch probe found (its bound is not yet verified, so a pilot is not expected to clear
+# level 1; if one does, the level stop ends it and its outcome stays blinded).
+G50T_PILOT_ACTIONS = 15
+# The pilots' guards (forecast pilots.per_arm.<arm>.guard_list_usd, rounded up to the cent;
+# $13.4 in all): their harness cost guard and planned spend, under block 10-r14-pilots
+# (phase 0), which funds R14's pilots only (common/approval.py PINNED_BLOCKS).
+G50T_PILOT_GUARD_USD = {"S0": 4.48, "S1": 4.89, "S4": 4.04}
+G50T_PILOT_BLOCK = "10-r14-pilots"
+# The run order (R14): S4 first, as the check of the setup, then a balanced order of S0 and
+# S1. Seeds label each arm's replicates, 1 to 3; a D19 re-run of seed s has seed s + 100.
+G50T_ORDER = (("S4", 1), ("S0", 1), ("S1", 1), ("S1", 2), ("S0", 2), ("S0", 3), ("S1", 3))
+G50T_RERUNS = 1                         # the block's one reserve: one re-run in all
+# Endings D19 makes final: R14 re-runs an error ending once, and D20 decides a clock ending.
+FINAL_ENDINGS = frozenset({"GAME_WIN", "ACTION_BUDGET", "COST_CAP"})
+# R14's pilots: their committed exit status is reduced to error or no error (PREREG §11).
+PILOT_NO_ERROR = "NO_ERROR_BLINDED"
+PILOT_ERROR = "ERROR_BLINDED"
+PILOT_NO_ERROR_ENDINGS = FINAL_ENDINGS
 RESULTS = runmeta.REPO_ROOT / "results"
 PREREG_GIT_PATH = "PREREG.md"
 FREEZE_GIT_PATH = "arc/config_freeze.json"       # freeze.FREEZE_PATH, as git names it
@@ -182,6 +234,7 @@ class Plan:
     r7_replaces: str | None = None       # amendment R7: the counted run this one replaces
     max_actions: int | None = None
     after_summary_turns: int | None = None
+    stop_at_levels_completed: int | None = None   # R14: stop once this many levels are done
     cost_cap_usd: float = 0.0            # the harness guard (list accounting)
     model: str = ""
     key_names: tuple[str, ...] = ()
@@ -190,6 +243,12 @@ class Plan:
     @property
     def blinded(self) -> bool:
         return self.experiment in BLINDED_EXPERIMENTS
+
+    @property
+    def g50t(self) -> bool:
+        """An R14 run on G50T: a counted arc_g50t run or one of its pilots."""
+        base = (GAME_RE.fullmatch(self.game or "") or {"base": None})["base"]
+        return not self.acceptance and base == G50T_BASE
 
     @property
     def cell(self) -> str:
@@ -225,13 +284,16 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     p.add_argument("--config", help="profile label for a game run: S0, S1, S2 or S4")
     p.add_argument("--configs", default=",".join(freeze.PROFILES),
                    help="profiles for --acceptance-check (default: all four)")
-    p.add_argument("--game", help="path game, e.g. ft09 or ft09-<version>")
+    p.add_argument("--game", help="path game, e.g. ft09 or ft09-<version>; g50t-5849a774 for "
+                                  "arc_g50t and its pilots (amendment R14)")
     p.add_argument("--seed", type=int, help="replicate label (not sent to the model)")
     p.add_argument("--rerun-of", help="run_id this run re-runs (PREREG §7.5)")
     p.add_argument("--r7-replaces", metavar="RUN_ID",
                    help="arc_path S1 or S2 with seed 201 or 202 only: the unit's counted run, "
                         "ended by the summarizer failure, that this R7 replacement replaces")
-    p.add_argument("--max-actions", type=int, help="arc_pilot only: stop after N actions")
+    p.add_argument("--max-actions", type=int,
+                   help="arc_pilot only: stop after N actions (15 on G50T); arc_g50t runs "
+                        "stop at 150 and accept only that value")
     p.add_argument("--after-summary-turns", type=int,
                    help="arc_pilot only: stop M turns after the first harness summary")
     p.add_argument("--milestone", help="costs.csv milestone (default by experiment)")
@@ -264,6 +326,8 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
     if not (math.isfinite(args.planned_usd) and args.planned_usd > 0):
         raise Refused("--planned-usd must be a positive, finite number of dollars")
     truncating = args.max_actions is not None or args.after_summary_turns is not None
+    max_actions, stop_levels = args.max_actions, None    # R14 sets its own stops below
+    g50t = False                                         # an R14 run or pilot on G50T
     if args.acceptance_check != (exp in ACCEPT_EXPERIMENTS):
         raise Refused("--acceptance-check goes with --experiment gemini_probe, and "
                       "gemini_probe only with --acceptance-check")
@@ -286,7 +350,10 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
         if m is None:
             raise Refused(f"--game {args.game!r} is not a game ID like ft09 or ft09-<version>")
         game = m.group(0)
-        if m["base"] not in PATH_GAMES:
+        g50t = exp == G50T_EXPERIMENT or (exp == "arc_pilot" and m["base"] == G50T_BASE)
+        if g50t:
+            g50t_rules(args, label=labels[0], game=game)
+        elif m["base"] not in PATH_GAMES:
             held = m["base"] in HELD_OUT_GAMES
             raise Refused(f"{m['base']} is {'a held-out game' if held else 'not a path game'}; "
                           f"{exp} runs only on {', '.join(PATH_GAMES)} (D14; no pilot on a "
@@ -298,7 +365,15 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
                             ("--after-summary-turns", args.after_summary_turns)):
             if value is not None and value < 1:
                 raise Refused(f"{name} must be >= 1")
-        if exp == "arc_path":
+        if exp == G50T_EXPERIMENT:
+            # R14 lifts the refusal of a truncated counted run for these runs only: they stop
+            # at level 1 cleared or at 150 actions, and at their arm's guard, not D22's $120.
+            cap = G50T_GUARD_USD[labels[0]]
+            max_actions, stop_levels = G50T_MAX_ACTIONS, G50T_STOP_LEVELS
+        elif g50t:                       # R14's pilot: 15 actions, with the level stop too
+            cap = G50T_PILOT_GUARD_USD[labels[0]]
+            stop_levels = G50T_STOP_LEVELS
+        elif exp == "arc_path":
             if truncating:
                 raise Refused("counted arc_path runs are never truncated; --max-actions and "
                               "--after-summary-turns are for the arc_pilot experiment")
@@ -312,6 +387,18 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
                 raise Refused("--after-summary-turns needs --max-actions as a hard limit")
             cap = args.planned_usd
         run_id = f"{stamp}-{labels[0]}-{m['base']}-s{seed}"
+    pinned = approval.block_pin_refusal(args.approved_block, exp)
+    if pinned is not None:
+        raise Refused(pinned)
+    # R14's pilots run under their own block only, and that block funds nothing else. The
+    # paid guard pins the block to arc_pilot; the game is checked here.
+    pilot_block = args.approved_block == G50T_PILOT_BLOCK
+    if g50t and exp != G50T_EXPERIMENT and not pilot_block:
+        raise Refused(f"R14's pilots on G50T run under block {G50T_PILOT_BLOCK} only "
+                      f"(amendment R14), not under block {args.approved_block!r}")
+    if pilot_block and not (g50t and exp != G50T_EXPERIMENT):
+        raise Refused(f"block {G50T_PILOT_BLOCK} funds R14's pilots on {G50T_GAME} only "
+                      f"(amendment R14), not this {exp} run")
     if args.rerun_of is not None:
         try:
             plain_name(args.rerun_of)
@@ -357,8 +444,9 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
                 planned_usd=float(args.planned_usd), milestone=milestone, run_id=run_id,
                 labels=labels, acceptance=args.acceptance_check, game=game, seed=seed,
                 rerun_of=args.rerun_of, r7_replaces=args.r7_replaces,
-                max_actions=args.max_actions,
-                after_summary_turns=args.after_summary_turns, cost_cap_usd=cap, model=model,
+                max_actions=max_actions, after_summary_turns=args.after_summary_turns,
+                stop_at_levels_completed=stop_levels,
+                cost_cap_usd=cap, model=model,
                 key_names=tuple(key_names), profiles={lb: profiles[lb] for lb in labels})
 
 
@@ -439,6 +527,216 @@ def r7_rules(args: argparse.Namespace, *, label: str, game: str, seed: int,
         raise Refused(f"seed {seed} with --rerun-of {args.rerun_of}: the D19 re-run of an R7 "
                       f"replacement (seed 201 or 202) has that seed + {RERUN_SEED_OFFSET} and "
                       f"--rerun-of that replacement, of the same profile and game")
+
+
+# ── Amendment R14: G50T's level 1 ─────────────────────────────────────
+
+
+def g50t_rules(args: argparse.Namespace, *, label: str, game: str) -> None:
+    """The argument rules of amendment R14 (PREREG §17.14) for a game run on G50T, the one
+    game outside D14's path games that R14 lifts the path-game refusal for (no I/O):
+    * the game is exactly g50t-5849a774, and the profile S0, S1 or S4, whose frozen payloads
+      R14 plays unchanged (no new harness patch);
+    * an R14 pilot (arc_pilot) plays 15 actions (`--max-actions 15`, no
+      `--after-summary-turns`), under arc_pilot's blinding, is no re-run or R7 replacement,
+      and has `--planned-usd` equal to its arm's pilot guard, which is also its harness cost
+      guard (`make_plan` keeps it to block 10-r14-pilots);
+    * a counted run (arc_g50t) has its arm's replicate seed in R14's order (S4: 1; S0 and S1:
+      1 to 3), or that seed + 100 with `--rerun-of` a run of the same arm and replicate (a D19
+      re-run); no `--after-summary-turns`, and `--max-actions` only as its own stop of 150;
+      and `--planned-usd` equal to its arm's guard, which is also its harness cost guard."""
+    exp = args.experiment
+    if game != G50T_GAME:
+        raise Refused(f"--game {game}: on G50T, {exp} plays {G50T_GAME} only (amendment R14)")
+    if label not in G50T_CONFIGS:
+        raise Refused(f"{exp} on G50T plays {', '.join(G50T_CONFIGS)} only (amendment R14), "
+                      f"not {label}")
+    if exp != G50T_EXPERIMENT:
+        if args.max_actions != G50T_PILOT_ACTIONS or args.after_summary_turns is not None:
+            raise Refused(f"R14's pilots on G50T play {G50T_PILOT_ACTIONS} actions: "
+                          f"--max-actions {G50T_PILOT_ACTIONS} and no --after-summary-turns")
+        if args.rerun_of is not None or args.r7_replaces is not None:
+            raise Refused("R14's pilots on G50T are never re-runs or R7 replacements: drop "
+                          "--rerun-of and --r7-replaces")
+        guard = G50T_PILOT_GUARD_USD[label]
+        if not math.isclose(args.planned_usd, guard, rel_tol=0, abs_tol=1e-9):
+            raise Refused(f"R14's {label} pilot plans its pilot guard, ${guard} (list): its "
+                          f"harness cost guard and its planned spend (amendment R14), so "
+                          f"--planned-usd {guard}")
+        return
+    if args.after_summary_turns is not None or args.max_actions not in (None, G50T_MAX_ACTIONS):
+        raise Refused(f"{G50T_EXPERIMENT} runs stop at level 1 cleared or at "
+                      f"{G50T_MAX_ACTIONS} actions (amendment R14): no --after-summary-turns, "
+                      f"and --max-actions only as {G50T_MAX_ACTIONS}")
+    seeds = sorted(s for lb, s in G50T_ORDER if lb == label)
+    if args.rerun_of is None:
+        if args.seed not in seeds:
+            raise Refused(f"{G50T_EXPERIMENT} {label} runs have seed "
+                          f"{' or '.join(map(str, seeds))} (R14's order), not {args.seed}; a "
+                          f"D19 re-run has seed s + {RERUN_SEED_OFFSET} and --rerun-of")
+    else:
+        parts = run_id_parts(args.rerun_of)
+        replicate = args.seed - RERUN_SEED_OFFSET
+        if replicate not in seeds or parts != (label, G50T_BASE, replicate):
+            raise Refused(f"--rerun-of {args.rerun_of} with seed {args.seed}: the D19 re-run "
+                          f"of {G50T_EXPERIMENT} {label} seed s has seed s + "
+                          f"{RERUN_SEED_OFFSET} and --rerun-of that run, a run ID ending "
+                          f"-{label}-{G50T_BASE}-s<s> (s one of {', '.join(map(str, seeds))})")
+    guard = G50T_GUARD_USD[label]
+    if not math.isclose(args.planned_usd, guard, rel_tol=0, abs_tol=1e-9):
+        raise Refused(f"a {G50T_EXPERIMENT} {label} run plans its arm's guard, ${guard} (list): "
+                      f"its harness cost guard and its planned spend (amendment R14), so "
+                      f"--planned-usd {guard}")
+
+
+def scorecard_problem(run_dir: Path) -> str | None:
+    """Why the scorecard.json in `run_dir` cannot be read, or None: the rule of
+    analysis/r14.py (`load_run`, `level1`), which this calls, so the launcher and R14's
+    analysis agree on which runs are UNKNOWN. A scorecard of another game raises Refused."""
+    from analysis import r14
+
+    path = run_dir / "scorecard.json"
+    if not path.is_file():
+        return "no scorecard.json"
+    try:
+        card = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as e:
+        return f"scorecard.json is not readable JSON ({type(e).__name__})"
+    if not isinstance(card, dict):
+        return "scorecard.json is not a JSON object"
+    try:
+        return r14.level1(card)[2]
+    except r14.Refusal as e:
+        raise Refused(f"{path}: {e}: stop and ask the researcher") from None
+
+
+def _ending(meta: Mapping[str, Any], run_dir: Path | None = None) -> str:
+    """The ending R14's re-run rule reads: `agent_exit_reason`, UNKNOWN if missing (D19,
+    PREREG §0.3 line 1). A run that ended GAME_WIN, ACTION_BUDGET or TIME_BUDGET but whose
+    scorecard.json in `run_dir` cannot be read (`scorecard_problem`) is UNKNOWN too, re-run
+    once (§0.3 line 2, §7.5). A guard stop (COST_CAP in either exit field, as analysis/r14.py
+    reads it) stays final: R14 never re-runs one automatically, and its hold stops the block."""
+    agent = str(meta.get("agent_exit_reason") or "UNKNOWN")
+    if hold.COST_CAP in (meta.get("exit_reason"), agent):
+        return hold.COST_CAP
+    if (run_dir is not None and agent in (FINAL_ENDINGS | {"TIME_BUDGET"})
+            and scorecard_problem(run_dir) is not None):
+        return "UNKNOWN"
+    return agent
+
+
+def check_g50t_files(plan: Plan, paths: Paths) -> None:
+    """R14's order and re-run rule on this checkout's results/arc_g50t/ (each run's meta.json,
+    read in run-ID order, which is start-time order), for counted arc_g50t runs. `main` runs it
+    before the lock and again under it, after `check_paid`, so a run that landed in between is
+    seen. Raises Refused.
+
+    * The runs that are not re-runs (seed below 100) are a start of R14's order, S4, S0, S1,
+      S1, S0, S0, S1 with seeds as `G50T_ORDER` gives them, and this run is the next one. After
+      the seventh, no further run starts (a new dated amendment is needed).
+    * A run that ended in an error (API_ERROR, AGENT_ERROR, SCORECARD_CLOSED or UNKNOWN, an
+      unreadable scorecard included, `_ending`; a re-run that errors is counted as is) is
+      re-run once (D19) before the next run starts,
+      right after it (PREREG §0.3 line 16). The block holds one reserve, for one re-run in all:
+      once it is used, a second run that needs one stops the block until the researcher
+      decides.
+    * A re-run (`--rerun-of T`) names the latest run, T, which ended in an error or on the
+      clock (TIME_BUDGET: re-run only in a provider-latency incident, D20, which the operator
+      checks), not GAME_WIN, ACTION_BUDGET or COST_CAP, which D19 makes final (a guard stop is
+      not re-run). No run has been re-run yet.
+    * Every folder there holds its run's meta.json (a JSON object whose `run_id` is the
+      folder's name), and every arc_g50t row of this checkout's costs.csv has its run's
+      folder: a run the launcher could not account for, or a stray folder or row, stops the
+      block until the researcher looks, rather than being left out of the order. `execute`
+      creates the run's folder before the run starts, so a run whose accounting fails leaves
+      a folder without meta.json behind."""
+    if plan.acceptance or plan.experiment != G50T_EXPERIMENT:
+        return
+    folder = paths.results / plan.experiment
+    runs, unreadable = [], []
+    for run_dir in sorted(p for p in folder.glob("*") if p.is_dir()):
+        meta = _run_meta(paths, plan.experiment, run_dir.name)
+        if meta is None:
+            unreadable.append(run_dir.name)
+        else:
+            runs.append(meta)
+    if unreadable:
+        raise Refused(f"{folder} has run folders without a readable meta.json of that run "
+                      f"({', '.join(unreadable)}), so R14's order cannot be read: stop and ask "
+                      f"the researcher")
+    try:
+        rows = costs.read_rows(paths.costs)
+    except (OSError, ValueError) as e:
+        raise Refused(f"cannot read {paths.costs} for R14's runs: {e}") from None
+    known = {m["run_id"] for m in runs}
+    lost = sorted({str(r.get("run_id") or "") for r in rows
+                   if r.get("experiment") == G50T_EXPERIMENT} - known)
+    if lost:
+        raise Refused(f"{paths.costs} has {G50T_EXPERIMENT} rows of runs with no folder in "
+                      f"{folder} ({', '.join(repr(x) for x in lost)}), so R14's order cannot "
+                      f"be read: stop and ask the researcher")
+    runs.sort(key=lambda m: m["run_id"])
+    ending = {m["run_id"]: _ending(m, folder / m["run_id"]) for m in runs}
+    (label,) = plan.labels
+    reruns = [m["run_id"] for m in runs if m.get("rerun_of")]
+    latest = runs[-1] if runs else None
+    order = ", ".join(f"{lb} seed {s}" for lb, s in G50T_ORDER)
+    if plan.rerun_of is None:
+        done = [(str(m.get("cell_or_config")), (m.get("seeds") or {}).get("replicate_seed"))
+                for m in runs if not m.get("rerun_of")]
+        if done != list(G50T_ORDER[:len(done)]):
+            raise Refused(f"{folder} holds the runs {done}, which are not a start of R14's order "
+                          f"({order}): stop and ask the researcher")
+        if len(done) >= len(G50T_ORDER):
+            raise Refused(f"R14's {len(G50T_ORDER)} runs are done ({folder}): no further paid "
+                          f"run is made without a new dated amendment")
+        last = None if latest is None else ending[latest["run_id"]]
+        if latest is not None and not latest.get("rerun_of") and last not in (
+                FINAL_ENDINGS | {"TIME_BUDGET"}):
+            if len(reruns) < G50T_RERUNS:
+                raise Refused(f"the latest run, {latest['run_id']}, ended {last}: "
+                              f"its D19 re-run comes next, right after it (--rerun-of "
+                              f"{latest['run_id']} --seed "
+                              f"{((latest.get('seeds') or {}).get('replicate_seed') or 0) + 100})")
+            raise Refused(f"the latest run, {latest['run_id']}, ended {last} and "
+                          f"needs a re-run, but the block's one reserve was used by "
+                          f"{', '.join(reruns)}: a second re-run stops the block until the "
+                          f"researcher decides (amendment R14)")
+        wanted = G50T_ORDER[len(done)]
+        if (label, plan.seed) != wanted:
+            raise Refused(f"the next run in R14's order ({order}) is {wanted[0]} seed "
+                          f"{wanted[1]}, not {label} seed {plan.seed}")
+        return
+    target = next((m for m in runs if m["run_id"] == plan.rerun_of), None)
+    if target is None:
+        raise Refused(f"--rerun-of {plan.rerun_of}: no meta.json of that run in {folder}")
+    if reruns:
+        raise Refused(f"--rerun-of {plan.rerun_of}: the block's one reserve was used by "
+                      f"{', '.join(reruns)}; a second re-run stops the block until the "
+                      f"researcher decides (amendment R14)")
+    if latest is not target:
+        raise Refused(f"--rerun-of {plan.rerun_of}: a D19 re-run starts right after the run it "
+                      f"replaces (PREREG §0.3 line 16), and the latest run is "
+                      f"{latest['run_id'] if latest else None}")
+    if (str(target.get("cell_or_config")), target.get("experiment")) != (label, plan.experiment):
+        raise Refused(f"--rerun-of {plan.rerun_of}: it is {target.get('experiment')} "
+                      f"{target.get('cell_or_config')}, not {plan.experiment} {label}")
+    if ending[target["run_id"]] in FINAL_ENDINGS:
+        raise Refused(f"--rerun-of {plan.rerun_of}: it ended {ending[target['run_id']]}, which "
+                      f"D19 makes final (a guard stop is not re-run; amendment R14)")
+
+
+def shown_ending(plan: Plan, reason: str | None) -> str | None:
+    """An ending as the committed files, the costs row, the hold and the summary show it: as
+    is, or for a blinded pilot (PREREG §11) without the game outcome. A path pilot shows
+    GAME_WIN and ACTION_BUDGET as one blinded ending; an R14 pilot on G50T shows only error or
+    no error (no error: GAME_WIN, ACTION_BUDGET or COST_CAP, whose hold still says it reached
+    its guard)."""
+    if not plan.blinded:
+        return reason
+    if plan.g50t:
+        return PILOT_NO_ERROR if reason in PILOT_NO_ERROR_ENDINGS else PILOT_ERROR
+    return blind_ending(reason)
 
 
 def _run_meta(paths: Paths, experiment: str, run_id: str) -> dict | None:
@@ -783,6 +1081,8 @@ def inner_command(plan: Plan, harness: Harness, out: Path) -> list[str]:
         command += ["--max-actions", str(plan.max_actions)]
     if plan.after_summary_turns is not None:
         command += ["--after-summary-turns", str(plan.after_summary_turns)]
+    if plan.stop_at_levels_completed is not None:
+        command += ["--stop-at-levels-completed", str(plan.stop_at_levels_completed)]
     return command
 
 
@@ -935,7 +1235,8 @@ def account_game(plan: Plan, raw_dir: Path, price: pricing.Price) -> Accounting:
         "inner_error": result.get("error"),
         "interrupted": bool(result.get("interrupted")),
         "truncation_limits": {"max_actions": plan.max_actions,
-                              "after_summary_turns": plan.after_summary_turns},
+                              "after_summary_turns": plan.after_summary_turns,
+                              "stop_at_levels_completed": plan.stop_at_levels_completed},
         "unrecorded_usage": vars(unrecorded) if unrecorded != pricing.Usage() else None,
     }
     outcome = {
@@ -943,6 +1244,7 @@ def account_game(plan: Plan, raw_dir: Path, price: pricing.Price) -> Accounting:
         "game_id_served": result.get("game_id_served"),
         "n_steps": len(steps),
         "action_counter": result.get("action_counter"),
+        "levels_completed": result.get("levels_completed"),
         "truncation": result.get("truncation"),
         "outcome": run_meta.get("outcome"),
     }
@@ -1047,10 +1349,13 @@ def place_cost_cap_hold(plan: Plan, ending: Mapping[str, Any], *, lock: Path,
     stream starts either way, and None is returned. What still escapes (a Ctrl+C) reaches
     the accounting's guard in `execute`, which runs this inside it and then keeps the lock,
     marked the same way."""
-    exit_reason, agent_exit = ending.get("exit_reason"), ending.get("agent_exit_reason")
-    if plan.blinded:
-        exit_reason, agent_exit = blind_ending(exit_reason), blind_ending(agent_exit)
-    guard = "D22's run guard" if plan.experiment == "arc_path" else "set at its planned spend"
+    exit_reason = shown_ending(plan, ending.get("exit_reason"))
+    agent_exit = shown_ending(plan, ending.get("agent_exit_reason"))
+    guard = {"arc_path": "D22's run guard",
+             G50T_EXPERIMENT: f"R14's guard of {plan.cell}"}.get(plan.experiment,
+                                                                 "set at its planned spend")
+    if plan.g50t and plan.experiment != G50T_EXPERIMENT:
+        guard = f"R14's pilot guard of {plan.cell}"
     limit = f"its harness cost guard of ${plan.cost_cap_usd:.2f} list ({guard})"
     spent = ending.get("spent_list_usd")
     if hold.COST_CAP in (ending.get("exit_reason"), ending.get("agent_exit_reason")):
@@ -1088,7 +1393,7 @@ def place_cost_cap_hold(plan: Plan, ending: Mapping[str, Any], *, lock: Path,
 def costs_row(plan: Plan, acct: Accounting, *, git: dict) -> dict[str, Any]:
     tiers_requested = sorted({plan.profiles[lb]["config"]["request"]["service_tier"]
                               for lb in plan.labels})
-    exit_reason = blind_ending(acct.exit_reason) if plan.blinded else acct.exit_reason
+    exit_reason = shown_ending(plan, acct.exit_reason)
     notes = [f"{approval.spend_tag(plan.approved_block)} arc_run={plan.describe()}",
              f"exit_reason={exit_reason}", f"git_dirty={git['git_dirty']}"]
     if plan.rerun_of:
@@ -1134,10 +1439,10 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
               "cached_input_tokens": acct.usage.cached_tokens,
               "output_tokens": acct.usage.completion_tokens,
               "reasoning_tokens": None if plan.blinded else acct.usage.reasoning_tokens}
-    exit_reason, agent_exit = acct.exit_reason, acct.agent_exit_reason
+    exit_reason = shown_ending(plan, acct.exit_reason)
+    agent_exit = shown_ending(plan, acct.agent_exit_reason)
     extra: dict[str, Any] = {}
     if plan.blinded:
-        exit_reason, agent_exit = blind_ending(exit_reason), blind_ending(agent_exit)
         extra["blinding"] = {"rule": WITHHELD_NOTE,
                              "raw_outcome_path": _rel(raw_dir)}
     else:
@@ -1216,6 +1521,10 @@ def execute(plan: Plan, granted: approval.PaidApproval, harness: Harness, paths:
     scratch = Path(tempfile.mkdtemp(prefix="arcrun-"))
     started = runmeta.utc_now()
     code = 1
+    if plan.experiment == G50T_EXPERIMENT:
+        # R14's order is read from these folders (`check_g50t_files`): one without meta.json,
+        # left by a run whose accounting fails, stops the block until the researcher looks.
+        out_dir.mkdir(parents=True, exist_ok=True)
     try:
         command = inner_command(plan, harness, scratch / "out")
         code = run_inner(command, scratch, inner_env(plan, harness, scratch),
@@ -1309,7 +1618,7 @@ def execute(plan: Plan, granted: approval.PaidApproval, harness: Harness, paths:
 
 def summary_text(plan: Plan, acct: Accounting, meta: Path, row: dict | None, *,
                  hold_placed: bool = False) -> str:
-    exit_reason = blind_ending(acct.exit_reason) if plan.blinded else acct.exit_reason
+    exit_reason = shown_ending(plan, acct.exit_reason)
     lines = [f"\n{plan.describe()} (run {plan.run_id})",
              f"  exit reason: {exit_reason}",
              (f"  cost: list ${acct.cost_list:.4f}, billed estimate "
@@ -1341,6 +1650,7 @@ def main(argv: Sequence[str] | None = None, *, paths: Paths | None = None) -> in
         record = freeze.load_record(paths.freeze)
         plan = make_plan(args, record)
         check_r7_files(plan, paths)
+        check_g50t_files(plan, paths)
         lock = paths.lock or paidlock.lock_path(paths.repo, STREAM)
     except (Refused, freeze.FreezeError, paidlock.LockHeld) as e:
         print(f"refused: {e}", file=sys.stderr)
@@ -1353,6 +1663,7 @@ def main(argv: Sequence[str] | None = None, *, paths: Paths | None = None) -> in
             # Again under the lock: a run that landed since the check above is seen now, and
             # no other ARC run can land until this one ends.
             check_r7_files(plan, paths)
+            check_g50t_files(plan, paths)
             print(f"approved: block {plan.approved_block!r} ({granted.phase}), planned "
                   f"${plan.planned_usd:.2f}, block headroom after this run "
                   f"${granted.block_headroom_usd:.2f}"

@@ -13,9 +13,11 @@ Modes:
   harness's ``main.py`` would (``Swarm`` with ``https://arcprize.org``), with three
   additions that change no request body: every model HTTP call is timed into
   ``calls.jsonl``; the harness cost guard (patch 0010) is set to ``--cost-cap-usd``; and an
-  optional truncation (``--max-actions``, ``--after-summary-turns``) for the block-1 pilot
-  ends the run with ``ACTION_BUDGET`` and records why in ``result.json``. It refuses before
-  any network call if the resolved profile's hash differs from ``--expect-config-hash``.
+  optional stop (``--max-actions``, ``--after-summary-turns`` for the block-1 pilot, and
+  ``--stop-at-levels-completed`` for amendment R14's level-1 runs on G50T) ends the run with
+  ``ACTION_BUDGET`` and records why in ``result.json`` (``truncation``, and the levels
+  completed when the run ended). It refuses before any network call if the resolved
+  profile's hash differs from ``--expect-config-hash``.
 * ``accept`` sends ONE minimal action request per profile (the harness's own adapter,
   request settings and system prompt, with a one-line user message) to confirm the
   provider accepts the payload, and writes ``accept.json``. It plays no game.
@@ -106,38 +108,57 @@ class MeteringTransport(httpx.BaseTransport):
 
 
 class Truncation:
-    """When the block-1 pilot stops early (PLAN §16.3): after ``max_actions`` actions, or
-    ``after_summary_turns`` saved steps from the first harness summary on (S1: "to its first
-    compaction plus 5 turns"). ``None`` disables a rule. Counted runs use neither."""
+    """When a run stops before the harness's own endings. The block-1 pilot (PLAN §16.3):
+    after ``max_actions`` actions, or ``after_summary_turns`` saved steps from the first
+    harness summary on (S1: "to its first compaction plus 5 turns"). Amendment R14's runs on
+    G50T: once ``levels_completed`` reaches ``stop_at_levels_completed`` (level 1 cleared),
+    or after ``max_actions`` (150; 15 for its pilots). The level stop is checked first, so a
+    level cleared by the last allowed action counts as cleared. ``None`` disables a rule.
+    The counted path runs (arc_path) use none."""
 
     def __init__(self, max_actions: int | None = None,
-                 after_summary_turns: int | None = None) -> None:
+                 after_summary_turns: int | None = None,
+                 stop_at_levels_completed: int | None = None) -> None:
         self.max_actions = max_actions
         self.after_summary_turns = after_summary_turns
+        self.stop_at_levels_completed = stop_at_levels_completed
         self.first_summary_before_step: int | None = None
         self.reason: str | None = None
+        self.level_stop_fired = False
+        self.stopped_at_action: int | None = None
 
     def note_summary(self, before_step: int) -> None:
         if self.first_summary_before_step is None:
             self.first_summary_before_step = before_step
 
-    def check(self, *, actions: int, steps_saved: int) -> str | None:
+    def check(self, *, actions: int, steps_saved: int,
+              levels_completed: int = 0) -> str | None:
         """The reason to stop now, or None. Remembers the first reason given."""
-        if self.max_actions is not None and actions >= self.max_actions:
-            self.reason = self.reason or f"max_actions={self.max_actions}"
+        if self.reason is not None:
+            return self.reason
+        if (self.stop_at_levels_completed is not None
+                and levels_completed >= self.stop_at_levels_completed):
+            self.reason = f"levels_completed>={self.stop_at_levels_completed}"
+            self.level_stop_fired = True
+        elif self.max_actions is not None and actions >= self.max_actions:
+            self.reason = f"max_actions={self.max_actions}"
         elif (self.after_summary_turns is not None
               and self.first_summary_before_step is not None
               and steps_saved - self.first_summary_before_step + 1 >= self.after_summary_turns):
-            self.reason = self.reason or (f"after_summary_turns={self.after_summary_turns} "
-                                          f"(first summary before step "
-                                          f"{self.first_summary_before_step})")
+            self.reason = (f"after_summary_turns={self.after_summary_turns} "
+                           f"(first summary before step {self.first_summary_before_step})")
+        if self.reason is not None:
+            self.stopped_at_action = actions
         return self.reason
 
     def to_dict(self) -> dict[str, Any]:
         return {"max_actions": self.max_actions,
                 "after_summary_turns": self.after_summary_turns,
+                "stop_at_levels_completed": self.stop_at_levels_completed,
                 "first_summary_before_step": self.first_summary_before_step,
-                "truncated": self.reason is not None, "reason": self.reason}
+                "truncated": self.reason is not None, "reason": self.reason,
+                "level_stop_fired": self.level_stop_fired,
+                "stopped_at_action": self.stopped_at_action}
 
 
 def run_interruptibly(target: Callable[[], Any], *, poll_s: float = 1.0) -> Any:
@@ -212,6 +233,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--tags", default="")
     p.add_argument("--max-actions", type=int, default=None)
     p.add_argument("--after-summary-turns", type=int, default=None)
+    p.add_argument("--stop-at-levels-completed", type=int, default=None)
     a = sub.add_parser("accept")
     a.add_argument("--configs", required=True)
     a.add_argument("--out", required=True, type=Path)
@@ -285,7 +307,8 @@ def play(args: argparse.Namespace) -> int:
 
     _meter(h, args.out / CALLS_FILE)
     agent_cls = h.agent_module.BenchmarkingAgent
-    truncation = Truncation(args.max_actions, args.after_summary_turns)
+    truncation = Truncation(args.max_actions, args.after_summary_turns,
+                            args.stop_at_levels_completed)
     state: dict[str, Any] = {"card_ids": []}
     real_init, real_is_done = agent_cls.__init__, agent_cls.is_done
     real_save_compaction = agent_cls._save_compaction
@@ -301,7 +324,9 @@ def play(args: argparse.Namespace) -> int:
     def is_done(self: Any, frames: Any, latest_frame: Any) -> bool:
         if real_is_done(self, frames, latest_frame):
             return True
-        if truncation.check(actions=self.action_counter, steps_saved=self.step_counter):
+        level = getattr(latest_frame, "levels_completed", 0) or 0
+        if truncation.check(actions=self.action_counter, steps_saved=self.step_counter,
+                            levels_completed=level):
             self.exit_reason = h.ExitReason.ACTION_BUDGET
             return True
         return False
@@ -349,6 +374,7 @@ def play(args: argparse.Namespace) -> int:
             game_id_served=getattr(getattr(getattr(agent, "arc_env", None), "info", None),
                                    "game_id", None),
             action_counter=getattr(agent, "action_counter", None),
+            levels_completed=_levels_completed(agent),
             exit_reason=(getattr(getattr(agent, "exit_reason", None), "value", None)),
             truncation=truncation.to_dict(),
             scorecard=(scrub(scorecard.model_dump(mode="json", exclude={"api_key"}))
@@ -356,6 +382,15 @@ def play(args: argparse.Namespace) -> int:
         )
         write_json(args.out / RESULT_FILE, result)
     return 0 if result["error"] is None and not result["interrupted"] else 1
+
+
+def _levels_completed(agent: Any) -> int | None:
+    """The levels the run completed (the agent's last frame), or None if unknown."""
+    try:
+        level = agent.levels_completed if agent is not None else None
+    except Exception:  # noqa: BLE001 - recorded as unknown; the run is over anyway
+        return None
+    return level if isinstance(level, int) and not isinstance(level, bool) else None
 
 
 def accept(args: argparse.Namespace) -> int:

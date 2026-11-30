@@ -90,6 +90,15 @@ experiment with no budget phase, refuses. The billed estimate
 comes from our price table; the provider-side hard spend limits, which the researcher sets
 in real billed dollars, remain the backstop against under-estimation.
 
+**Experiments pinned to one block** (`BLOCK_OF_EXPERIMENT`, `PINNED_BLOCKS`). An experiment
+in `BLOCK_OF_EXPERIMENT` runs under its block only, and a block in `PINNED_BLOCKS` funds only
+the experiments listed for it there, whatever its approval line lists (`block_pin_refusal`).
+Amendment R14 (PREREG §17.14) pins `arc_g50t` to block `10-r14`, and block `10-r14-pilots`
+to `arc_pilot`. An `arc_pilot` run is pinned by its game, which this module does not see:
+the ARC launcher (arc/run_path.py `make_plan`) runs R14's pilots on G50T under
+`10-r14-pilots` only, and nothing else under it. Both approval lines are added by a later
+pull request, so until it is merged every R14 run refuses here.
+
 The guard protects against mistakes (an example line, a stale or unmerged approval, a
 corrupt ledger), not against someone who edits this code or the repository's git config.
 
@@ -124,6 +133,14 @@ LINE_RE = re.compile(
     r" \| max_usd: (?P<max_usd>[0-9]+(?:\.[0-9]+)?)",
     re.ASCII)
 CLEAR_RE = re.compile(rf"cleared_hold: (?P<run_id>{_TOKEN})", re.ASCII)
+
+# Experiments that run under one block only, and blocks that fund only the experiments
+# listed for them. R14 (PREREG §17.14): G50T's level-1 runs are funded by block 10-r14 ($349
+# in phase 1b: the seven runs' guards and one reserve) and nothing else is, and its pilots
+# (arc_pilot on G50T, phase 0) by block 10-r14-pilots, which funds nothing else (the launcher
+# checks the game: arc/run_path.py G50T_PILOT_BLOCK).
+BLOCK_OF_EXPERIMENT = {"arc_g50t": "10-r14"}
+PINNED_BLOCKS = {"10-r14": ("arc_g50t",), "10-r14-pilots": ("arc_pilot",)}
 
 
 class PaidCallsNotAllowed(RuntimeError):
@@ -180,6 +197,23 @@ class PaidApproval:
 
 def known_experiment(name: str) -> bool:
     return name in costs.EXPERIMENT_PHASE or name.startswith("ext_")
+
+
+def block_pin_refusal(approved_block: str | None, experiment: str) -> str | None:
+    """Why `experiment` may not spend under `approved_block` because of `BLOCK_OF_EXPERIMENT`
+    or `PINNED_BLOCKS`, or None. A pinned experiment runs under its block only, and a pinned
+    block funds only its own experiments. The name is compared stripped, as
+    `require_paid_approval` reads it."""
+    block = None if approved_block is None else str(approved_block).strip()
+    pinned = BLOCK_OF_EXPERIMENT.get(experiment)
+    if pinned is not None and block != pinned:
+        return (f"experiment {experiment!r} runs under block {pinned} only "
+                f"(common/approval.py BLOCK_OF_EXPERIMENT), not under block {block!r}")
+    funded = PINNED_BLOCKS.get(block or "", ())
+    if funded and experiment not in funded:
+        return (f"block {block} funds {', '.join(funded)} only (common/approval.py "
+                f"PINNED_BLOCKS), not experiment {experiment!r}")
+    return None
 
 
 def format_line(name: str, experiments, max_usd) -> str:
@@ -604,7 +638,8 @@ def require_paid_approval(*, approved_block: str | None, experiment: str, planne
     """Every check a paid launcher runs before it may spend. Raises PaidCallsNotAllowed with
     the first reason it may not:
     1. the environment variable PERSISTGYM_ALLOW_PAID is exactly "1";
-    2. a block name is given;
+    2. a block name is given, and it is the block of a pinned experiment (or not a pinned
+       block, unless the experiment is pinned to it: `block_pin_refusal`);
     3. the experiment maps to a budget phase in common/costs.py;
     4. the planned spend is a positive, finite number of dollars;
     5. PREREG.md is committed (PLAN §16.3);
@@ -622,6 +657,9 @@ def require_paid_approval(*, approved_block: str | None, experiment: str, planne
         raise PaidCallsNotAllowed(f"paid calls are off: set {ALLOW_ENV}=1 for an approved block")
     if not approved_block or not str(approved_block).strip():
         raise PaidCallsNotAllowed("paid calls need --approved-block <name> (PLAN §16.2)")
+    reason = block_pin_refusal(approved_block, experiment)
+    if reason is not None:
+        raise PaidCallsNotAllowed(reason)
     phase = costs.phase_of(experiment)
     if phase not in costs.PHASE_CAPS:
         raise PaidCallsNotAllowed(f"experiment {experiment!r} has no budget phase in "

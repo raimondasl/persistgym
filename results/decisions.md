@@ -2336,3 +2336,29 @@ The counts:
 - **The private copy.** The list's private copy of the exact sentences, `drafts/preprint/v2_changes.md` §5, was updated the same day to say the same.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the change. It adds no spending approval. The pull request is $0.
+
+## 2026-11-30: Amendment R14, prepared and not run: G50T's level 1 with Gemini 3.8 Flash, S0 against S1, after one S4 check
+**The request.** On 2026-11-29 the researcher chose to build option C and the $0 parts of option B of `docs/g50t-causal-design.md` together ("Both together"). On 2026-11-30 the researcher approved fetching Gemini 3.8 Flash's two published high-thinking G50T recordings ("Yes, fetch the Gemini recordings"). `PREREG.md` §17.14 (amendment R14) registers the runs, as exploratory runs. R14 builds the note's recommended design. The variant that keeps the model's earlier replies (the note's decision 3) is not built, and R14 lists it under "Not chosen". The researcher's merge of the pull request that adds this entry adopts R14 and its code. It approves no spending and changes no cap.
+
+**The runs** (§17.14, What it changes). G50T (`g50t-5849a774`), level 1 only, with Gemini 3.8 Flash at high thinking on the standard tier. A run stops at level 1 cleared, 150 actions, the 12 h clock, its guard or an error.
+- **Pilots** in `arc_pilot` (phase 0, block `10-r14-pilots`): one per arm, S4, S0 and S1, 15 actions each.
+- **Counted runs** in `arc_g50t` (phase 1b, block `10-r14`): S4 first as a check that the setup can clear level 1 at all, then S0, S1, S1, S0, S0, S1.
+
+**The forecast** (`analysis/g50t_forecast.py`, output `results/g50t_forecast/20261129T234440Z/`, PR #108). The counted runs are expected to cost $178 (central) and $204 by their stops. Block `10-r14` would be $349: the seven per-run list guards ($303.2) and the largest guard, S1's $46.1, as the reserve for one re-run. The pilots are expected to cost $7.2, and $13.4 by their guards.
+
+**Spend and caps.** The ledger's last row is from 2026-11-25, so the caps stand as R14 states them. Phase 1b has $392.04 left of its $900 cap, and phase 0 has $79.43 left of its $100. Both blocks fit, so no cap would be raised.
+
+**The $0 checks done** (§17.14, change 7 and change 8, and As implemented).
+- **The offline stub smoke** replays option C's 17-action level-1 solution on the local engine. S4, S0 and S1 each stopped at action 17 with level 1 cleared, and the S0 pilot stopped at 15 actions, blinded. With the stub's short replies, S0 held one step of 88,085 characters from its third action request on (change 8's first precondition).
+- **Gemini's own G50T window** (change 8's second precondition, `analysis/g50t_gemini_window.py`, run `results/g50t_gemini_window/20261130T175737Z/`). Of the 388 calls of Gemini's published Standard run, 382 were measured. The window held one step at 183 of them (47.9%), and at most 3 steps at 9 calls in 10. The median call held 2 steps and 8 frames, where each of the other five settings' published G50T runs held 1 step and 7 frames. The steps beyond a 7-frame step were mostly one-frame steps (108 of the 109 two-step calls held 8 frames).
+
+**For the researcher: does the Gemini window meet the precondition?** R14 asked whether Gemini's Standard window "also held one step". It did at about half the calls, and it held a few actions at most. Claude proposes reading the precondition as met in substance, a window of one to three steps, and reporting Gemini's window as that, not as one step. The contrast R14 tests is S0's loss policy against S1's, and that contrast holds either way. The researcher decides, and if the answer is no, Claude stops here as change 8 says.
+
+**To run them later.** A pull request that the researcher merges when they decide to run, by about 2026-12-20 (change 9):
+1. checks Gemini 3.8 Flash's prices on Google's pricing page (https://aistudio.google.com/docs/pricing). If a price has changed, it re-runs the forecast on a clean commit;
+2. adds the PLAN amendment for the project total;
+3. adds the approval lines for blocks `10-r14` and `10-r14-pilots` to this file, at column 0, in the grammar at the top of this file. This entry does not write them out, so nothing here can count as an approval.
+
+The launcher commands are in `arc/README.md` (R14). Each arms paid calls for its own command only.
+
+**Approval.** The researcher's merge of the pull request that adds this entry adopts amendment R14 and its code. It adds no spending approval. With no approval lines for blocks `10-r14` and `10-r14-pilots`, the paid guard refuses every R14 run. The pull request is $0.

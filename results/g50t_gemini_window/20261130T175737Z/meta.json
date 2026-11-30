@@ -1,0 +1,39 @@
+{
+  "experiment": "g50t_gemini_window",
+  "run_id": "20261130T175737Z",
+  "cell_or_config": "google-gemini-3-8-flash-high",
+  "config": {
+    "fit_source": "results/realplay_verify/20261129T004532Z/summary.json",
+    "game": "g50t-5849a774"
+  },
+  "model_requested": null,
+  "model_returned": null,
+  "reasoning_effort": null,
+  "reasoning_context_requested": null,
+  "reasoning_context_echoed": null,
+  "template_id": null,
+  "repeat_index": 0,
+  "seeds": {},
+  "started_utc": "2026-11-30T17:57:37+00:00",
+  "finished_utc": "2026-11-30T17:57:42+00:00",
+  "exit_reason": "completed",
+  "tokens": null,
+  "cost_usd": 0.0,
+  "raw_transcript_path": null,
+  "outputs": [
+    "summary.json",
+    "meta.json"
+  ],
+  "paid_calls": 0,
+  "config_hash": "b088b347de9e19c1f39e7a852f91657997685269811064a4aacfad09efc03ef2",
+  "prereg_version": "1.0",
+  "sdk_versions": {
+    "openai": "3.22.1",
+    "anthropic": "1.15.0",
+    "google-genai": null,
+    "arc-agi": "0.9.8",
+    "tiktoken": "0.14.0"
+  },
+  "git_commit": "82b58c8f27cf92ec5734d21e47ee5f92a1c1d9ba",
+  "git_dirty": false
+}

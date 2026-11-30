@@ -1,0 +1,98 @@
+{
+  "experiment": "realplay_decisions",
+  "run_id": "20261130T180539Z",
+  "definitions_version": "realplay-decisions-2026-11-30.2",
+  "solver_definitions_version": "realplay-solver-2026-11-30.1",
+  "prereg_version": "1.0",
+  "git_commit": "7ff935ea0557c371b5c60cb2ccf907881393d1e0",
+  "git_dirty": false,
+  "allow_dirty": false,
+  "versions": {
+    "python": "3.12.13",
+    "arc-agi": "0.9.8",
+    "arcengine": "0.9.3",
+    "numpy": "2.5.3"
+  },
+  "pairs_file": "pairs_v1.json",
+  "pairs_sha256": "1274f8bccea3022581634302e6e277e6a7e6f806ee56a5a146e426a69cfcca26",
+  "code_sha256": {
+    "__init__.py": "443a9b5f036797c927561e2bf1e4ab3bb7c62ce89bc7a0d36e4c1a415c5daa25",
+    "check_source_rows.py": "41c35143cb9796d4dceeb000e028bd6ed09f123a11db7aa0e5b29616d337f129",
+    "compare.py": "21b0e536f2c9189ed4559f88805d2bc947856a8182d4e1fcb3f351da7a68514e",
+    "context.py": "a10f6514eef941fc94c0ed1a6a446cded78c93a3acafb7fc9cf1fba1746e87ac",
+    "decisions.py": "81b15aa0887c31a2e01b495a8f5606f26bd0645377560a9b0f43ebc721b72217",
+    "export_pairs.py": "0d3e1f57a134183eca5c5d9c1b2c9eea2567660a5c782c997623840445c77ea8",
+    "history.py": "afddf774b350f9facffe10c8ad8b11c355017d8d618f2a61aca88689438be32e",
+    "io.py": "116467463a768b42d08b226f8b006ccfeadf5459351c1d5b925e878a3cb963f9",
+    "netguard.py": "77366328da1473aa2fc4720a2aed386cbbf0250ea7b29bbcc3711bc2441fe0cf",
+    "observe.py": "10a3c4666d11e6ae76253640dcd4241f76a386944b7217095a2d8ff7b4ea4a01",
+    "recount.py": "546a2decae77e0f4bb5cea80ac1b559fa4b14ad16c02f795944bc275bea0d455",
+    "replay.py": "379f9fc2045164fa3d7ae0859a15da63812a02f5e22029b4f37c2e474b702884",
+    "sessions.py": "5f38ac1514830a150c7165a9c43b67d25e1fec6922b16447154aa9b343a183e1",
+    "solver.py": "ce20f45e46792b6dc669de3dfeb5f437a58be830704449288e505344e8b1e498",
+    "solver_check.py": "5a2cc8ff8b074dfeff29f2ae169a6644fe256b5cb96b425da33e71f5ff8e0da5",
+    "source_counts.py": "bd5454edae1ddc2c398184c396fa009bd664a17826b29a73cac3fedcbec9716e",
+    "verify.py": "d8001ca50bce958516398dc2867ebaf94b26764f0d9abe5814690148c3a29fc5"
+  },
+  "pairs_selected": "21-249",
+  "n_pairs_selected": 229,
+  "budget": {
+    "max_nodes": 200000,
+    "max_layer": 20000,
+    "max_seconds": null
+  },
+  "deterministic_budget": true,
+  "workers": 2,
+  "n_rows_resumed": 0,
+  "n_rows_new": 229,
+  "inputs_root": "PERSISTGYM_RAW_DIR",
+  "n_inputs": 10,
+  "inputs_sha256": {
+    "arc_games/g50t/5849a774/g50t.py": "94826d99a888aa0a086cbd419dbc8ceea1cff53adfd1a4e4a390335f2997c680",
+    "arc_games/g50t/5849a774/metadata.json": "bd8619c849fbbdb0b98f48d87d41bdb1d0ff1c58d86de755eca7ade049b182a4",
+    "arc_public/recordings/g50t-5849a774/1b59e915-a110-4f4d-8837-fd012cb2ce9e.ndjson": "5f4531452cba6d7c12392ffe2a49b2f5273ff287adbc11b0eae7df1e4c7ab16e",
+    "arc_public/recordings/g50t-5849a774/9ab081d6-34d8-4769-bdce-968b829f1091.ndjson": "d77ddf5e784ca9c149ed5bd8eb562dc37b23bb35edb33ff2e8d8088c325e160d",
+    "arc_public/recordings/g50t-5849a774/9ec9ae2e-9625-40ce-bfa1-89ac0756c683.ndjson": "fc7e3776d32178d4e882c2fc7520b38cc5ec4c13dab5cc5d6eb3a8125653430a",
+    "arc_public/recordings/g50t-5849a774/a7d461a8-28ac-42fc-abe1-70668daabda6.ndjson": "c716fdcf6e6c9109f7ad68ca53ee59b1db45cc191a2c57aeabf895e8fea3a6fc",
+    "arc_public/recordings/g50t-5849a774/b47b66b2-7c25-463d-a94e-60847dc4cf65.ndjson": "fa1bd6bff0ae26e250b0b7cec53f011a4336df81f1fc9815a5d50dc598c9863d",
+    "arc_public/recordings/g50t-5849a774/c322dbc5-0164-41fe-bfce-95af3b741a6e.ndjson": "8f8c1e911238027159ea65ea8348a2f0bdaa40908e2bfce5cf6fb81977fda999",
+    "arc_public/recordings/g50t-5849a774/e1cf861c-ca81-4b0f-8d6c-3b487d6a745e.ndjson": "108ab91af6be096a7596361c93dbf03d7ec1c4c103745e057332dbc041498c34",
+    "arc_public/recordings/g50t-5849a774/ef83ed9e-adff-43b7-ab5d-22af643b1b93.ndjson": "7a9552b3853846a40babf15ab44699aabfee10edb0534954ef9182d1bdbe04c0"
+  },
+  "network_guard": {
+    "active": true,
+    "main_blocked": 0,
+    "during_pairs": 0
+  },
+  "timing_s": {
+    "hash_inputs": 1.0,
+    "pairs_total": 1091.7,
+    "per_pair_median": 4.32,
+    "per_pair_max": 27.0,
+    "wall": 551.9
+  },
+  "raw_rows": "results/raw/realplay_decisions/20261130T180539Z/per_pair.jsonl",
+  "started_utc": "2026-11-30T18:05:54+00:00",
+  "finished_utc": "2026-11-30T18:15:06+00:00",
+  "exit_reason": "completed",
+  "n_invocations": 1,
+  "invocations": [
+    {
+      "started_utc": "2026-11-30T18:05:54+00:00",
+      "finished_utc": "2026-11-30T18:15:06+00:00",
+      "git_commit": "7ff935ea0557c371b5c60cb2ccf907881393d1e0",
+      "git_dirty": false,
+      "git_dirty_paths": 0,
+      "allow_dirty": false,
+      "versions": {
+        "python": "3.12.13",
+        "arc-agi": "0.9.8",
+        "arcengine": "0.9.3",
+        "numpy": "2.5.3"
+      },
+      "workers": 2,
+      "n_rows_new": 229,
+      "exit_reason": "completed"
+    }
+  ]
+}

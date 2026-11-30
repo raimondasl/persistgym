@@ -83,14 +83,69 @@ def test_truncation_after_turns_from_the_first_summary():
     assert t.to_dict()["first_summary_before_step"] == 31
 
 
+def test_the_level_stop_fires_once_level_1_is_cleared():
+    """Amendment R14: a run on G50T stops once levels_completed reaches 1, or at 150 actions,
+    and records which."""
+    t = inner.Truncation(max_actions=150, stop_at_levels_completed=1)
+
+    assert t.check(actions=16, steps_saved=16, levels_completed=0) is None
+    assert t.check(actions=17, steps_saved=17, levels_completed=1) == "levels_completed>=1"
+    assert t.check(actions=18, steps_saved=18, levels_completed=0) == "levels_completed>=1"
+    d = t.to_dict()
+    assert (d["truncated"], d["level_stop_fired"], d["stopped_at_action"]) == (True, True, 17)
+    assert (d["max_actions"], d["stop_at_levels_completed"]) == (150, 1)
+
+
+def test_a_level_cleared_by_the_last_allowed_action_counts_as_cleared():
+    t = inner.Truncation(max_actions=150, stop_at_levels_completed=1)
+    assert t.check(actions=150, steps_saved=150, levels_completed=1) == "levels_completed>=1"
+    assert t.level_stop_fired is True
+
+
+def test_the_action_stop_without_a_cleared_level():
+    t = inner.Truncation(max_actions=15, stop_at_levels_completed=1)
+    assert t.check(actions=14, steps_saved=14, levels_completed=0) is None
+    assert t.check(actions=15, steps_saved=15, levels_completed=0) == "max_actions=15"
+    assert (t.level_stop_fired, t.to_dict()["stopped_at_action"]) == (False, 15)
+
+
+def test_the_level_stop_is_off_unless_asked():
+    t = inner.Truncation(max_actions=50)
+    assert t.check(actions=10, steps_saved=10, levels_completed=3) is None
+
+
+def test_play_takes_the_level_stop():
+    args = inner.parse_args(["play", "--config", "x", "--game", "g50t-5849a774", "--out", "o",
+                             "--expect-config-hash", "0", "--cost-cap-usd", "1",
+                             "--max-actions", "150", "--stop-at-levels-completed", "1"])
+    assert (args.max_actions, args.stop_at_levels_completed) == (150, 1)
+    assert inner.parse_args(["play", "--config", "x", "--game", "ft09", "--out", "o",
+                             "--expect-config-hash", "0", "--cost-cap-usd", "1"]
+                            ).stop_at_levels_completed is None
+
+
+def test_levels_completed_reads_the_agent_or_says_unknown():
+    class Broken:
+        @property
+        def levels_completed(self):
+            raise IndexError("no frames")
+
+    assert inner._levels_completed(type("A", (), {"levels_completed": 1})()) == 1
+    assert inner._levels_completed(None) is None
+    assert inner._levels_completed(Broken()) is None
+    assert inner._levels_completed(type("A", (), {"levels_completed": True})()) is None
+
+
 def test_truncation_off_never_stops():
     t = inner.Truncation()
     t.note_summary(before_step=1)
 
     assert t.check(actions=10_000, steps_saved=10_000) is None
     assert t.to_dict() == {"max_actions": None, "after_summary_turns": None,
+                           "stop_at_levels_completed": None,
                            "first_summary_before_step": 1, "truncated": False,
-                           "reason": None}
+                           "reason": None, "level_stop_fired": False,
+                           "stopped_at_action": None}
 
 
 @pytest.mark.parametrize("env, ok", [

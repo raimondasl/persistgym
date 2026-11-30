@@ -357,7 +357,8 @@ def test_pilot_outcome_stays_in_raw(world):
     assert meta["exit_reason"] == meta["agent_exit_reason"] == rp.BLINDED_ENDING
     assert meta["tokens"]["reasoning_tokens"] is None
     assert "outcome" not in meta and meta["blinding"]["rule"] == rp.WITHHELD_NOTE
-    assert meta["truncation_limits"] == {"max_actions": 60, "after_summary_turns": 5}
+    assert meta["truncation_limits"] == {"max_actions": 60, "after_summary_turns": 5,
+                                         "stop_at_levels_completed": None}
     assert not (meta_path.parent / "scorecard.json").exists()
     raw = json.loads((paths.raw / "arc_pilot" / meta["run_id"] / "result.json").read_text())
     assert raw["exit_reason"] == "GAME_WIN"                 # the outcome is kept, in raw only

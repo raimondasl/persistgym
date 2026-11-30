@@ -827,3 +827,59 @@ def test_refusal_message_shows_how_to_approve(tmp_path, armed):
         _require(repo, _costs(tmp_path))
     assert re.search(r"merging a line 'approved_block: 1-pilots \| experiments: "
                      r"<exp1>,<exp2>,\.\.\. \| max_usd: <amount>'", str(e.value))
+
+
+# --- experiments pinned to one block (R14: arc_g50t under 10-r14) --------------------------
+
+@pytest.mark.parametrize("block, experiment, message", [
+    ("10-r14", "arc_g50t", None),
+    (" 10-r14 ", "arc_g50t", None),                  # read stripped, as the guard reads it
+    ("3-arc", "arc_g50t", "runs under block 10-r14 only"),
+    (None, "arc_g50t", "runs under block 10-r14 only"),
+    ("10-r14", "arc_path", "funds arc_g50t only"),
+    ("10-r14", "arc_pilot", "funds arc_g50t only"),
+    ("3-arc", "arc_path", None),
+    # R14's pilots: block 10-r14-pilots funds arc_pilot only (arc/run_path.py checks the game)
+    ("10-r14-pilots", "arc_pilot", None),
+    ("10-r14-pilots", "arc_path", "funds arc_pilot only"),
+    ("10-r14-pilots", "arc_g50t", "runs under block 10-r14 only"),
+    ("10-r14-pilots", "persistgym_pilot", "funds arc_pilot only"),
+])
+def test_block_pin_refusal(block, experiment, message):
+    reason = approval.block_pin_refusal(block, experiment)
+    assert (reason is None) if message is None else (message in reason)
+
+
+def test_every_pinned_experiment_is_funded_by_its_pinned_block():
+    for experiment, block in approval.BLOCK_OF_EXPERIMENT.items():
+        assert experiment in approval.PINNED_BLOCKS[block]
+    for block, experiments in approval.PINNED_BLOCKS.items():
+        assert approval.NAME_RE.fullmatch(block)
+        assert all(approval.known_experiment(e) for e in experiments)
+
+
+def test_arc_g50t_is_refused_until_block_10_r14_is_approved(tmp_path, armed):
+    """R14's runs need block 10-r14's approval line, which a later pull request adds: until
+    it is merged the paid guard refuses them, and no other block's line admits them, even
+    one that lists arc_g50t."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    guarded_repo(repo, decisions=decisions_text("1-pilots") + approval_line(
+        "3-arc", ("arc_path", "arc_g50t"), "500") + "\n")
+    c = _costs(tmp_path)
+    with pytest.raises(PaidCallsNotAllowed, match="block '10-r14' is not approved: no valid "
+                                                  "approval line for block '10-r14'"):
+        _require(repo, c, approved_block="10-r14", experiment="arc_g50t", planned_usd=38.1)
+    with pytest.raises(PaidCallsNotAllowed, match="runs under block 10-r14 only"):
+        _require(repo, c, approved_block="3-arc", experiment="arc_g50t", planned_usd=38.1)
+    assert _require(repo, c, approved_block="3-arc", experiment="arc_path", planned_usd=120)
+
+    write_decisions(repo, decisions_text("1-pilots") + approval_line(
+        "10-r14", ("arc_g50t", "arc_path"), "349") + "\n")
+    git_in(repo, "commit", "-q", "-am", "approve block 10-r14")
+    push_main(repo)
+    granted = _require(repo, c, approved_block="10-r14", experiment="arc_g50t",
+                       planned_usd=38.1)
+    assert (granted.phase, granted.max_usd) == ("1b", 349.0)
+    with pytest.raises(PaidCallsNotAllowed, match="funds arc_g50t only"):
+        _require(repo, c, approved_block="10-r14", experiment="arc_path", planned_usd=120)

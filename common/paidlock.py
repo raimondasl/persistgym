@@ -116,6 +116,7 @@ EXPERIMENT_STREAM = {
     "persistgym_haiku_r13_sigma": PERSISTGYM,
     "persistgym_haiku_r13_pinned": PERSISTGYM,
     "arc_path": ARC,
+    "arc_g50t": ARC,
     "statecarry_persistgym": PERSISTGYM,
     "statecarry_arc_dev": ARC,
     "statecarry_heldout": ARC,

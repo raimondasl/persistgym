@@ -162,11 +162,37 @@ def key_bytes(problem: Any, state: Any) -> tuple[bytes, int]:
     return b, int(c)
 
 
+REPLACE_ATTEMPTS = 20
+REPLACE_FIRST_WAIT_S = 0.05
+REPLACE_MAX_WAIT_S = 1.0
+
+
+def _replace(src: Path, dst: Path, *, attempts: int = REPLACE_ATTEMPTS,
+             sleep: Callable[[float], None] = time.sleep) -> None:
+    """``os.replace``, retried while Windows refuses it with ``PermissionError``.
+
+    On Windows, another process that holds the target open for a moment (a malware scanner
+    or the search indexer reading a file just written) makes the rename fail with "Access is
+    denied". The suite hit this under load on 2026-11-30. The wait doubles from 0.05 s up to
+    1 s, about 16 s in all, and the last error is raised.
+    """
+    wait = REPLACE_FIRST_WAIT_S
+    for i in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if i == attempts - 1:
+                raise
+            sleep(wait)
+            wait = min(2 * wait, REPLACE_MAX_WAIT_S)
+
+
 def _write_json(path: Path, obj: Any) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
                    encoding="utf-8", newline="\n")
-    os.replace(tmp, path)
+    _replace(tmp, path)
 
 
 def _read_json(path: Path) -> Any:
@@ -176,13 +202,13 @@ def _read_json(path: Path) -> Any:
 def _save_npz(dest: Path, /, **arrays: np.ndarray) -> None:
     tmp = dest.with_name(dest.stem + ".tmp.npz")
     np.savez(tmp, **arrays)
-    os.replace(tmp, dest)
+    _replace(tmp, dest)
 
 
 def _save_npy(path: Path, arr: np.ndarray) -> None:
     tmp = path.with_name(path.stem + ".tmp.npy")
     np.save(tmp, arr)
-    os.replace(tmp, path)
+    _replace(tmp, path)
 
 
 def _short(res: solver.Result) -> dict:
@@ -1349,7 +1375,7 @@ def _rows_check(check: str, raw: Path, items: list, settings: dict, workers: int
     rows = [done[i] for i in sorted(ids)]
     tmp = rows_path.with_name("rows.jsonl.tmp")
     tmp.write_text("".join(D._json(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
-    os.replace(tmp, rows_path)
+    _replace(tmp, rows_path)
     if check == "bound":
         s = summarize_bound(rows)
         s["n_pair_moments"] = extra["n_pair_moments"]

@@ -310,3 +310,45 @@ def test_k3_on_pair_21_against_a_decisions_row(tmp_path):
     assert s["per_pair"][0]["relation_bounded"] == D.EQUAL
     with pytest.raises(C.Refused, match="needs"):
         C.run("pairs", "q", **kw)
+
+
+def test_replace_retries_a_transient_permission_error(tmp_path, monkeypatch):
+    """Windows can refuse a rename while another process reads the target (2026-11-30)."""
+    from arc.realplay import solver_check as SC
+
+    src, dst = tmp_path / "a.tmp", tmp_path / "a.json"
+    dst.write_text("old", encoding="utf-8")
+    src.write_text("new", encoding="utf-8")
+    real, calls, waits = SC.os.replace, [], []
+
+    def flaky(a, b):
+        calls.append((a, b))
+        if len(calls) <= 3:
+            raise PermissionError(5, "Access is denied")
+        real(a, b)
+
+    monkeypatch.setattr(SC.os, "replace", flaky)
+    SC._replace(src, dst, sleep=waits.append)
+    assert dst.read_text(encoding="utf-8") == "new" and not src.exists()
+    assert len(calls) == 4 and waits == [0.05, 0.1, 0.2]
+
+    # a lasting refusal is raised after the last attempt, and the target is left as it was
+    src.write_text("newer", encoding="utf-8")
+    calls.clear()
+    waits.clear()
+
+    def refuse(a, b):
+        calls.append((a, b))
+        raise PermissionError(5, "Access is denied")
+
+    monkeypatch.setattr(SC.os, "replace", refuse)
+    with pytest.raises(PermissionError):
+        SC._replace(src, dst, attempts=6, sleep=waits.append)
+    assert len(calls) == 6 and waits == [0.05, 0.1, 0.2, 0.4, 0.8]
+    assert dst.read_text(encoding="utf-8") == "new"
+    # the default schedule waits about 16 s in all before giving up
+    w, total = SC.REPLACE_FIRST_WAIT_S, 0.0
+    for _ in range(SC.REPLACE_ATTEMPTS - 1):
+        total += w
+        w = min(2 * w, SC.REPLACE_MAX_WAIT_S)
+    assert 15 < total < 17

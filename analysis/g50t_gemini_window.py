@@ -26,6 +26,7 @@ import argparse
 import json
 import statistics
 import sys
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -88,6 +89,8 @@ def measure(fit: context.Fit, other_max: int) -> dict:
         "steps_held": _stats(steps), "frames_held": _stats(frames),
         "steps_held_counts": {str(k): steps.count(k) for k in sorted(set(steps))},
         "frames_held_counts": {str(k): frames.count(k) for k in sorted(set(frames))},
+        "steps_frames_counts": {f"{k} steps, {f} frames": n for (k, f), n in sorted(
+            Counter((c.k, c.frames_held) for c in measured).items())},
         "n_one_step": sum(1 for k in steps if k == 1),
         "share_one_step": (sum(1 for k in steps if k == 1) / len(steps)) if steps else None,
         "n_non_monotone": sum(1 for c in measured if c.monotone is False),

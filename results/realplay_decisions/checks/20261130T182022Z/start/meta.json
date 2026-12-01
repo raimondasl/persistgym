@@ -1,0 +1,70 @@
+{
+  "experiment": "realplay_decisions/checks",
+  "check": "start",
+  "run_id": "20261130T182022Z",
+  "definitions_version": "realplay-solver-check-2026-11-30.1",
+  "solver_definitions_version": "realplay-solver-2026-11-30.1",
+  "prereg_version": "1.0",
+  "git_commit": "dbe5d2520128ce09f42d531586de018fe1e743ca",
+  "git_dirty": false,
+  "allow_dirty": false,
+  "versions": {
+    "python": "3.12.13",
+    "arc-agi": "0.9.8",
+    "arcengine": "0.9.3",
+    "numpy": "2.5.3"
+  },
+  "code_sha256": {
+    "__init__.py": "443a9b5f036797c927561e2bf1e4ab3bb7c62ce89bc7a0d36e4c1a415c5daa25",
+    "check_source_rows.py": "41c35143cb9796d4dceeb000e028bd6ed09f123a11db7aa0e5b29616d337f129",
+    "compare.py": "21b0e536f2c9189ed4559f88805d2bc947856a8182d4e1fcb3f351da7a68514e",
+    "context.py": "a10f6514eef941fc94c0ed1a6a446cded78c93a3acafb7fc9cf1fba1746e87ac",
+    "decisions.py": "81b15aa0887c31a2e01b495a8f5606f26bd0645377560a9b0f43ebc721b72217",
+    "export_pairs.py": "0d3e1f57a134183eca5c5d9c1b2c9eea2567660a5c782c997623840445c77ea8",
+    "history.py": "afddf774b350f9facffe10c8ad8b11c355017d8d618f2a61aca88689438be32e",
+    "io.py": "116467463a768b42d08b226f8b006ccfeadf5459351c1d5b925e878a3cb963f9",
+    "netguard.py": "77366328da1473aa2fc4720a2aed386cbbf0250ea7b29bbcc3711bc2441fe0cf",
+    "observe.py": "10a3c4666d11e6ae76253640dcd4241f76a386944b7217095a2d8ff7b4ea4a01",
+    "recount.py": "546a2decae77e0f4bb5cea80ac1b559fa4b14ad16c02f795944bc275bea0d455",
+    "replay.py": "379f9fc2045164fa3d7ae0859a15da63812a02f5e22029b4f37c2e474b702884",
+    "sessions.py": "5f38ac1514830a150c7165a9c43b67d25e1fec6922b16447154aa9b343a183e1",
+    "solver.py": "ce20f45e46792b6dc669de3dfeb5f437a58be830704449288e505344e8b1e498",
+    "solver_check.py": "cf94d86a853ab4e6713347ac246d4f1fe84f9a30e6d48aaadac56e9ed7143654",
+    "source_counts.py": "bd5454edae1ddc2c398184c396fa009bd664a17826b29a73cac3fedcbec9716e",
+    "verify.py": "d8001ca50bce958516398dc2867ebaf94b26764f0d9abe5814690148c3a29fc5"
+  },
+  "settings": {
+    "chunk": 2000,
+    "buckets": 64
+  },
+  "inputs_root": "PERSISTGYM_RAW_DIR",
+  "inputs_sha256": {
+    "arc_games/g50t/5849a774/g50t.py": "94826d99a888aa0a086cbd419dbc8ceea1cff53adfd1a4e4a390335f2997c680",
+    "arc_games/g50t/5849a774/metadata.json": "bd8619c849fbbdb0b98f48d87d41bdb1d0ff1c58d86de755eca7ade049b182a4"
+  },
+  "network_guard": {
+    "active": true,
+    "main_blocked": 0,
+    "workers_blocked": 0
+  },
+  "raw": "results/raw/realplay_decisions/checks/20261130T182022Z/start/",
+  "started_utc": "2026-11-30T18:20:30+00:00",
+  "finished_utc": "2026-11-30T23:54:24+00:00",
+  "exit_reason": "completed",
+  "n_invocations": 1,
+  "invocations": [
+    {
+      "started_utc": "2026-11-30T18:20:30+00:00",
+      "finished_utc": "2026-11-30T23:54:24+00:00",
+      "git_commit": "dbe5d2520128ce09f42d531586de018fe1e743ca",
+      "git_dirty": false,
+      "allow_dirty": false,
+      "workers": 2,
+      "n_rows_new": 0,
+      "max_layers": 17,
+      "wall_s": 20034.2,
+      "main_peak_mb": 126.9,
+      "exit_reason": "completed"
+    }
+  ]
+}

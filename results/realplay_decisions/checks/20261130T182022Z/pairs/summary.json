@@ -1,0 +1,707 @@
+{
+  "check": "pairs",
+  "definitions_version": "realplay-solver-check-2026-11-30.1",
+  "solver_definitions_version": "realplay-solver-2026-11-30.1",
+  "pairs": [
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    41,
+    48,
+    50,
+    52,
+    56,
+    57,
+    58,
+    67,
+    69,
+    109,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    119,
+    123,
+    124,
+    125,
+    126,
+    127,
+    130,
+    132,
+    133,
+    134,
+    138,
+    194,
+    195,
+    196,
+    198,
+    199,
+    200,
+    201,
+    202,
+    206,
+    207,
+    208,
+    209,
+    223,
+    227,
+    228,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    242
+  ],
+  "differ": [
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    48,
+    50,
+    56,
+    57,
+    58,
+    69,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    119,
+    123,
+    124,
+    125,
+    126,
+    127,
+    130,
+    132,
+    133,
+    194,
+    195,
+    196,
+    198,
+    199,
+    200,
+    201,
+    202,
+    207,
+    208,
+    209,
+    227,
+    228,
+    232,
+    233,
+    234,
+    235,
+    242
+  ],
+  "sample": [
+    41,
+    52,
+    67,
+    109,
+    134,
+    138,
+    206,
+    223,
+    230,
+    231
+  ],
+  "n_moments_distinct": 93,
+  "moment_verdicts": {
+    "confirmed": 93
+  },
+  "reference_lower_bounds_at_timeouts": null,
+  "pairs_relation_confirmed": 56,
+  "decisions_match": {
+    "true": 112,
+    "false": 0
+  },
+  "per_pair": [
+    {
+      "pair": 22,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 23,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 24,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 26,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 27,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 28,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 41,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 48,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 50,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 52,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 56,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 57,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 58,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 67,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 69,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 109,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 111,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 112,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 113,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 114,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 115,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 116,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 117,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 119,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 123,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 124,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 125,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 126,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 127,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 130,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 132,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 133,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 134,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 138,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 194,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 195,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 196,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 198,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 199,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 200,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 201,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 202,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 206,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 207,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 208,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 209,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 223,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 227,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 228,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 230,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 231,
+      "decisions_relation": "equal",
+      "relation_bounded": "equal",
+      "relation_confirmed": "equal",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 232,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 233,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 234,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 235,
+      "decisions_relation": "disjoint",
+      "relation_bounded": "disjoint",
+      "relation_confirmed": "disjoint",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "pair": 242,
+      "decisions_relation": "overlap",
+      "relation_bounded": "overlap",
+      "relation_confirmed": "overlap",
+      "verdicts": [
+        "confirmed",
+        "confirmed"
+      ]
+    }
+  ],
+  "violations": [],
+  "network_blocked": 0,
+  "settings": {
+    "others": 10,
+    "seed": 20261130,
+    "reference": "relaxed",
+    "max_nodes": 1000000,
+    "max_layer": 20000,
+    "bounded_max_nodes": 200000,
+    "bounded_max_layer": 20000,
+    "bounded_max_seconds": null
+  }
+}

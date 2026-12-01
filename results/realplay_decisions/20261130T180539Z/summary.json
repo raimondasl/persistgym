@@ -1,0 +1,8981 @@
+{
+  "definitions_version": "realplay-decisions-2026-11-30.2",
+  "solver_definitions_version": "realplay-solver-2026-11-30.1",
+  "pairs_selected": "21-249",
+  "n_pairs_selected": 229,
+  "budget": {
+    "max_nodes": 200000,
+    "max_layer": 20000,
+    "max_seconds": null
+  },
+  "start": {
+    "length": 17,
+    "first_actions": [
+      "ACTION4"
+    ],
+    "cap": 18
+  },
+  "pairs": {
+    "selected": 229,
+    "in_cache": 229,
+    "replayed_exactly": 229,
+    "counted": 229,
+    "shown": 229,
+    "verified": 229,
+    "decided": 229
+  },
+  "relation": {
+    "equal": 183,
+    "overlap": 9,
+    "disjoint": 37,
+    "unknown": 0
+  },
+  "relation_by_harnesses": {
+    "provider adapter+standard": {
+      "equal": 7,
+      "overlap": 0,
+      "disjoint": 6,
+      "unknown": 0
+    },
+    "standard+standard": {
+      "equal": 176,
+      "overlap": 9,
+      "disjoint": 31,
+      "unknown": 0
+    }
+  },
+  "first_actions_per_moment": {
+    "ACTION1+RESET": 4,
+    "ACTION4": 27,
+    "ACTION4+RESET": 5,
+    "ACTION5": 10,
+    "ACTION5+RESET": 18,
+    "RESET": 394
+  },
+  "regret_safe_per_pair": {
+    "0": 192,
+    "1": 37
+  },
+  "matched_moments": {
+    "n": 418,
+    "extra_other": {
+      "0": 356,
+      "1": 37,
+      "2": 9,
+      "3": 8,
+      "4": 5,
+      "5": 3
+    },
+    "extra_other_sign": {
+      "positive": 62,
+      "zero": 356
+    },
+    "regret_safe_sign": {
+      "positive": 62,
+      "zero": 356
+    },
+    "next_action": {
+      "asked": 417,
+      "optimal": 15,
+      "not_optimal": 402,
+      "unknown": 0,
+      "not_asked": 1,
+      "extra": {
+        "0": 15,
+        "1": 397,
+        "2": 1,
+        "4": 4
+      }
+    }
+  },
+  "matched_steps": {
+    "steps": 336,
+    "runs": 5,
+    "occurrences": 418,
+    "length": {
+      "13": 1,
+      "14": 2,
+      "15": 4,
+      "16": 6,
+      "17": 1,
+      "18": 322
+    },
+    "first_actions": {
+      "ACTION1+RESET": 4,
+      "ACTION4": 11,
+      "ACTION4+RESET": 3,
+      "ACTION5": 3,
+      "ACTION5+RESET": 17,
+      "RESET": 298
+    },
+    "any_disjoint": 50,
+    "any_differ": 65,
+    "any_unknown_relation": 0,
+    "extra_other": {
+      "positive": 50,
+      "all_zero": 286,
+      "unknown": 0
+    },
+    "max_extra_other": {
+      "0": 286,
+      "1": 37,
+      "2": 6,
+      "3": 4,
+      "4": 2,
+      "5": 1
+    },
+    "regret_safe": {
+      "positive": 50,
+      "all_zero": 286,
+      "unknown": 0
+    },
+    "next_action": {
+      "asked": 335,
+      "optimal": 10,
+      "not_optimal": 325,
+      "unknown": 0,
+      "not_asked": 1,
+      "extra": {
+        "0": 10,
+        "1": 322,
+        "2": 1,
+        "4": 2
+      }
+    },
+    "inconsistent": []
+  },
+  "timeouts": {
+    "n": 0,
+    "roots": 0,
+    "moves": 0,
+    "by_reason": {},
+    "items": []
+  },
+  "per_pair": [
+    {
+      "pair": 21,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 2,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 3,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 22,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": false,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 23,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 15,
+          "matched": false,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION5",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 145,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 24,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": false,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 15,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 25,
+      "harnesses": [
+        "standard",
+        "provider adapter"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 6,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 7,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 26,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 12,
+          "matched": false,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 275,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 27,
+      "harnesses": [
+        "standard",
+        "provider adapter"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 12,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 13,
+          "matched": false,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 28,
+      "harnesses": [
+        "standard",
+        "provider adapter"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 15,
+          "matched": false,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION5",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 29,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 6,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "RESET",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 269,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 30,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 49,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 311,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 31,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 50,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 312,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 32,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 32,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 164,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 33,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 123,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 254,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 34,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 124,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 255,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 35,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 126,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 257,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 36,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 97,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 227,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 37,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 121,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 251,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 38,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 156,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 286,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 39,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "RESET",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 40,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 83,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 214,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 41,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 118,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 119,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 42,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 4,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 5,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 43,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 127,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 388,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 44,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 205,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 337,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 45,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 129,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 260,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 46,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 165,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 296,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 47,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 204,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 335,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 48,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 83,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 213,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 49,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 230,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 360,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 50,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 90,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 91,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION1",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 51,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 257,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 257,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 52,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 161,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 162,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 53,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 75,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 205,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 54,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 15,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 55,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 16,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 278,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 56,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 71,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 333,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION4",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 57,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 36,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 168,
+          "matched": false,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "4"
+        }
+      ]
+    },
+    {
+      "pair": 58,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 35,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 166,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 59,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 139,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 270,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 60,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 170,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 301,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 61,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 19,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 149,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 62,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 202,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 332,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 63,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 281,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 371,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 64,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 284,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 374,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 65,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 19,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 19,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 66,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 20,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 20,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 67,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 68,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 34,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 165,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 69,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 46,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 178,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 70,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 145,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 71,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 13,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 275,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 72,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 98,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 361,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 73,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 35,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 74,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 36,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 298,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 75,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 110,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 372,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 76,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 19,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 280,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 77,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 39,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 300,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 78,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 12,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 144,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 79,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 171,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 303,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 80,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 173,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 305,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 81,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 67,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 198,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 82,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 15,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 145,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 83,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 152,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 282,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 84,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 171,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 172,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 85,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 173,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 174,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 86,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 179,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 180,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 87,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 83,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 83,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 88,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 120,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 120,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 89,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 121,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 121,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 90,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 157,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 157,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 91,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 53,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 183,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 92,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 99,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 229,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 93,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 146,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 276,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 94,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 46,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 178,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 95,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 147,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 279,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 96,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "RESET",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 15,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 97,
+      "harnesses": [
+        "provider adapter",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "RESET",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 98,
+      "harnesses": [
+        "standard",
+        "provider adapter"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 12,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 13,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 99,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 17,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 279,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 100,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 38,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 300,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 101,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 41,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 303,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 102,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 123,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 384,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 103,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 125,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 386,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 104,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 129,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 390,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": null,
+          "next_class": "not asked",
+          "next_extra": null
+        }
+      ]
+    },
+    {
+      "pair": 105,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 216,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 347,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 106,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 232,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 363,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 107,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 245,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 376,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 108,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 123,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 253,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 109,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 125,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 255,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 110,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 129,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 259,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 111,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 217,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 217,
+          "matched": false,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 112,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 213,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 214,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 113,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 215,
+          "matched": true,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 216,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 114,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 61,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 192,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 115,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 62,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 193,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 116,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 217,
+          "matched": false,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 348,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 117,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 215,
+          "matched": true,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 347,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 118,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 34,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 119,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 35,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 296,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION4",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 120,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 54,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 55,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 121,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 56,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 57,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 122,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 296,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 123,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 47,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 47,
+          "matched": true,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 124,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 48,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 48,
+          "matched": true,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 125,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 296,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION4",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 126,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 50,
+          "matched": false,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "3"
+        },
+        {
+          "s": 182,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 127,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 52,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION4",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 184,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 128,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 54,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 186,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 129,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 51,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 312,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 130,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 53,
+          "matched": true,
+          "length": 17,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "2"
+        },
+        {
+          "s": 314,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 131,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 57,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 318,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 132,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 47,
+          "matched": true,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 309,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 133,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 48,
+          "matched": true,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 310,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 134,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 24,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 286,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 135,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 75,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 337,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 136,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 78,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 340,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 137,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 123,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 384,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 138,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 125,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 386,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 139,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 127,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 388,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 140,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 122,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 254,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 141,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 124,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 256,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 142,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 128,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 260,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 143,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 32,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 163,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 144,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 246,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 377,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 145,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 248,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 379,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 146,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 126,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 127,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 147,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 128,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 129,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 148,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 32,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 32,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 149,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 33,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 33,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 150,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 34,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 34,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 151,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 35,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 35,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 152,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 36,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 36,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 153,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 37,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 37,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 154,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 38,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 38,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 155,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 48,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 48,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 156,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 49,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 49,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 157,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 50,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 50,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 158,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 204,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 204,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 159,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 381,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 381,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 160,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 70,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 201,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 161,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 76,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 207,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 162,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 93,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 224,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 163,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 31,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 293,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 164,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 48,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 310,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 165,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 50,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 312,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 166,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 34,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 167,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 78,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 341,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 168,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 229,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 361,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 169,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 145,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 276,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 170,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 146,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 277,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 171,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 172,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 302,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 172,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 77,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 339,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 173,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 139,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 361,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 174,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 141,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 363,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 175,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 163,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 384,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 176,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 164,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 385,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 177,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 171,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 302,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 178,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 172,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 303,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 179,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 15,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 145,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 180,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 271,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 360,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 181,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 273,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 362,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 182,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 302,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 303,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 183,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 4,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 5,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 184,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 231,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 232,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 185,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 340,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 341,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 186,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 254,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 384,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 187,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 220,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 351,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 188,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 221,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 352,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 189,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 179,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 311,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 190,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 183,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 315,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION5",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 191,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 229,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 361,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 192,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 33,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 294,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 193,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 85,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 346,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 194,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 58,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION1",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 321,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 195,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 28,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "4"
+        },
+        {
+          "s": 290,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 196,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 105,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION1",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 367,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 197,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 107,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 368,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 198,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 27,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 158,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 199,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 28,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "4"
+        },
+        {
+          "s": 159,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 200,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 29,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION1",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 160,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 201,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 190,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "4"
+        },
+        {
+          "s": 320,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 202,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 62,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 62,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 203,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 271,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 271,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 204,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 272,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 272,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 205,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 359,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 359,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 206,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 169,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 170,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 207,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 189,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 190,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "4"
+        }
+      ]
+    },
+    {
+      "pair": 208,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 59,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 189,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 209,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 83,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 213,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        }
+      ]
+    },
+    {
+      "pair": 210,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 248,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 378,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 211,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 170,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 301,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 212,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 213,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 344,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 213,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 214,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 345,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 214,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 19,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 280,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 215,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "ACTION5",
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 25,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 286,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION5",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 216,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 12,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 144,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 217,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 14,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 146,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 218,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 86,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 218,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 219,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 150,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 281,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 220,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 151,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 282,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 221,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 19,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 149,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 222,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 71,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 201,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 223,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 17,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 278,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 224,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 19,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 280,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 225,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 148,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 279,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 226,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 149,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 280,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 227,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 166,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 228,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 168,
+          "matched": false,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "4"
+        },
+        {
+          "s": 298,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 229,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 170,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 300,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 230,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 172,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 302,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 231,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 183,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 184,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 232,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 45,
+          "matched": true,
+          "length": 16,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "2",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 45,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 233,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 46,
+          "matched": true,
+          "length": 15,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "3",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 46,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 234,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4"
+      ],
+      "moments": [
+        {
+          "s": 47,
+          "matched": true,
+          "length": 14,
+          "first_actions": [
+            "ACTION4"
+          ],
+          "extra_other": "4",
+          "next": "ACTION4",
+          "next_class": "optimal",
+          "next_extra": "0"
+        },
+        {
+          "s": 47,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 235,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "disjoint",
+      "regret_safe": "1",
+      "safe_moves": [
+        "ACTION1",
+        "ACTION2",
+        "ACTION4",
+        "ACTION5"
+      ],
+      "moments": [
+        {
+          "s": 48,
+          "matched": true,
+          "length": 13,
+          "first_actions": [
+            "ACTION5"
+          ],
+          "extra_other": "5",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 48,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "1",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 236,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 280,
+          "matched": false,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 280,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 237,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 50,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 51,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 238,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 229,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 230,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 239,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 271,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 360,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 240,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 165,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 241,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 154,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION1",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 374,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 242,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "overlap",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 35,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 296,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "ACTION4",
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 243,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 34,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 297,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 244,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 86,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 348,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 245,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 87,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 349,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION3",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 246,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 92,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 354,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION2",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 247,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 69,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 200,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 248,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 72,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 203,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    },
+    {
+      "pair": 249,
+      "harnesses": [
+        "standard",
+        "standard"
+      ],
+      "relation": "equal",
+      "regret_safe": "0",
+      "safe_moves": [
+        "RESET"
+      ],
+      "moments": [
+        {
+          "s": 111,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        },
+        {
+          "s": 242,
+          "matched": true,
+          "length": 18,
+          "first_actions": [
+            "RESET"
+          ],
+          "extra_other": "0",
+          "next": "ACTION4",
+          "next_class": "not optimal",
+          "next_extra": "1"
+        }
+      ]
+    }
+  ],
+  "skipped": {
+    "n": 0,
+    "pairs": 0,
+    "by_reason": {},
+    "items": []
+  },
+  "witness_engine_errors": {
+    "witnesses": 0,
+    "verified_pairs": 0
+  },
+  "network_blocked": 0
+}

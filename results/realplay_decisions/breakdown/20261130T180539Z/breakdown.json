@@ -1,0 +1,4483 @@
+{
+  "definitions_version": "realplay-decisions-breakdown-2026-11-30.2",
+  "decisions_run_id": "20261130T180539Z",
+  "decisions_definitions_version": "realplay-decisions-2026-11-30.2",
+  "solver_definitions_version": "realplay-solver-2026-11-30.1",
+  "second_definitions": "indep-search-b-2026-11-30.1",
+  "pairs_selected": "21-249",
+  "cap": 18,
+  "lose_count": 130,
+  "level1_budget": 390,
+  "budget_multiplier": 5.0,
+  "bd12": {
+    "h0": 17,
+    "ds": 12,
+    "db_start": 4,
+    "bound_cap": 18,
+    "db_threshold": 5,
+    "layout_strong": true
+  },
+  "input_checks": {
+    "summary_reproduced": true,
+    "pairs_sha256_as_in_run": true,
+    "rows_match_pair_list": 229,
+    "cached_inputs_as_in_run": 10,
+    "code_must_match": [
+      "solver.py",
+      "replay.py",
+      "decisions.py",
+      "io.py",
+      "history.py"
+    ],
+    "code_not_compared": [
+      "solver_check.py"
+    ],
+    "code_differs_from_run": [],
+    "second_cross_completed": true
+  },
+  "scope": {
+    "pairs": 229,
+    "recordings": 8,
+    "moments": 366,
+    "pair_moments": 458,
+    "pairs_with_other_harness": 13,
+    "pairs_with_other_harness_disjoint": 6,
+    "pairs_with_two_other_harness": 0,
+    "other_harnesses": [
+      "provider adapter"
+    ],
+    "other_harness_recordings": 3,
+    "pairs_with_unmatched_moment": 40,
+    "pairs_with_unmatched_moment_other_harness": 13,
+    "pairs_with_unmatched_standard_moment_only": 27,
+    "step_runs": 5,
+    "step_runs_all_standard": true,
+    "step_runs_that_cleared_a_level": 0
+  },
+  "replay": {
+    "moments": 366,
+    "recordings": 8,
+    "mismatches": [],
+    "bound_differs_from_h_root": [],
+    "counter_vs_second": {
+      "pair_moments": {
+        "agree": 458,
+        "disagree": 0
+      },
+      "moments": {
+        "agree": 366,
+        "disagree": 0
+      }
+    }
+  },
+  "s0_agreement": {
+    "counts": {
+      "moment_length": {
+        "agree": 458,
+        "disagree": 0,
+        "not_comparable": 0
+      },
+      "moment_set": {
+        "agree": 458,
+        "disagree": 0,
+        "not_comparable": 0
+      },
+      "pair_relation": {
+        "agree": 229,
+        "disagree": 0,
+        "not_comparable": 0
+      },
+      "pair_relation_field": {
+        "agree": 229,
+        "disagree": 0,
+        "not_comparable": 0
+      },
+      "moment_a": {
+        "agree": 458,
+        "disagree": 0,
+        "not_pinned": 0,
+        "not_comparable": 0
+      },
+      "pair_b": {
+        "agree": 229,
+        "disagree": 0,
+        "not_pinned": 0,
+        "not_comparable": 0
+      }
+    },
+    "second_statuses": {
+      "solved": 458
+    },
+    "second_checks": {
+      "second_verified": 458,
+      "second_copy_check_equal": 458,
+      "second_cross_errors": 0
+    },
+    "pairs_missing_in_second": 0,
+    "disagreements": [],
+    "a_not_pinned": [],
+    "b_not_pinned": [],
+    "top": 19
+  },
+  "s1_relation_by_progress": {
+    "pairs": 229,
+    "table": {
+      "equal": {
+        "no progress + no progress": 183,
+        "progress + no progress": 0,
+        "progress + progress": 0,
+        "unknown": 0
+      },
+      "overlap": {
+        "no progress + no progress": 9,
+        "progress + no progress": 0,
+        "progress + progress": 0,
+        "unknown": 0
+      },
+      "disjoint": {
+        "no progress + no progress": 0,
+        "progress + no progress": 37,
+        "progress + progress": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "no progress + no progress": 0,
+        "progress + no progress": 0,
+        "progress + progress": 0,
+        "unknown": 0
+      },
+      "non-disjoint": {
+        "no progress + no progress": 192,
+        "progress + no progress": 0,
+        "progress + progress": 0,
+        "unknown": 0
+      }
+    },
+    "disjoint_counter_examples": [],
+    "non_disjoint_pairs": 192,
+    "second_move_ties_reset": {
+      "pairs": 18,
+      "both_moments": 9,
+      "by_set": {
+        "ACTION1+RESET": 4,
+        "ACTION4+RESET": 5,
+        "ACTION5+RESET": 9
+      }
+    }
+  },
+  "s2_episodes": {
+    "episodes": 113,
+    "run_pairs": 23,
+    "with_disjoint_pair": 26,
+    "with_differing_sets": 32,
+    "disjoint_pairs_per_such_episode": {
+      "1": 18,
+      "2": 6,
+      "3": 1,
+      "4": 1
+    },
+    "pairs_per_episode": {
+      "1": 47,
+      "2": 29,
+      "3": 33,
+      "4": 2,
+      "5": 1,
+      "12": 1
+    }
+  },
+  "s3_hidden_difference": {
+    "pairs": 37,
+    "not_progress_vs_no_progress": 0,
+    "distinct_states": {
+      "progress": 21,
+      "no progress": 37
+    },
+    "progress_side_other_harness": 6,
+    "pos_equal": 37,
+    "slots_equal": 37,
+    "ghosts_equal": 37,
+    "counter_diff": {
+      "0": 18,
+      "1": 11,
+      "-1": 8
+    },
+    "counter_equal": 18,
+    "bar_equal": 37,
+    "max_counter_plus_length": 104,
+    "log_swap": {
+      "no_progress_with_progress_log": 37,
+      "progress_with_no_progress_log": 37,
+      "both": 37
+    },
+    "other_fields": {
+      "level._sprites (drawing order)": 35,
+      "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl": 8,
+      "vgwycxsxjz.uocsatwnyt": 37
+    },
+    "no_progress_log_longer": 37,
+    "log_lengths": {
+      "progress": {
+        "1": 9,
+        "2": 9,
+        "3": 7,
+        "4": 7,
+        "5": 2,
+        "6": 2,
+        "8": 1
+      },
+      "no progress": {
+        "12": 1,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "22": 1,
+        "25": 1,
+        "26": 1,
+        "27": 1,
+        "28": 2,
+        "35": 1,
+        "36": 1,
+        "45": 1,
+        "46": 1,
+        "47": 3,
+        "48": 3,
+        "51": 1,
+        "52": 1,
+        "58": 2,
+        "59": 1,
+        "61": 1,
+        "62": 2,
+        "83": 2,
+        "85": 2,
+        "86": 2
+      }
+    },
+    "ghosts": {
+      "progress": {
+        "0": 37
+      },
+      "no progress": {
+        "0": 37
+      }
+    },
+    "items": [
+      {
+        "pair": 22,
+        "progress": {
+          "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+          "s": 14,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 14,
+          "matched": false,
+          "harness": "provider adapter"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 277,
+          "length": 18,
+          "log": 15,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 15,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 23,
+        "progress": {
+          "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+          "s": 15,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 15,
+          "matched": false,
+          "harness": "provider adapter"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 145,
+          "length": 18,
+          "log": 14,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 14,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 24,
+        "progress": {
+          "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+          "s": 14,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 14,
+          "matched": false,
+          "harness": "provider adapter"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 15,
+          "length": 18,
+          "log": 15,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 15,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 26,
+        "progress": {
+          "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+          "s": 12,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 12,
+          "matched": false,
+          "harness": "provider adapter"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 275,
+          "length": 18,
+          "log": 13,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 13,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 27,
+        "progress": {
+          "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+          "s": 13,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 13,
+          "matched": false,
+          "harness": "provider adapter"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 12,
+          "length": 18,
+          "log": 12,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 12,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 28,
+        "progress": {
+          "guid": "1b59e915-a110-4f4d-8837-fd012cb2ce9e",
+          "s": 15,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 15,
+          "matched": false,
+          "harness": "provider adapter"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 14,
+          "length": 18,
+          "log": 14,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 14,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 48,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 213,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 82,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+          "s": 83,
+          "length": 18,
+          "log": 13,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 83,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 57,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 168,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 37,
+          "matched": false,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+          "s": 36,
+          "length": 18,
+          "log": 26,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 36,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 58,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 166,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 35,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+          "s": 35,
+          "length": 18,
+          "log": 25,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 35,
+          "matched": false,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 69,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 46,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 46,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+          "s": 178,
+          "length": 18,
+          "log": 22,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 111,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 217,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 86,
+          "matched": false,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 217,
+          "length": 18,
+          "log": 86,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 86,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 112,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 213,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 82,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 214,
+          "length": 18,
+          "log": 83,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 83,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 113,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 215,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 84,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 216,
+          "length": 18,
+          "log": 85,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 85,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 114,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 61,
+          "length": 16,
+          "log": 5,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 61,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 192,
+          "length": 18,
+          "log": 61,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 61,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 115,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 62,
+          "length": 15,
+          "log": 6,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 62,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 193,
+          "length": 18,
+          "log": 62,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 62,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 116,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 217,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 86,
+          "matched": false,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 348,
+          "length": 18,
+          "log": 86,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 86,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 117,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 215,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 84,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 347,
+          "length": 18,
+          "log": 85,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 85,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 123,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 47,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 47,
+          "length": 18,
+          "log": 47,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 124,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 48,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 48,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 48,
+          "length": 18,
+          "log": 48,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 48,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 126,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 50,
+          "length": 16,
+          "log": 5,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 50,
+          "matched": false,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 182,
+          "length": 18,
+          "log": 51,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 51,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 130,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 53,
+          "length": 17,
+          "log": 8,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 53,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 314,
+          "length": 18,
+          "log": 52,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 52,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 17,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 132,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 47,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 309,
+          "length": 18,
+          "log": 47,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 133,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 48,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 48,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+          "s": 310,
+          "length": 18,
+          "log": 48,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 48,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 195,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 28,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 28,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 290,
+          "length": 18,
+          "log": 28,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 28,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 198,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 27,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 27,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 158,
+          "length": 18,
+          "log": 27,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 27,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 199,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 28,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 28,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 159,
+          "length": 18,
+          "log": 28,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 28,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 201,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 190,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 59,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 320,
+          "length": 18,
+          "log": 58,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 58,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 202,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 62,
+          "length": 15,
+          "log": 6,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 62,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 62,
+          "length": 18,
+          "log": 62,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 62,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 207,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 190,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 59,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 189,
+          "length": 18,
+          "log": 58,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 58,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 208,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 189,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 58,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 59,
+          "length": 18,
+          "log": 59,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 59,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 209,
+        "progress": {
+          "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+          "s": 213,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 82,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 83,
+          "length": 18,
+          "log": 83,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 83,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.hamayflsib[].nexhtmlmxh.flzkzvlsvl",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 227,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 166,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 35,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 297,
+          "length": 18,
+          "log": 35,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 35,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 228,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 168,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 37,
+          "matched": false,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 298,
+          "length": 18,
+          "log": 36,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 36,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": -1,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 232,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 45,
+          "length": 16,
+          "log": 1,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 45,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 45,
+          "length": 18,
+          "log": 45,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 45,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 16,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 233,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 46,
+          "length": 15,
+          "log": 2,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 46,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 46,
+          "length": 18,
+          "log": 46,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 46,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 15,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 234,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 47,
+          "length": 14,
+          "log": 3,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 47,
+          "length": 18,
+          "log": 47,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 47,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 14,
+            "first_actions": [
+              "ACTION4"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      },
+      {
+        "pair": 235,
+        "progress": {
+          "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+          "s": 48,
+          "length": 13,
+          "log": 4,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 48,
+          "matched": true,
+          "harness": "standard"
+        },
+        "no progress": {
+          "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+          "s": 48,
+          "length": 18,
+          "log": 48,
+          "ghosts": 0,
+          "slots": 0,
+          "counter": 48,
+          "matched": true,
+          "harness": "standard"
+        },
+        "pos_equal": true,
+        "slots_equal": true,
+        "ghosts_equal": true,
+        "counter_diff": 0,
+        "bar_equal": true,
+        "other_fields": [
+          "level._sprites (drawing order)",
+          "vgwycxsxjz.uocsatwnyt"
+        ],
+        "no_progress_log_longer": true,
+        "log_swap": {
+          "no_progress_with_progress_log": {
+            "status": "solved",
+            "length": 13,
+            "first_actions": [
+              "ACTION5"
+            ],
+            "reason": null,
+            "as_other_side": true
+          },
+          "progress_with_no_progress_log": {
+            "status": "solved",
+            "length": 18,
+            "first_actions": [
+              "RESET"
+            ],
+            "reason": null,
+            "as_other_side": true
+          }
+        }
+      }
+    ]
+  },
+  "s4_steps": {
+    "steps": 336,
+    "runs": 5,
+    "by_progress": {
+      "no progress": 322,
+      "progress": 14,
+      "unknown": 0
+    },
+    "disjoint_some_pair": 50,
+    "disjoint_every_pair": 37,
+    "disjoint_some_by_progress": {
+      "no progress": 36,
+      "progress": 14,
+      "unknown": 0
+    },
+    "a_positive_some_pair": 50,
+    "a_positive_every_pair": 37,
+    "steps_in_more_than_one_pair": 63,
+    "per_run": [
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "steps": 52,
+        "no progress": 52,
+        "progress": 0,
+        "unknown": 0,
+        "disjoint_some": 3,
+        "disjoint_some_no_progress": 3,
+        "disjoint_some_progress": 0,
+        "disjoint_every": 0
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "steps": 69,
+        "no progress": 69,
+        "progress": 0,
+        "unknown": 0,
+        "disjoint_some": 16,
+        "disjoint_some_no_progress": 16,
+        "disjoint_some_progress": 0,
+        "disjoint_every": 11
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "steps": 53,
+        "no progress": 45,
+        "progress": 8,
+        "unknown": 0,
+        "disjoint_some": 8,
+        "disjoint_some_no_progress": 0,
+        "disjoint_some_progress": 8,
+        "disjoint_every": 8
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "config": "openai-gpt-6-1-sol-medium",
+        "steps": 65,
+        "no progress": 59,
+        "progress": 6,
+        "unknown": 0,
+        "disjoint_some": 6,
+        "disjoint_some_no_progress": 0,
+        "disjoint_some_progress": 6,
+        "disjoint_every": 6
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "steps": 97,
+        "no progress": 97,
+        "progress": 0,
+        "unknown": 0,
+        "disjoint_some": 17,
+        "disjoint_some_no_progress": 17,
+        "disjoint_some_progress": 0,
+        "disjoint_every": 12
+      }
+    ]
+  },
+  "s4b_regret_sizes": {
+    "cap_pair_moments": 421,
+    "cap_moments": 345,
+    "cap_non_optimal_by_how_extra": {
+      "pair_moments": {
+        "cap, extra 1": 2078
+      },
+      "moments": {
+        "cap, extra 1": 1700
+      }
+    },
+    "disjoint_pairs": 37,
+    "disjoint_no_progress_first": {
+      "RESET": 37
+    },
+    "disjoint_no_progress_a": {
+      "1 (cap)": 37
+    },
+    "disjoint_progress_a_is_cap_minus_length": 37,
+    "disjoint_b_moves_known": 37,
+    "disjoint_b_has_move_optimal_in_neither": 37,
+    "b_by_relation": {
+      "equal": {
+        "0": 183
+      },
+      "overlap": {
+        "0": 9
+      },
+      "disjoint": {
+        "1": 37
+      },
+      "unknown": {}
+    },
+    "step_max_a": {
+      "no progress": {
+        "disjoint in some pair": {
+          "1": 36
+        },
+        "disjoint in no pair": {
+          "0": 286
+        }
+      },
+      "progress": {
+        "disjoint in some pair": {
+          "1": 1,
+          "2": 6,
+          "3": 4,
+          "4": 2,
+          "5": 1
+        },
+        "disjoint in no pair": {}
+      },
+      "unknown": {
+        "disjoint in some pair": {},
+        "disjoint in no pair": {}
+      }
+    }
+  },
+  "s5_next_action": {
+    "no progress": {
+      "steps": 322,
+      "asked": 321,
+      "not_asked": 1,
+      "next_is_reset": 0,
+      "next_is_optimal": 3,
+      "next_labels": {
+        "ACTION1": 56,
+        "ACTION2": 71,
+        "ACTION3": 79,
+        "ACTION4": 109,
+        "ACTION5": 6
+      },
+      "optimal_sets": {
+        "ACTION1+RESET": 4,
+        "ACTION4+RESET": 3,
+        "ACTION5+RESET": 17,
+        "RESET": 298
+      },
+      "set_and_next": {
+        "ACTION1+RESET -> ACTION2": 1,
+        "ACTION1+RESET -> ACTION3": 3,
+        "ACTION4+RESET -> ACTION3": 1,
+        "ACTION4+RESET -> ACTION4": 2,
+        "ACTION5+RESET -> ACTION1": 4,
+        "ACTION5+RESET -> ACTION2": 6,
+        "ACTION5+RESET -> ACTION4": 6,
+        "ACTION5+RESET -> ACTION5": 1,
+        "RESET -> ACTION1": 52,
+        "RESET -> ACTION2": 64,
+        "RESET -> ACTION3": 75,
+        "RESET -> ACTION4": 101,
+        "RESET -> ACTION5": 5
+      }
+    },
+    "progress": {
+      "steps": 14,
+      "asked": 14,
+      "not_asked": 0,
+      "next_is_reset": 0,
+      "next_is_optimal": 7,
+      "next_labels": {
+        "ACTION2": 6,
+        "ACTION3": 1,
+        "ACTION4": 7
+      },
+      "optimal_sets": {
+        "ACTION4": 11,
+        "ACTION5": 3
+      },
+      "set_and_next": {
+        "ACTION4 -> ACTION2": 4,
+        "ACTION4 -> ACTION4": 7,
+        "ACTION5 -> ACTION2": 2,
+        "ACTION5 -> ACTION3": 1
+      }
+    },
+    "unknown": {
+      "steps": 0,
+      "asked": 0,
+      "not_asked": 0,
+      "next_is_reset": 0,
+      "next_is_optimal": 0,
+      "next_labels": {},
+      "optimal_sets": {},
+      "set_and_next": {}
+    }
+  },
+  "s6_resets": {
+    "runs": 5,
+    "all_standard": true,
+    "per_run": [
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "lines": 391,
+        "spent_budget": true,
+        "max_levels_completed": 0,
+        "game_over_lines": 2,
+        "resets": 2,
+        "chosen by the model": 0,
+        "issued by the harness after GAME_OVER": 2,
+        "unclear": 0,
+        "lines_by_class": {
+          "chosen by the model": [],
+          "issued by the harness after GAME_OVER": [
+            131,
+            262
+          ],
+          "unclear": []
+        }
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "lines": 391,
+        "spent_budget": true,
+        "max_levels_completed": 0,
+        "game_over_lines": 2,
+        "resets": 2,
+        "chosen by the model": 0,
+        "issued by the harness after GAME_OVER": 2,
+        "unclear": 0,
+        "lines_by_class": {
+          "chosen by the model": [],
+          "issued by the harness after GAME_OVER": [
+            131,
+            262
+          ],
+          "unclear": []
+        }
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "lines": 391,
+        "spent_budget": true,
+        "max_levels_completed": 0,
+        "game_over_lines": 2,
+        "resets": 2,
+        "chosen by the model": 0,
+        "issued by the harness after GAME_OVER": 2,
+        "unclear": 0,
+        "lines_by_class": {
+          "chosen by the model": [],
+          "issued by the harness after GAME_OVER": [
+            131,
+            262
+          ],
+          "unclear": []
+        }
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "config": "openai-gpt-6-1-sol-medium",
+        "lines": 391,
+        "spent_budget": true,
+        "max_levels_completed": 0,
+        "game_over_lines": 2,
+        "resets": 3,
+        "chosen by the model": 1,
+        "issued by the harness after GAME_OVER": 2,
+        "unclear": 0,
+        "lines_by_class": {
+          "chosen by the model": [
+            352
+          ],
+          "issued by the harness after GAME_OVER": [
+            131,
+            262
+          ],
+          "unclear": []
+        }
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "lines": 391,
+        "spent_budget": true,
+        "max_levels_completed": 0,
+        "game_over_lines": 2,
+        "resets": 2,
+        "chosen by the model": 0,
+        "issued by the harness after GAME_OVER": 2,
+        "unclear": 0,
+        "lines_by_class": {
+          "chosen by the model": [],
+          "issued by the harness after GAME_OVER": [
+            131,
+            262
+          ],
+          "unclear": []
+        }
+      }
+    ],
+    "totals": {
+      "resets": 11,
+      "chosen by the model": 1,
+      "issued by the harness after GAME_OVER": 10,
+      "unclear": 0,
+      "game_over_lines": 10
+    },
+    "matched_steps_next_reset": {
+      "chosen by the model": 0,
+      "issued by the harness after GAME_OVER": 0,
+      "unclear": 0
+    },
+    "unclear": []
+  },
+  "s7_timer": {
+    "lose_count": 130,
+    "a_steps": 52,
+    "a_by_progress": {
+      "no progress": 52
+    },
+    "a_per_run": {
+      "9ec9ae2e": 12,
+      "b47b66b2": 20,
+      "c322dbc5": 5,
+      "e1cf861c": 1,
+      "ef83ed9e": 14
+    },
+    "a_items": [
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 118,
+        "counter": 118,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 120,
+        "counter": 120,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 121,
+        "counter": 121,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 123,
+        "counter": 123,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 124,
+        "counter": 124,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 126,
+        "counter": 126,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 127,
+        "counter": 127,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 129,
+        "counter": 129,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 251,
+        "counter": 120,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 254,
+        "counter": 123,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 255,
+        "counter": 124,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "config": "anthropic-claude-opus-5-high",
+        "s": 257,
+        "counter": 126,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 119,
+        "counter": 119,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 122,
+        "counter": 122,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 123,
+        "counter": 123,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 124,
+        "counter": 124,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 125,
+        "counter": 125,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 126,
+        "counter": 126,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 127,
+        "counter": 127,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 128,
+        "counter": 128,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 129,
+        "counter": 129,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 245,
+        "counter": 114,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 246,
+        "counter": 115,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 248,
+        "counter": 117,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 253,
+        "counter": 122,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 255,
+        "counter": 124,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 259,
+        "counter": 128,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 376,
+        "counter": 114,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 381,
+        "counter": 119,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 384,
+        "counter": 122,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 386,
+        "counter": 124,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 390,
+        "counter": 128,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 257,
+        "counter": 126,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 260,
+        "counter": 129,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 378,
+        "counter": 116,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 384,
+        "counter": 122,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 388,
+        "counter": 126,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "config": "openai-gpt-6-1-sol-medium",
+        "s": 254,
+        "counter": 123,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 120,
+        "counter": 120,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 121,
+        "counter": 121,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 127,
+        "counter": 127,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 129,
+        "counter": 129,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 248,
+        "counter": 117,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 254,
+        "counter": 123,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 256,
+        "counter": 125,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 260,
+        "counter": 129,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 377,
+        "counter": 115,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 379,
+        "counter": 117,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 381,
+        "counter": 119,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 384,
+        "counter": 122,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 386,
+        "counter": 124,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 388,
+        "counter": 126,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "progress": "no progress"
+      }
+    ],
+    "b_moments_resolved": 52,
+    "b_control_reproduces_row": 52,
+    "b_moments_changed": 3,
+    "b_matched_steps_changed": [
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 122,
+        "counter": 122,
+        "first_actions": [
+          "RESET"
+        ],
+        "zeroed_length": 16,
+        "zeroed_first_actions": [
+          "ACTION4"
+        ]
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 123,
+        "counter": 123,
+        "first_actions": [
+          "RESET"
+        ],
+        "zeroed_length": 15,
+        "zeroed_first_actions": [
+          "ACTION5"
+        ]
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 124,
+        "counter": 124,
+        "first_actions": [
+          "RESET"
+        ],
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "ACTION4",
+          "RESET"
+        ]
+      }
+    ],
+    "b_pairs_touched": 30,
+    "b_pairs_changed": [
+      {
+        "pair": 102,
+        "relation": "equal",
+        "zeroed_relation": "disjoint",
+        "moments": [
+          [
+            "b47b66b2",
+            123
+          ],
+          [
+            "b47b66b2",
+            384
+          ]
+        ]
+      },
+      {
+        "pair": 108,
+        "relation": "equal",
+        "zeroed_relation": "disjoint",
+        "moments": [
+          [
+            "b47b66b2",
+            123
+          ],
+          [
+            "b47b66b2",
+            253
+          ]
+        ]
+      },
+      {
+        "pair": 137,
+        "relation": "equal",
+        "zeroed_relation": "disjoint",
+        "moments": [
+          [
+            "b47b66b2",
+            123
+          ],
+          [
+            "ef83ed9e",
+            384
+          ]
+        ]
+      },
+      {
+        "pair": 140,
+        "relation": "equal",
+        "zeroed_relation": "disjoint",
+        "moments": [
+          [
+            "b47b66b2",
+            122
+          ],
+          [
+            "ef83ed9e",
+            254
+          ]
+        ]
+      },
+      {
+        "pair": 141,
+        "relation": "equal",
+        "zeroed_relation": "overlap",
+        "moments": [
+          [
+            "b47b66b2",
+            124
+          ],
+          [
+            "ef83ed9e",
+            256
+          ]
+        ]
+      }
+    ],
+    "b_changed_to": {
+      "disjoint": 4,
+      "overlap": 1
+    },
+    "b_moments": [
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 118,
+        "counter": 118,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 120,
+        "counter": 120,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 121,
+        "counter": 121,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 123,
+        "counter": 123,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 124,
+        "counter": 124,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 126,
+        "counter": 126,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 127,
+        "counter": 127,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 129,
+        "counter": 129,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 251,
+        "counter": 120,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 254,
+        "counter": 123,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 255,
+        "counter": 124,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "9ec9ae2e-9625-40ce-bfa1-89ac0756c683",
+        "s": 257,
+        "counter": 126,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 119,
+        "counter": 119,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 122,
+        "counter": 122,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 16,
+        "zeroed_first_actions": [
+          "ACTION4"
+        ],
+        "changed": true
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 123,
+        "counter": 123,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 15,
+        "zeroed_first_actions": [
+          "ACTION5"
+        ],
+        "changed": true
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 124,
+        "counter": 124,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "ACTION4",
+          "RESET"
+        ],
+        "changed": true
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 125,
+        "counter": 125,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 126,
+        "counter": 126,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 127,
+        "counter": 127,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 128,
+        "counter": 128,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 129,
+        "counter": 129,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 245,
+        "counter": 114,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 246,
+        "counter": 115,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 248,
+        "counter": 117,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 253,
+        "counter": 122,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 255,
+        "counter": 124,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 259,
+        "counter": 128,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 376,
+        "counter": 114,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 381,
+        "counter": 119,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 384,
+        "counter": 122,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 386,
+        "counter": 124,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "s": 390,
+        "counter": 128,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "s": 257,
+        "counter": 126,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "s": 260,
+        "counter": 129,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "s": 378,
+        "counter": 116,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "s": 384,
+        "counter": 122,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "s": 388,
+        "counter": 126,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "s": 254,
+        "counter": 123,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 120,
+        "counter": 120,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 121,
+        "counter": 121,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 127,
+        "counter": 127,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 129,
+        "counter": 129,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 248,
+        "counter": 117,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 254,
+        "counter": 123,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 256,
+        "counter": 125,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 260,
+        "counter": 129,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 377,
+        "counter": 115,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 379,
+        "counter": 117,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 381,
+        "counter": 119,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 384,
+        "counter": 122,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 386,
+        "counter": 124,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "s": 388,
+        "counter": 126,
+        "matched": true,
+        "length": 18,
+        "first_actions": [
+          "RESET"
+        ],
+        "control_reproduces_row": true,
+        "zeroed_status": "solved",
+        "zeroed_length": 18,
+        "zeroed_first_actions": [
+          "RESET"
+        ],
+        "changed": false
+      }
+    ],
+    "c_timer_only_pairs": [
+      {
+        "pair": 21,
+        "relation": "equal",
+        "counters": [
+          2,
+          3
+        ]
+      },
+      {
+        "pair": 25,
+        "relation": "equal",
+        "counters": [
+          6,
+          7
+        ]
+      },
+      {
+        "pair": 29,
+        "relation": "equal",
+        "counters": [
+          6,
+          7
+        ]
+      },
+      {
+        "pair": 42,
+        "relation": "equal",
+        "counters": [
+          4,
+          5
+        ]
+      },
+      {
+        "pair": 183,
+        "relation": "equal",
+        "counters": [
+          4,
+          5
+        ]
+      }
+    ],
+    "c_timer_only_by_relation": {
+      "equal": 5,
+      "overlap": 0,
+      "disjoint": 0,
+      "unknown": 0
+    },
+    "c_same_fingerprint_same_counter": []
+  },
+  "s8_history_proof": {
+    "steps": 336,
+    "no_progress_steps": 322,
+    "no_progress_history_proof": {
+      "game over": 0,
+      "no ghost, far from the button": 125,
+      "rest": 197
+    },
+    "no_progress_rest_h_root": {
+      "13": 30,
+      "14": 56,
+      "15": 38,
+      "16": 30,
+      "17": 25,
+      "18": 18
+    },
+    "no_progress_rest_ghosts": {
+      "0": 179,
+      "1": 18
+    },
+    "non_disjoint_steps": 286,
+    "non_disjoint_history_proof": 125,
+    "non_disjoint_h_root_cap": 143,
+    "disjoint_some_history_proof": 0,
+    "all_steps_h_root_cap": 143,
+    "violations": []
+  },
+  "s9_budget": {
+    "budget": 390,
+    "steps": 17,
+    "by_progress": {
+      "no progress": 17,
+      "progress": 0
+    },
+    "per_run": {
+      "b47b66b2": 5,
+      "c322dbc5": 3,
+      "e1cf861c": 3,
+      "ef83ed9e": 6
+    },
+    "disjoint_some": 0,
+    "runs_not_spending_exactly_the_budget": [],
+    "steps_excluded": 0,
+    "items": [
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 376,
+        "left": 14,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 381,
+        "left": 9,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 384,
+        "left": 6,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 386,
+        "left": 4,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "b47b66b2-7c25-463d-a94e-60847dc4cf65",
+        "config": "openai-gpt-6-astra-high",
+        "s": 390,
+        "left": 0,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 378,
+        "left": 12,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 384,
+        "left": 6,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "c322dbc5-0164-41fe-bfce-95af3b741a6e",
+        "config": "openai-gpt-6-1-sol-low",
+        "s": 388,
+        "left": 2,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "config": "openai-gpt-6-1-sol-medium",
+        "s": 374,
+        "left": 16,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "config": "openai-gpt-6-1-sol-medium",
+        "s": 384,
+        "left": 6,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "e1cf861c-ca81-4b0f-8d6c-3b487d6a745e",
+        "config": "openai-gpt-6-1-sol-medium",
+        "s": 385,
+        "left": 5,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 377,
+        "left": 13,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 379,
+        "left": 11,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 381,
+        "left": 9,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 384,
+        "left": 6,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 386,
+        "left": 4,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      },
+      {
+        "guid": "ef83ed9e-adff-43b7-ab5d-22af643b1b93",
+        "config": "openai-gpt-6-astra-low",
+        "s": 388,
+        "left": 2,
+        "length": 18,
+        "progress": "no progress",
+        "disjoint_some": false
+      }
+    ]
+  }
+}

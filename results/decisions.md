@@ -2429,3 +2429,27 @@ The launcher commands are in `arc/README.md` (R14). Each arms paid calls for its
 - **Preprint v2:** whether option C goes into v2 is the researcher's call. None of these numbers is in a draft. If it goes in, its numbers are re-derived again first, as for route A.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the runs, the checks and the reading above. It also records the change from the design in K1 and K3 (a reference that prunes only by h1), and that reports describe (a) and (b) in the breakdown's wording and units. It does not decide option B, puts nothing on the list for preprint v2 and adds no spending approval. The pull request is $0.
+
+## 2026-12-01: The list for preprint v2: option C added, and the data-availability tag now has to hold it
+**The decision** (the researcher, 2026-12-01: "Preprint v2: option C should go in."). The option C entry of 2026-11-30 above left this to the researcher and put nothing on the list. This entry adds the item. The draft's exact sentences stay with the draft, as the list's rule says (entry of 2026-11-10).
+
+**The item** (for the list of 2026-11-10): one exploratory paragraph in the real-play section that the entry of 2026-11-28 added, after its table, and two sentences in the Reproducibility section. For the 336 matched G50T steps it would report:
+- **The question.** Whether the state the Standard window dropped changed the best next action on G50T's first level, for a player that knows the game's rules and its 17-action solution.
+- **The counts.** At 322 of the steps no play beats restarting. At 286 of them the paired histories' states could not beat it either. The other 50 steps lie in the 37 pairs where no action was best in both states. Each of those pairs sets a state that could still clear the level in 13 to 17 actions against one whose only best action was restarting, and the two differed mainly in the moves that a rewind would turn into a copy of the player.
+- **The size.** The best single action for both states took one action more in the worse of the two, and restarting cost the other state 1 to 5. Both are set by the restart and are the cost of one move, not a measure of what remembering the dropped state would gain.
+- **The runs.** At the 321 no-progress steps with a next action, no model restarted. In the 5 runs, of 390 actions each, a model chose to restart once, and the harness restarted the level twice in each run, each time it was lost after 130 actions without a restart.
+- **The limits.** It does not say why the runs failed, or what a model would have done with the dropped state. Only the histories paired with each step were compared, so 50 is a lower bound. The game and the pairs were chosen after the real-play counts were seen, so no count is a rate.
+
+**Its numbers.** They come from the option C breakdown (`results/realplay_decisions/breakdown/20261130T180539Z/breakdown.json`, commit fe147f9) and the checks named in the entry above. On 2026-12-01 two agents re-derived them, each blind to the draft's numbers and to the breakdown's code and outputs. One read the first search's rows, the other the second implementation's rows, each with route A's rows and the cached recordings. Both agree with every value (21 of 21). Their scripts and outputs are not committed. A hostile referee, a fact-checker and a reader check, with two skeptics on each finding, then reviewed the wording in two rounds. No finding was about a wrong number. The draft's list of where each number comes from names the key in `breakdown.json` or the committed report behind each.
+
+**Data availability, updated** (in place of the rule of 2026-11-29):
+- v2 names a tag at or after f1c188c, the merge of PR #112. That tag holds R9 to R13, `arc/realplay` with its pair list, the run `results/realplay_verify/20261129T004532Z/`, option C's code and the committed outputs of its runs and checks under `results/realplay_decisions/`, and the option C entry with the researcher's decision on the checks' reference.
+- The per-pair rows stay under the uncommitted `results/raw/`, as route A's do.
+- The repository's only tag today is `preprint-v1`. No tag is made here.
+- The amendments are fourteen since R14 (adopted 2026-11-30, not run). How v2 states R14 depends on whether it runs.
+
+**The private copy.** The draft's exact sentences are in section 7 of `drafts/preprint/v2_changes.md`, with the placement, the sources and what is left out on purpose. Its section 5 gets the tag rule above.
+
+**Not decided here:** option B, and how option C is used outside v2. Those are the researcher's calls.
+
+**Approval.** The researcher's merge of the pull request that adds this entry puts the item on the list and records the new tag rule. It adds no spending approval. The pull request is $0.

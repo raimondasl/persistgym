@@ -1341,3 +1341,35 @@ def test_r7_chains_leave_block_2s_reading_unchanged(tmp_path):
     assert [rows[r["run_id"]] for r in snap["runs"]] == snap["runs"]
     assert len(got["runs"]) == len(snap["runs"]) + 6
     assert all(u.r7 is None for u in b.units.values())
+
+
+def test_r14s_pilot_block_is_the_launchers_and_pinned_to_arc_pilot():
+    """The block that marks R14's G50T pilots is the launcher's, and only `arc_pilot` runs
+    under it, so leaving it out leaves out exactly R14's pilots."""
+    from arc import run_path
+    from common import approval
+
+    assert cc.R14_PILOT_BLOCK == run_path.G50T_PILOT_BLOCK
+    assert approval.PINNED_BLOCKS[cc.R14_PILOT_BLOCK] == ("arc_pilot",)
+
+
+def test_pilot_latency_leaves_out_r14s_g50t_pilots():
+    """R14's pilot rows (block 10-r14-pilots) are not D20's yardstick; two path-study pilot
+    rows of one config are still refused."""
+    def row(run_id, config, latency, block):
+        return {"run_id": run_id, "experiment": "arc_pilot", "cell_or_config": config,
+                "latency_s": str(latency), "notes": f"approved_block={block}; seed 1"}
+    rows = [row("p-S0", "S0", 50.0, "1-pilots"), row("p-S4", "S4", 12.0, "1-pilots"),
+            row("r14-S4", "S4", 17.0, "10-r14-pilots"), row("r14-S0", "S0", 30.0, "10-r14-pilots")]
+    got = cc.pilot_latency(rows)
+    assert got == {"S0": {"run_id": "p-S0", "latency_s": 50.0},
+                   "S4": {"run_id": "p-S4", "latency_s": 12.0}}
+    with pytest.raises(cc.Refusal, match="more than one arc_pilot row for S0"):
+        cc.pilot_latency(rows + [row("p2-S0", "S0", 40.0, "1-pilots")])
+
+
+def test_is_path_pilot_meta_reads_the_block():
+    assert cc.is_path_pilot_meta({"experiment": "arc_pilot", "approved_block": "1-pilots"})
+    assert not cc.is_path_pilot_meta({"experiment": "arc_pilot",
+                                      "approved_block": "10-r14-pilots"})
+    assert not cc.is_path_pilot_meta({"experiment": "arc_path", "approved_block": "2-arc"})

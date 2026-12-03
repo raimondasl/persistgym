@@ -31,6 +31,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from analysis import checkpoint_c as cc
 from analysis.cost_model import OptionAModel
 from common import runmeta
 
@@ -42,11 +43,12 @@ FORK_TRIALS, FORK_ALL_MIN, FORK_CURRENT_MAX = 20, 15, 5  # PREREG §17.1
 
 
 def pilot_ratios(costs_csv: Path) -> dict[str, dict[str, float]]:
-    """b(c): billed/list cost of each ARC pilot config, from its results/costs.csv row."""
+    """b(c): billed/list cost of each ARC pilot config, from its results/costs.csv row.
+    R14's G50T pilots (block `10-r14-pilots`) are not G0's pilots and are not read."""
     out: dict[str, dict[str, float]] = {}
     with costs_csv.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-            if row["experiment"] != "arc_pilot":
+            if not cc.is_path_pilot_row(row):
                 continue
             c = row["cell_or_config"]
             if c in out:
@@ -97,10 +99,13 @@ def toggle(results: Path) -> dict:
 
 
 def gemini(results: Path) -> dict:
-    """The truncated pilot's allowed fields (PREREG §11), per config."""
+    """The truncated pilot's allowed fields (PREREG §11), per config. R14's G50T pilots
+    (block `10-r14-pilots`) are not G0's pilots and are not read."""
     out = {}
     for d in sorted((results / "arc_pilot").iterdir()):
         m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+        if not cc.is_path_pilot_meta(m):
+            continue
         c = m["cell_or_config"]
         tiers = m.get("service_tiers_served") or {}
         out[c] = {"run_id": m["run_id"], "exit_reason": m["exit_reason"],

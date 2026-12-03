@@ -2455,7 +2455,7 @@ The launcher commands are in `arc/README.md` (R14). Each arms paid calls for its
 **Approval.** The researcher's merge of the pull request that adds this entry puts the item on the list and records the new tag rule. It adds no spending approval. The pull request is $0.
 
 ## 2026-12-02: Amendment R14 approved: blocks 10-r14 and 10-r14-pilots, and PLAN A16
-**The decision** (the researcher, 2026-12-02: "Remove reminder, let's do B"). Option B is amendment R14 (`PREREG.md` §17.14), adopted with PR #109. The entry of 2026-11-30 above ("Amendment R14, prepared and not run") lists three steps for the pull request that lets it run. This entry does all three.
+**The decision** (the researcher, 2026-12-02: "Remove reminder, let's do B"). Option B is amendment R14 (`PREREG.md` §17.14), adopted with PR #109. The entry of 2026-11-30 above ("Amendment R14, prepared and not run") lists three steps for the pull request that lets it run. This entry does all three. R14's two $0 preconditions (change 8) are met: the first by the offline stub smoke, the second by the researcher on 2026-11-30 ("Gemini window precondition met, go on"). That record was committed after PR #109 was merged and did not reach `main`, so this pull request carries it (it replaces the open question in the entry of 2026-11-30 above).
 
 **1. Gemini 3.8 Flash's prices, checked 2026-12-02.** https://ai.google.dev/gemini-api/docs/pricing now redirects to https://aistudio.google.com/docs/pricing. Its Standard tab gives, for the paid tier, input $0.75, cached input $0.075 and output $3.75 per million tokens "through December 31, 2026", then $1.50, $0.15 and $7.50 "starting January 1, 2027". These are the prices in `arc/pricing.py` and in R14's forecast (`results/g50t_forecast/20261129T234440Z/`), so the forecast is not re-run.
 
@@ -2474,16 +2474,17 @@ The launcher commands are in `arc/README.md` (R14). Each arms paid calls for its
 **Spend and caps** (`results/costs.csv`: 138 rows, last row 2026-11-25, $1,153.53 in all):
 - **Phase 1b:** $507.96 of $900 spent, $392.04 left. After block `10-r14` ($349), $43.04 would be left.
 - **Phase 0:** $20.57 of $100 spent, $79.43 left. After block `10-r14-pilots` ($13.41), $66.02 would be left.
-- **Expected:** $178 for the counted runs and $7.2 for the pilots. With both blocks spent in full the project total would be $1,515.94.
+- **Expected:** $178 for the counted runs and $7.2 for the pilots. With both blocks spent in full the project total would be $1,515.94. The guard is checked before each action, so the last run each block admits can pass its guard by one action.
 
-**The blocks.** `10-r14` is $349, as R14 registers it. `10-r14-pilots` is $13.41, the sum of the three pilot guards the launcher sets (S4 $4.04, S0 $4.48 and S1 $4.89). R14 states it rounded, as $13.4. At $13.40 the paid guard could refuse the last pilot by one cent if the first two spent up to their guards.
+**The blocks.** `10-r14` is $349, as R14 registers it: the forecast's seven guards ($303.2) and S1's $46.1 as the reserve for one re-run, rounded to $1. With the launcher's rounded guards the same sum is $349.10, so the reserve could fall $0.10 short only if every earlier run billed its whole list guard, and a run that reaches its guard places the hold. `10-r14-pilots` is $13.41, the sum of the three pilot guards the launcher sets (S4 $4.04, S0 $4.48 and S1 $4.89). R14 states it rounded, as $13.4. At $13.40 the paid guard could refuse the last pilot by one cent if the first two spent up to their guards.
 
 approved_block: 10-r14 | experiments: arc_g50t | max_usd: 349
+
 approved_block: 10-r14-pilots | experiments: arc_pilot | max_usd: 13.41
 
 **How they run.**
 - **Where:** from a checkout of `main` after this merge. The paid guard reads these lines on `origin/main`, in `HEAD` and in the working tree.
-- **How:** one run at a time, in a Terminal tab, with the commands of `arc/README.md` (R14).
+- **How:** one run at a time, each in a Terminal tab or the researcher's own terminal (not a background task, which a session restart kills), with the commands of `arc/README.md` (R14).
 - **Claude's checks:** each pilot's errors, payloads and cost before the next step, and S4's outcome before S0 and S1.
 - **Time:** the counted runs take about 39 hours in sequence after the pilots, so they finish well before 2026-12-31.
 - **Results:** the results and the costs rows go in a later pull request.

@@ -2352,7 +2352,7 @@ The counts:
 - **The offline stub smoke** replays option C's 17-action level-1 solution on the local engine. S4, S0 and S1 each stopped at action 17 with level 1 cleared, and the S0 pilot stopped at 15 actions, blinded. With the stub's short replies, S0 held one step of 88,085 characters from its third action request on (change 8's first precondition).
 - **Gemini's own G50T window** (change 8's second precondition, `analysis/g50t_gemini_window.py`, run `results/g50t_gemini_window/20261130T175737Z/`). Of the 388 calls of Gemini's published Standard run, 382 were measured. The window held one step at 183 of them (47.9%), and at most 3 steps at 9 calls in 10. The median call held 2 steps and 8 frames, where each of the other five settings' published G50T runs held 1 step and 7 frames. The steps beyond a 7-frame step were mostly one-frame steps (108 of the 109 two-step calls held 8 frames).
 
-**For the researcher: does the Gemini window meet the precondition?** R14 asked whether Gemini's Standard window "also held one step". It did at about half the calls, and it held a few actions at most. Claude proposes reading the precondition as met in substance, a window of one to three steps, and reporting Gemini's window as that, not as one step. The contrast R14 tests is S0's loss policy against S1's, and that contrast holds either way. The researcher decides, and if the answer is no, Claude stops here as change 8 says.
+**The Gemini window: precondition met** (the researcher, 2026-11-30: "Gemini window precondition met, go on"). R14 asked whether Gemini's Standard window "also held one step". It did at about half the calls, and it held a few actions at most. Claude proposed reading the precondition as met in substance, a window of one to three steps, since the contrast R14 tests is S0's loss policy against S1's, and that contrast holds either way. The researcher agreed. Reports of R14 describe Gemini's window as one to three steps, not as one step.
 
 **To run them later.** A pull request that the researcher merges when they decide to run, by about 2026-12-20 (change 9):
 1. checks Gemini 3.8 Flash's prices on Google's pricing page (https://aistudio.google.com/docs/pricing). If a price has changed, it re-runs the forecast on a clean commit;
@@ -2453,3 +2453,40 @@ The launcher commands are in `arc/README.md` (R14). Each arms paid calls for its
 **Not decided here:** option B, and how option C is used outside v2. Those are the researcher's calls.
 
 **Approval.** The researcher's merge of the pull request that adds this entry puts the item on the list and records the new tag rule. It adds no spending approval. The pull request is $0.
+
+## 2026-12-02: Amendment R14 approved: blocks 10-r14 and 10-r14-pilots, and PLAN A16
+**The decision** (the researcher, 2026-12-02: "Remove reminder, let's do B"). Option B is amendment R14 (`PREREG.md` §17.14), adopted with PR #109. The entry of 2026-11-30 above ("Amendment R14, prepared and not run") lists three steps for the pull request that lets it run. This entry does all three. R14's two $0 preconditions (change 8) are met: the first by the offline stub smoke, the second by the researcher on 2026-11-30 ("Gemini window precondition met, go on"). That record was committed after PR #109 was merged and did not reach `main`, so this pull request carries it (it replaces the open question in the entry of 2026-11-30 above).
+
+**1. Gemini 3.8 Flash's prices, checked 2026-12-02.** https://ai.google.dev/gemini-api/docs/pricing now redirects to https://aistudio.google.com/docs/pricing. Its Standard tab gives, for the paid tier, input $0.75, cached input $0.075 and output $3.75 per million tokens "through December 31, 2026", then $1.50, $0.15 and $7.50 "starting January 1, 2027". These are the prices in `arc/pricing.py` and in R14's forecast (`results/g50t_forecast/20261129T234440Z/`), so the forecast is not re-run.
+
+**2. The PLAN amendment.** PLAN §31 (A16) funds R14's runs and keeps every phase cap.
+
+**3. The approval lines,** below.
+
+**The runs** (§17.14, What it changes). Gemini 3.8 Flash at high thinking on the standard tier plays G50T (`g50t-5849a774`), level 1 only. A run ends at level 1 cleared, 150 actions, the 12 h clock, its guard or an error.
+- **Pilots** (`arc_pilot`, block `10-r14-pilots`): S4, S0 and S1, one each, 15 actions each.
+- **Counted runs** (`arc_g50t`, block `10-r14`): S4 1, S0 1, S1 1, S1 2, S0 2, S0 3, S1 3, one at a time.
+- **The operator's rules from R14:**
+  - A pilot that errors, or that costs more than 1.5 times its central billed forecast (S4 $1.94, S0 $2.92, S1 $2.37), stops the design until the researcher says otherwise.
+  - If S4 does not clear level 1, Claude stops and asks the researcher before any S0 or S1 run.
+  - An error ending is re-run once (D19). A second re-run stops the block until the researcher decides.
+
+**Spend and caps** (`results/costs.csv`: 138 rows, last row 2026-11-25, $1,153.53 in all):
+- **Phase 1b:** $507.96 of $900 spent, $392.04 left. After block `10-r14` ($349), $43.04 would be left.
+- **Phase 0:** $20.57 of $100 spent, $79.43 left. After block `10-r14-pilots` ($13.41), $66.02 would be left.
+- **Expected:** $178 for the counted runs and $7.2 for the pilots. With both blocks spent in full the project total would be $1,515.94. The guard is checked before each action, so the last run each block admits can pass its guard by one action.
+
+**The blocks.** `10-r14` is $349, as R14 registers it: the forecast's seven guards ($303.2) and S1's $46.1 as the reserve for one re-run, rounded to $1. With the launcher's rounded guards the same sum is $349.10, so the reserve could fall $0.10 short only if every earlier run billed its whole list guard, and a run that reaches its guard places the hold. `10-r14-pilots` is $13.41, the sum of the three pilot guards the launcher sets (S4 $4.04, S0 $4.48 and S1 $4.89). R14 states it rounded, as $13.4. At $13.40 the paid guard could refuse the last pilot by one cent if the first two spent up to their guards.
+
+approved_block: 10-r14 | experiments: arc_g50t | max_usd: 349
+
+approved_block: 10-r14-pilots | experiments: arc_pilot | max_usd: 13.41
+
+**How they run.**
+- **Where:** from a checkout of `main` after this merge. The paid guard reads these lines on `origin/main`, in `HEAD` and in the working tree.
+- **How:** one run at a time, each in a Terminal tab or the researcher's own terminal (not a background task, which a session restart kills), with the commands of `arc/README.md` (R14).
+- **Claude's checks:** each pilot's errors, payloads and cost before the next step, and S4's outcome before S0 and S1.
+- **Time:** the counted runs take about 39 hours in sequence after the pilots, so they finish well before 2026-12-31.
+- **Results:** the results and the costs rows go in a later pull request.
+
+**Approval.** The researcher's merge of the pull request that adds this entry approves blocks `10-r14` ($349, phase 1b) and `10-r14-pilots` ($13.41, phase 0) and PLAN A16. It changes no cap. The pull request is $0.

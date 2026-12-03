@@ -862,3 +862,19 @@ All costs are in USD. The billed estimate comes first; ARC's no-cache list cost 
 
 - `PHASE_CAPS` in `common/costs.py` matches this table, and a test checks that it does. §17.3's and §29.1's tables stay as A2 and A14 wrote them.
 - The stop-and-ask rule is unchanged: Claude stops and asks the researcher before any cap is exceeded.
+
+## 31. Amendment A16 (2026-12-02): R14's runs on G50T, with every cap unchanged
+- **The change:** `PREREG.md` §17.14 (amendment R14, in effect since the researcher merged PR #109 on 2026-11-30) registers G50T's level 1 with Gemini 3.8 Flash at high thinking. The runs are one 15-action pilot per arm, then one S4 check run, then S0 and S1 three times each, each run ending at level 1 cleared or at 150 actions at most. This amendment funds those runs.
+- **Status:** exploratory, since G50T was chosen after Route A's counts were seen (`PREREG.md` §17.14, Timing, stated). The go-ahead came after option C's results were read (`results/decisions.md`, 2026-11-30, "Option C"). The researcher's go-ahead, 2026-12-02: "Remove reminder, let's do B". The researcher's merge of the pull request that adds this amendment approves it.
+- **Budget:**
+  - **Block `10-r14`:** $349 in phase 1b, as R14 registers it: the forecast's seven counted guards ($303.2) and the largest guard, S1's $46.1, as the reserve for one re-run, rounded to $1.
+  - **Block `10-r14-pilots`:** $13.41 in phase 0, the three pilot guards the launcher sets (S4 $4.04, S0 $4.48 and S1 $4.89).
+  - **Expected cost:** $178 for the counted runs and $7.2 for the pilots, from R14's forecast (`results/g50t_forecast/20261129T234440Z/`). The forecast used Gemini's prices of 2026-09-30, which were checked again on 2026-12-02 and are unchanged.
+  - **Spend so far** (`results/costs.csv`, 138 rows, last row 2026-11-25): $507.96 of phase 1b's $900, so $43.04 would be left after the block. $20.57 of phase 0's $100, so $66.02 would be left.
+  - **Project total:** $1,153.53 spent. With both blocks spent in full it is $1,515.94, plus at most one action past the guard of the last run each block admits (the guard is checked before each action). It is expected to be about $1,339. A run that reaches its guard places the hold, so no further run starts until the researcher clears it.
+  - After these runs no further paid run is made without a new amendment.
+- **Deadline:** every R14 run, pilots included, finishes before 2026-12-31. Gemini 3.8 Flash's prices double on 2027-01-01.
+- **What it does not show:** the items R14 lists. Among them are other models, which part of S1's loss policy matters, later levels or other thinking levels, a result free of selection, and more than a direction, since 3 runs per arm show only an all-or-none pattern.
+
+### 31.1 Phase caps
+Unchanged by A16: phase 0 $100, 1a $645, 1b $900, 2 $1,250 (§30.1). `PHASE_CAPS` in `common/costs.py` is unchanged. The stop-and-ask rule is unchanged: Claude stops and asks the researcher before any cap is exceeded.

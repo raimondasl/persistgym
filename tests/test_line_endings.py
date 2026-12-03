@@ -17,7 +17,17 @@ PACKAGES = ("common", "harnesses", "analysis", "persistgym", "arc", "statecarry"
 
 
 def _is_test(p: Path) -> bool:
-    return "tests" in p.parts or p.name.startswith("test_") or "upstream" in p.parts
+    """Tests, and code that is not ours: the ARC fork (`arc/upstream`) and the paid launcher's
+    patched copy of it with its own virtual environment (`arc/.work/`, gitignored), which
+    exists while a paid ARC run is going."""
+    return ("tests" in p.parts or p.name.startswith("test_") or "upstream" in p.parts
+            or ".work" in p.parts or ".venv" in p.parts)
+
+
+def test_the_launchers_work_copy_is_not_scanned_but_our_arc_code_is():
+    assert _is_test(Path("arc/.work/paid/benchmarking/agent.py"))
+    assert _is_test(Path("arc/.work/paid/.venv/Lib/site-packages/virtualenv/create/creator.py"))
+    assert not _is_test(Path("arc/run_path.py"))
 
 
 def _mode(call: ast.Call, pos: int):

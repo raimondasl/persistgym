@@ -32,9 +32,10 @@ run already replaced (by its re-run or by an R7 replacement), and ``null`` when
   `META_FIELDS`); a folder whose ``meta.json`` is not an ``arc_path`` run is refused, so a
   pilot folder (blinded, PREREG §11) is never read;
 * ``costs.csv``: each run's row (billed and list cost, model calls, median seconds per call,
-  the block tag ``approved_block=2-arc-seed1;``), the phase-1b spend, and the ARC pilot rows'
-  ``latency_s`` only (D20's fallback yardstick and, for S1 and S2, R6's scaled one; latency is
-  a field §11 allows);
+  the block tag ``approved_block=2-arc-seed1;``), the phase-1b spend, and the path study's ARC
+  pilot rows' ``latency_s`` only (D20's fallback yardstick and, for S1 and S2, R6's scaled
+  one; latency is a field §11 allows). R14's G50T pilots (block ``10-r14-pilots``) are not
+  read;
 * the latest ``gates/g0-*/g0.json`` (each run's G0 forecast: published list cost × b(c));
 * ``draw/*/draw.json`` (the path games and D32's dropped game, which must be perm[3] of the
   beacon order; otherwise the script refuses).
@@ -123,8 +124,9 @@ remaining 24 runs = [Σ over games of the counted seed-1 runs' billed cost of S0
 actions)] (S1 and S2, both seeds), all × (1 + ρ). Billed cost: the run's ``costs.csv`` billed
 estimate; model calls: ``meta.json`` ``n_calls``; actions: the scorecard's. Remaining = the
 phase-1b cap (``common.costs.PHASE_CAPS``; a warning if it is not §10.3's $900) − the phase-1b
-spend to date in ``costs.csv`` (every ``arc_path`` row, re-runs included;
-``common.costs.spend_by_phase``). Fires if forecast > remaining. Also reported: the headroom
+spend to date in ``costs.csv`` (every phase-1b row, re-runs included: ``arc_path`` and, from
+amendment R14, ``arc_g50t``; ``common.costs.spend_by_phase``), so a recomputed reading moves
+with later phase-1b spend. Fires if forecast > remaining. Also reported: the headroom
 with D27's allowed raise of about $170, the cap the forecast needs (spend to date +
 forecast), and, **descriptive and not the pre-registered rule**,
 a measured-cost reading that prices each S1 and S2 run at S0's measured billed cost per run.
@@ -464,12 +466,31 @@ def attach_costs(entries: list[Entry], rows: list[dict]) -> None:
         e.costs_row = "match" if same else "mismatch"
 
 
+# Amendment R14's pilots (PREREG §17.14) play G50T under block `10-r14-pilots`, and only they
+# do: the launcher pins that block to `arc_pilot` (`common.approval.PINNED_BLOCKS`) and refuses
+# a G50T pilot under any other block (`arc.run_path.G50T_PILOT_BLOCK`). They are not the path
+# study's pilots, so the path study's readers leave them out by their block tag.
+R14_PILOT_BLOCK = "10-r14-pilots"
+
+
+def is_path_pilot_row(r: dict) -> bool:
+    """An `arc_pilot` costs.csv row of the path study's pilots (§11), not one of R14's."""
+    return (r["experiment"] == "arc_pilot"
+            and approval.spend_tag(R14_PILOT_BLOCK) not in (r.get("notes") or ""))
+
+
+def is_path_pilot_meta(meta: dict) -> bool:
+    """An `arc_pilot` run's meta.json of the path study's pilots, not one of R14's."""
+    return (meta.get("experiment") == "arc_pilot"
+            and meta.get("approved_block") != R14_PILOT_BLOCK)
+
+
 def pilot_latency(rows: list[dict]) -> dict[str, dict]:
     """D20's fallback yardstick: each config's ARC pilot median seconds per call
-    (`latency_s` only; PREREG §11 allows latency)."""
+    (`latency_s` only; PREREG §11 allows latency). R14's G50T pilots are not read."""
     out: dict[str, dict] = {}
     for r in rows:
-        if r["experiment"] != "arc_pilot":
+        if not is_path_pilot_row(r):
             continue
         c = r["cell_or_config"]
         if c in out:

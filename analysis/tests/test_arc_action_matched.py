@@ -22,6 +22,7 @@ from fractions import Fraction
 import pytest
 
 from analysis import arc_action_matched as am
+from analysis import checkpoint_c as cc
 from common import costs
 
 ARC_PATH = am.ARC_PATH
@@ -539,8 +540,9 @@ def test_prereg_r5_k_follows_its_pace_rule():
     """K is the largest multiple of 50 every config reaches inside 12 h at run 2's pace, with
     S1 and S2 slowed by their pilot median seconds per call relative to S0's (costs.csv)."""
     section = _r5_section()
-    latency = {r["cell_or_config"]: float(r["latency_s"])
-               for r in costs.read_rows() if r["experiment"] == "arc_pilot"}
+    path_pilots = [r for r in costs.read_rows() if cc.is_path_pilot_row(r)]  # not R14's
+    latency = {r["cell_or_config"]: float(r["latency_s"]) for r in path_pilots}
+    assert len(latency) == len(path_pilots), "one path-study pilot row per config"
     for c in ("S0", "S1", "S2", "S4"):
         assert f"{latency[c]:.1f} s" in section, c
     pace = {c: RUN2_SECONDS_PER_ACTION * latency[c] / latency["S0"] for c in ("S0", "S1", "S2")}

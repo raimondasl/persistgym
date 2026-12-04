@@ -2490,3 +2490,21 @@ approved_block: 10-r14-pilots | experiments: arc_pilot | max_usd: 13.41
 - **Results:** the results and the costs rows go in a later pull request.
 
 **Approval.** The researcher's merge of the pull request that adds this entry approves blocks `10-r14` ($349, phase 1b) and `10-r14-pilots` ($13.41, phase 0) and PLAN A16. It changes no cap. The pull request is $0.
+
+## 2026-12-04: R14's run 4 stalled on an unanswered request, stopped by hand and re-run once under D19
+**What happened.** Run `20261204T030905Z-S0-g50t-s2` (S0, seed 2, block `10-r14`) started at 03:09Z. By 05:21:20Z it had played 38 actions (39 harness steps) and cleared no level. Its next model request got no response. Windows logged network state changes at 05:23Z and 05:25Z (NetworkProfile event 4004). The process kept an open connection to Google with no traffic and stayed idle. Claude found it at 16:24Z, about 11 hours later.
+- **Why the run could not end by itself.** The Gemini adapter's client sets no request timeout, and the harness checks its 12 h clock only between actions (`base.py`, the main loop). The 12 h ran out at 15:09Z with the request still open.
+- **Why it went unseen.** Claude's watcher looked only for a finished run. From the re-run on, it also wakes Claude when no action lands for 20 minutes.
+
+**The ruling** (the researcher, 2026-12-04: "Yes, stop and re-run"). The run is stopped by one Ctrl-C and re-run once under D19.
+- **It is an error ending.** The re-run rule reads the agent's own ending (§0.3 line 1, §7.5). The agent never recorded one, so the run ends `UNKNOWN`, which D19 and R14 change 5 re-run once, right after it. The launcher's `_ending` and `analysis/r14.py` read it the same way.
+- **It is not a clock ending.** A clock ending is a recorded `TIME_BUDGET`, and the harness's clock check was never reached. Patch 0009's `TIME_BUDGET` relabel covers only a throttled response passed through at the deadline. This run had none (0 throttled responses, 0 deadline passthroughs), so D20 does not apply. For information, its calls' median was 234.6 s, against 213.7 s in S0's first counted run. At that pace 150 actions take about 8.5 h, inside the clock.
+- **The rules did not foresee this.** R14's text does not cover a request that stalls past the clock, or a stop by the operator, so this entry records the reading before the re-run. Two independent read-only checks of the code and of §0.3, §7.5 and §17.14 reached it. Each first tried the clock reading.
+- **The re-run** is `--rerun-of 20261204T030905Z-S0-g50t-s2` with seed 102 and S0's guard, $42.2. It uses the block's one reserve, so a later run that needs a re-run stops the block until the researcher decides. The stopped run is reported next to its re-run. The sensitivity reading counts it as is, as a no-clear at 38 actions.
+- **Not chosen:** counting the run as is. It would score 38 played actions like 150.
+
+**The stop.** One Ctrl-C at 16:45Z. The launcher accounted for the run at once: `meta.json` has `exit_reason` `UNKNOWN`, no `agent_exit_reason` and `interrupted` true. It placed no hold and released the lock. The run has no `scorecard.json`. Its costs row is $5.92 billed ($6.53 list) for 39 calls, all served on the standard tier. The unanswered request has no record. If Google billed it, the row undercounts by about one call (recent calls were $0.10 to $0.20 list), and no file here can show it.
+
+**Claude's run script** (outside the repository) captured the launcher's output, which made its own stop checks always pass. No run was affected: every run before this one ended normally, and the launcher's own refusals still applied. The script now runs the launcher on the console, and one Ctrl-C reaches it.
+
+No rule, profile, guard or registered reading changes.

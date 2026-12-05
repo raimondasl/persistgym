@@ -70,7 +70,8 @@ therefore always gives reading 5.
 
 **Status.** FINAL when no run is pending and every registered run is there, or the researcher
 closed the design (``--closed``: no more R14 runs will be made, for example after a failed gate
-or after the block stopped at a second re-run). Missing runs are then unknowns, as censored
+or after the block stopped at a re-run beyond those allowed: one under R14, two since
+amendment R15). Missing runs are then unknowns, as censored
 ones are. Otherwise the output is PROVISIONAL: the script refuses (exit 2) unless
 ``--allow-incomplete`` is passed, and then reports the readings still possible. Inconsistent
 folders are refused in any case.

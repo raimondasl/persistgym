@@ -5,6 +5,7 @@ throwaway git repository."""
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 import re
@@ -466,16 +467,48 @@ def test_an_error_is_re_run_once_right_after_it(world, capsys):
     assert f"rerun_of={second}" in row["notes"] and row["run_id"].endswith("-S1-g50t-s101")
 
 
-def test_a_second_re_run_stops_the_block(world, capsys):
+def test_r15_allows_two_re_runs_in_all():
+    assert rp.G50T_RERUNS == 2
+
+
+def test_a_second_re_run_is_allowed_and_a_third_stops_the_block(world, capsys):
+    """Amendment R15: two re-runs in all, each of another original and right after it. A
+    third run that needs a re-run stops the block until the researcher decides."""
     paths, h = world
     _done(paths, 2)
     _past(paths, _rid(3, "S1", 1), ending="API_ERROR")
     _past(paths, _rid(4, "S1", 101), rerun_of=_rid(3, "S1", 1))
     _past(paths, _rid(5, "S1", 2), ending="AGENT_ERROR")
-    _refusal(paths, h, capsys, g50t_args("S1", 102, "--rerun-of", _rid(5, "S1", 2)),
-             "the block's one reserve was used by .*a second re-run stops the block")
-    _refusal(paths, h, capsys, g50t_args("S0", 2), "a second re-run stops the block until the "
-                                                   "researcher decides")
+    # the second re-run: the next run in the order waits for it, and it may start
+    _refusal(paths, h, capsys, g50t_args("S0", 2), f"its D19 re-run comes next.*--rerun-of "
+                                                   f"{_rid(5, 'S1', 2)} --seed 102")
+    h.inner = lambda command, cwd: fake_g50t(cwd)
+    assert rp.main(g50t_args("S1", 102, "--rerun-of", _rid(5, "S1", 2)), paths=paths) == 0
+    (second,) = [p.name for p in (paths.results / "arc_g50t").iterdir()
+                 if p.name.endswith("-S1-g50t-s102")]
+    # the order goes on, and the next run (after the real-clock re-run above) errors
+    third = "20991231T000000Z-S0-g50t-s2"
+    _past(paths, third, ending="SCORECARD_CLOSED")
+    _refusal(paths, h, capsys, g50t_args("S0", 102, "--rerun-of", third),
+             f"the block's 2 re-runs in all \\(amendment R15\\) were used by "
+             f"{_rid(4, 'S1', 101)}, {second}. A further re-run stops the block")
+    _refusal(paths, h, capsys, g50t_args("S0", 3), "needs a re-run, but the block's 2 re-runs "
+                                                   "in all .*a further re-run stops the block "
+                                                   "until the researcher decides")
+
+
+def test_a_re_run_of_a_re_run_is_refused(world, capsys):
+    """The seed rule (`g50t_rules`) already refuses it, and `check_g50t_files` does too."""
+    paths, h = world
+    _done(paths, 2)
+    _past(paths, _rid(3, "S1", 1), ending="API_ERROR")
+    _past(paths, _rid(4, "S1", 101), ending="AGENT_ERROR", rerun_of=_rid(3, "S1", 1))
+    _refusal(paths, h, capsys, g50t_args("S1", 201, "--rerun-of", _rid(4, "S1", 101)),
+             "has seed s \\+ 100 and --rerun-of")
+    plan = dataclasses.replace(_plan(g50t_args("S1", 101, "--rerun-of", _rid(3, "S1", 1))),
+                                  rerun_of=_rid(4, "S1", 101))
+    with pytest.raises(rp.Refused, match="D19 never re-runs a re-run"):
+        rp.check_g50t_files(plan, paths)
 
 
 def test_a_re_run_that_errors_is_counted_as_is(world):

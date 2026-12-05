@@ -136,7 +136,8 @@ CLEAR_RE = re.compile(rf"cleared_hold: (?P<run_id>{_TOKEN})", re.ASCII)
 
 # Experiments that run under one block only, and blocks that fund only the experiments
 # listed for them. R14 (PREREG §17.14): G50T's level-1 runs are funded by block 10-r14 ($349
-# in phase 1b: the seven runs' guards and one reserve) and nothing else is, and its pilots
+# in phase 1b: the seven runs' guards and one reserve, in which amendment R15 allows two
+# re-runs) and nothing else is, and its pilots
 # (arc_pilot on G50T, phase 0) by block 10-r14-pilots, which funds nothing else (the launcher
 # checks the game: arc/run_path.py G50T_PILOT_BLOCK).
 BLOCK_OF_EXPERIMENT = {"arc_g50t": "10-r14"}

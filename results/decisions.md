@@ -2490,3 +2490,53 @@ approved_block: 10-r14-pilots | experiments: arc_pilot | max_usd: 13.41
 - **Results:** the results and the costs rows go in a later pull request.
 
 **Approval.** The researcher's merge of the pull request that adds this entry approves blocks `10-r14` ($349, phase 1b) and `10-r14-pilots` ($13.41, phase 0) and PLAN A16. It changes no cap. The pull request is $0.
+
+## 2026-12-04: R14's run 4 stalled on an unanswered request, stopped by hand and re-run once under D19
+**What happened.** Run `20261204T030905Z-S0-g50t-s2` (S0, seed 2, block `10-r14`) started at 03:09Z. By 05:21:20Z it had played 38 actions (39 harness steps) and cleared no level. Its next model request got no response. Windows logged network state changes at 05:23Z and 05:25Z (NetworkProfile event 4004). The process kept an open connection to Google with no traffic and stayed idle. Claude found it at 16:24Z, about 11 hours later.
+- **Why the run could not end by itself.** The Gemini adapter's client sets no request timeout, and the harness checks its 12 h clock only between actions (`base.py`, the main loop). The 12 h ran out at 15:09Z with the request still open.
+- **Why it went unseen.** Claude's watcher looked only for a finished run. From the re-run on, it also wakes Claude when no action lands for 20 minutes.
+
+**The ruling** (the researcher, 2026-12-04: "Yes, stop and re-run"). The run is stopped by one Ctrl-C and re-run once under D19.
+- **It is an error ending.** The re-run rule reads the agent's own ending (§0.3 line 1, §7.5). The agent never recorded one, so the run ends `UNKNOWN`, which D19 and R14 change 5 re-run once, right after it. The launcher's `_ending` and `analysis/r14.py` read it the same way.
+- **It is not a clock ending.** A clock ending is a recorded `TIME_BUDGET`, and the harness's clock check was never reached. Patch 0009's `TIME_BUDGET` relabel covers only a throttled response passed through at the deadline. This run had none (0 throttled responses, 0 deadline passthroughs), so D20 does not apply. For information, its calls' median was 234.6 s, against 213.7 s in S0's first counted run. At that pace 150 actions take about 8.5 h, inside the clock.
+- **The rules did not foresee this.** R14's text does not cover a request that stalls past the clock, or a stop by the operator, so this entry records the reading before the re-run. Two independent read-only checks of the code and of §0.3, §7.5 and §17.14 reached it. Each first tried the clock reading.
+- **The re-run** is `--rerun-of 20261204T030905Z-S0-g50t-s2` with seed 102 and S0's guard, $42.2. It uses the block's one reserve, so a later run that needs a re-run stops the block until the researcher decides. The stopped run is reported next to its re-run. The sensitivity reading counts it as is, as a no-clear at 38 actions.
+- **Not chosen:** counting the run as is. It would score 38 played actions like 150.
+
+**The stop.** One Ctrl-C at 16:45Z. The launcher accounted for the run at once: `meta.json` has `exit_reason` `UNKNOWN`, no `agent_exit_reason` and `interrupted` true. It placed no hold and released the lock. The run has no `scorecard.json`. Its costs row is $5.92 billed ($6.53 list) for 39 calls, all served on the standard tier. The unanswered request has no record. If Google billed it, the row undercounts by about one call (recent calls were $0.10 to $0.20 list), and no file here can show it.
+
+**Claude's run script** (outside the repository) captured the launcher's output, which made its own stop checks always pass. No run was affected: every run before this one ended normally, and the launcher's own refusals still applied. The script now runs the launcher on the console, and one Ctrl-C reaches it.
+
+No rule, profile, guard or registered reading changes.
+
+## 2026-12-05: R14's S0 seed 3 killed by a machine restart, and the researcher's choice of a second re-run (amendment R15)
+**What happened.** Run `20261205T021439Z-S0-g50t-s3` (S0, seed 3, block `10-r14`), R14's sixth run (sixth in R14's order with S4 included, while the entry of 2026-12-04 called S0 seed 2 "run 4", counting from S0 seed 1), was planned at 02:14:39Z (its run ID's time), and its scratch folder was made at 02:15:17Z. The PC restarted at about 06:39Z (the harness saved its last step at 06:38:05Z and last wrote its log at 06:38:06Z, and the system booted at 06:40:23Z). The restart killed the launcher and the harness after 74 model steps, which is 74 actions (the harness's counter reads 73, since it counts from 0), with level 1 not cleared.
+- **No accounting ran.** The run's folder has no `meta.json`, `results/costs.csv` has no row, and there is no `result.json` and no closed scorecard. The paid-run lock and the run's $42.2 spend reservation were left in the main checkout's git folder.
+- **The lock and the reservation were gone** from the main checkout's git folder on 2026-12-05, before the run was accounted for. Who removed them is not recorded. So `arc/account_killed.py` could not check them, and the run's start comes from its scratch folder's creation time.
+- **Its cost.** The harness files stayed in the run's scratch folder. The launcher's own accounting code, run on them without writing anything, gives $13.35 list and $11.49 billed for 77 calls (74 steps and 3 harness retries), its 74 steps all served on the standard tier, ending `UNKNOWN`. One more request was in flight at the restart and has no record. If Google billed it, it cost about $0.2 list.
+- **Why the block stopped.** The run ends `UNKNOWN`, an error ending, which D19 re-runs once. The block's one re-run (R14 change 5) was used by `20261204T164618Z-S0-g50t-s102`, the re-run of the stalled run of 2026-12-04 (entry above). So under R14 the block stopped until the researcher decided.
+- **A count in the entry of 2026-12-04.** That entry gives S0 seed 2 as "38 actions (39 harness steps)" and its sensitivity reading as "a no-clear at 38 actions". Its `meta.json` has `action_counter` 39, and in every R14 run the actions equal the steps. So it played 39 actions. That entry is left as written.
+
+**Spend so far** (billed estimates, from `results/costs.csv` in the checkout that ran R14, and for the killed run from `arc/account_killed.py --check`, since its row is written in step 2 below):
+- Pilots, block `10-r14-pilots`: $7.13 in 3 runs.
+- Block `10-r14`: $72.70 in the 6 runs before the killed run, $84.19 with it. R14 in all: $91.32.
+- The two runs left have guards of $42.2 (S0 seed 103) and $46.1 (S1 seed 3), $88.30 together. So the block can reach at most about $172.49, plus at most one action past a guard, inside its $349.
+
+**The options offered.**
+- **A, a second re-run.** A small pull request raises the launcher's re-run limit to two, with a dated amendment. Then S0 seed 103 re-runs the killed run, and S1 seed 3 follows. About $25 and $7 billed, with guards of $88.30. These are the offer's figures, and S1's $7 is its list cost: its earlier runs billed about $6.
+- **B, stop.** As offered: S0 seed 3 stays unknown, so by R14's censoring rule the reading is 5. That was wrong (The correction, below).
+
+**Known when deciding:** S4 cleared level 1 (the gate passed). S0 had no clear in 2 counted runs (seed 1, and seed 2's re-run). S1 cleared in both of its 2 runs, at actions 35 and 34. The killed run had not cleared, as the offer said, "by action 73", the harness counter's last value. It played 74 actions.
+
+**The decision** (the researcher, 2026-12-05: "A: second re-run"). Amendment R15 (`PREREG.md` §17.15) allows two re-runs in all in R14, and the pull request that adds it raises the launcher's limit (`G50T_RERUNS` in `arc/run_path.py`). It also adds `arc/account_killed.py`, which accounts for a run whose launcher was killed, with the launcher's own code, in place of a row added by hand. PLAN A16 gets a dated note, and block `10-r14` is unchanged.
+
+**The correction.** On 2026-12-05 the researcher was told that option B had been misdescribed. R14 counts an errored run that the researcher decides not to re-run as is (§17.14, Counted runs), and its censoring rule covers only guard stops. So under B the killed run counts as a no-clear at 74 actions, and the reading is 3: S0 0 of 3, S1 2 of 2 (test `analysis/tests/test_r14.py::test_two_re_runs_of_two_originals_amendment_r15`, and on the real files `analysis/r14.py --closed --final 20261205T021439Z-S0-g50t-s3` once step 2 is done and before step 4's re-run is accounted for). Under A the reading is 2 if S0 seed 103 clears level 1, 3 if not, and 5 only if its guard stops it before 150 actions without a clear. The researcher answered (2026-12-05): "Yes, keep A". So the choice of A was re-confirmed after the correction.
+
+**The steps, in order.**
+1. The researcher reviews and merges the pull request that adds R15.
+2. In the checkout that ran R14, after pulling `main`, the killed run is accounted for with `arc/account_killed.py`, first with `--check`, then with `--harness-ended` once no ARC run is still going, the harness's python process included. It writes the run's costs row, its `meta.json` (with `accounted_after_kill`) and the copy of its harness files in `results/raw/`. It reads the lock, the reservation and the hold record, and never writes, deletes or updates them or the last-run record. So the killed run's folder and costs row must stay in the checkout that runs the rest.
+3. The researcher checks that no ARC run is still going and that `results/costs.csv` has the run's row, then deletes the lock file and the run's spend reservation by hand, if they are still there.
+4. S0 seed 103, `--rerun-of 20261205T021439Z-S0-g50t-s3`, with S0's guard of $42.2.
+5. S1 seed 3, the seventh and last counted run, with S1's guard of $46.1.
+
+A third run that needs a re-run stops the block until the researcher decides. No reading, guard or registered rule changes other than the re-run allowance. Both S0 seed 3 runs are reported, and the sensitivity reading counts the killed run as is, a no-clear at 74 actions. `analysis/r14.py` lists its actions as empty, since it has no scorecard and its `meta.json` has no action counter. Its 74 actions are `outcome.n_steps` in that `meta.json`. This entry is $0.

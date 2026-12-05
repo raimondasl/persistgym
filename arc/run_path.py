@@ -28,9 +28,10 @@ It spends money only after every check below passes, in this order:
    guard and planned spend; their committed exit status is reduced to error or no error. A
    counted run without a readable scorecard.json counts as UNKNOWN (PREREG §0.3 line 2), so
    it is re-run as an error is. The seven counted runs go in the order S4, S0, S1, S1, S0, S0, S1
-   (`check_g50t_files`, run again under the lock), with one D19 re-run in all, right after
-   the run it replaces. An R7 replacement (`--r7-replaces`, amendment R7) is a counted S1 or
-   S2 run with seed 201 or 202 under R7's summary budget, replacing its unit's counted run,
+   (`check_g50t_files`, run again under the lock), with at most `G50T_RERUNS` D19 re-runs
+   in all (one under R14, two since amendment R15, PREREG §17.15), each right after the run
+   it replaces. An R7 replacement (`--r7-replaces`, amendment R7) is a counted S1 or S2 run
+   with seed 201 or 202 under R7's summary budget, replacing its unit's counted run,
    which ended AGENT_ERROR by the summarizer failure (its meta.json and harness log are
    read, `check_r7_files`); its own D19 re-run is `--rerun-of` it with seed 301 or 302. A
    counted run's `--rerun-of` names a run that no run has re-run or replaced yet, and a plain
@@ -190,7 +191,9 @@ G50T_PILOT_BLOCK = "10-r14-pilots"
 # The run order (R14): S4 first, as the check of the setup, then a balanced order of S0 and
 # S1. Seeds label each arm's replicates, 1 to 3; a D19 re-run of seed s has seed s + 100.
 G50T_ORDER = (("S4", 1), ("S0", 1), ("S1", 1), ("S1", 2), ("S0", 2), ("S0", 3), ("S1", 3))
-G50T_RERUNS = 1                         # the block's one reserve: one re-run in all
+# R14 change 5 held one reserve for one re-run in all. Amendment R15 (PREREG §17.15, the
+# researcher's decision of 2026-12-05) allows two in all, after a machine restart killed a run.
+G50T_RERUNS = 2                         # the block's re-runs in all (R15)
 # Endings D19 makes final: R14 re-runs an error ending once, and D20 decides a clock ending.
 FINAL_ENDINGS = frozenset({"GAME_WIN", "ACTION_BUDGET", "COST_CAP"})
 # R14's pilots: their committed exit status is reduced to error or no error (PREREG §11).
@@ -637,13 +640,14 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
     * A run that ended in an error (API_ERROR, AGENT_ERROR, SCORECARD_CLOSED or UNKNOWN, an
       unreadable scorecard included, `_ending`; a re-run that errors is counted as is) is
       re-run once (D19) before the next run starts,
-      right after it (PREREG §0.3 line 16). The block holds one reserve, for one re-run in all:
-      once it is used, a second run that needs one stops the block until the researcher
-      decides.
+      right after it (PREREG §0.3 line 16). The block allows `G50T_RERUNS` re-runs in all (one
+      under R14, two since amendment R15): once they are used, a further run that needs one
+      stops the block until the researcher decides.
     * A re-run (`--rerun-of T`) names the latest run, T, which ended in an error or on the
       clock (TIME_BUDGET: re-run only in a provider-latency incident, D20, which the operator
       checks), not GAME_WIN, ACTION_BUDGET or COST_CAP, which D19 makes final (a guard stop is
-      not re-run). No run has been re-run yet.
+      not re-run). T is not itself a re-run and has no re-run yet (D19 re-runs a run once),
+      and fewer than `G50T_RERUNS` runs have been re-run.
     * Every folder there holds its run's meta.json (a JSON object whose `run_id` is the
       folder's name), and every arc_g50t row of this checkout's costs.csv has its run's
       folder: a run the launcher could not account for, or a stray folder or row, stops the
@@ -687,9 +691,8 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
         if done != list(G50T_ORDER[:len(done)]):
             raise Refused(f"{folder} holds the runs {done}, which are not a start of R14's order "
                           f"({order}): stop and ask the researcher")
-        if len(done) >= len(G50T_ORDER):
-            raise Refused(f"R14's {len(G50T_ORDER)} runs are done ({folder}): no further paid "
-                          f"run is made without a new dated amendment")
+        # An errored latest run comes first, so an errored seventh run points to its re-run
+        # or to the stop rule, not to the end of the order.
         last = None if latest is None else ending[latest["run_id"]]
         if latest is not None and not latest.get("rerun_of") and last not in (
                 FINAL_ENDINGS | {"TIME_BUDGET"}):
@@ -699,9 +702,12 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
                               f"{latest['run_id']} --seed "
                               f"{((latest.get('seeds') or {}).get('replicate_seed') or 0) + 100})")
             raise Refused(f"the latest run, {latest['run_id']}, ended {last} and "
-                          f"needs a re-run, but the block's one reserve was used by "
-                          f"{', '.join(reruns)}: a second re-run stops the block until the "
-                          f"researcher decides (amendment R14)")
+                          f"needs a re-run, but {_reruns_used(reruns)}: a further re-run "
+                          f"stops the block until the researcher decides (amendments R14 "
+                          f"and R15)")
+        if len(done) >= len(G50T_ORDER):
+            raise Refused(f"R14's {len(G50T_ORDER)} runs are done ({folder}): no further paid "
+                          f"run is made without a new dated amendment")
         wanted = G50T_ORDER[len(done)]
         if (label, plan.seed) != wanted:
             raise Refused(f"the next run in R14's order ({order}) is {wanted[0]} seed "
@@ -710,10 +716,13 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
     target = next((m for m in runs if m["run_id"] == plan.rerun_of), None)
     if target is None:
         raise Refused(f"--rerun-of {plan.rerun_of}: no meta.json of that run in {folder}")
-    if reruns:
-        raise Refused(f"--rerun-of {plan.rerun_of}: the block's one reserve was used by "
-                      f"{', '.join(reruns)}; a second re-run stops the block until the "
-                      f"researcher decides (amendment R14)")
+    if target.get("rerun_of"):
+        raise Refused(f"--rerun-of {plan.rerun_of}: it is itself the D19 re-run of "
+                      f"{target['rerun_of']}, and D19 never re-runs a re-run")
+    taken = [m["run_id"] for m in runs if m.get("rerun_of") == plan.rerun_of]
+    if taken:
+        raise Refused(f"--rerun-of {plan.rerun_of}: it was re-run already by "
+                      f"{', '.join(taken)}, and D19 re-runs a run once")
     if latest is not target:
         raise Refused(f"--rerun-of {plan.rerun_of}: a D19 re-run starts right after the run it "
                       f"replaces (PREREG §0.3 line 16), and the latest run is "
@@ -724,6 +733,16 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
     if ending[target["run_id"]] in FINAL_ENDINGS:
         raise Refused(f"--rerun-of {plan.rerun_of}: it ended {ending[target['run_id']]}, which "
                       f"D19 makes final (a guard stop is not re-run; amendment R14)")
+    # Last, so that a re-run the rules above refuse anyway is not told the block stopped.
+    if len(reruns) >= G50T_RERUNS:
+        raise Refused(f"--rerun-of {plan.rerun_of}: {_reruns_used(reruns)}. A further re-run "
+                      f"stops the block until the researcher decides (amendments R14 and R15)")
+
+
+def _reruns_used(reruns: Sequence[str]) -> str:
+    """The refusal's words for R14's re-runs, all used."""
+    return (f"the block's {G50T_RERUNS} re-runs in all (amendment R15) were used by "
+            f"{', '.join(reruns)}")
 
 
 def shown_ending(plan: Plan, reason: str | None) -> str | None:
@@ -1430,7 +1449,13 @@ def costs_row(plan: Plan, acct: Accounting, *, git: dict) -> dict[str, Any]:
 def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval.PaidApproval,
                *, out_dir: Path, raw_dir: Path, started: str, row: dict | None,
                record: Mapping[str, Any], hold_placed: bool = False,
-               git: dict | None = None) -> Path:
+               git: dict | None = None, finished: str | None = None,
+               added: Mapping[str, Any] | None = None, repo: Path | None = None) -> Path:
+    """The run's meta.json (common.runmeta). `finished` (default: now) and `added` (more
+    fields) are for arc/account_killed.py, which accounts for a run whose launcher was killed:
+    its finished time is the run's last recorded activity, and it says how it was accounted
+    for. `repo` (default: this checkout) is the checkout the raw paths are given relative to,
+    so the tool run from one checkout for a run of another still writes them relative."""
     if plan.acceptance:
         config: Any = {lb: plan.profiles[lb]["config"] for lb in plan.labels}
     else:
@@ -1444,7 +1469,7 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
     extra: dict[str, Any] = {}
     if plan.blinded:
         extra["blinding"] = {"rule": WITHHELD_NOTE,
-                             "raw_outcome_path": _rel(raw_dir)}
+                             "raw_outcome_path": _rel(raw_dir, repo)}
     else:
         extra["outcome"] = acct.outcome
     return runmeta.write_meta(
@@ -1454,14 +1479,15 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
         reasoning_context_echoed=None, template_id=plan.game,
         repeat_index=plan.seed, seeds={"replicate_seed": plan.seed,
                                        "note": "labels the replicate; not sent to the model"},
-        started_utc=started, finished_utc=runmeta.utc_now(), exit_reason=exit_reason,
+        started_utc=started, finished_utc=finished or runmeta.utc_now(),
+        exit_reason=exit_reason,
         agent_exit_reason=agent_exit, tokens=tokens,
         cost_usd={"list": round(acct.cost_list, 6), "billed_est": round(acct.cost_billed, 6),
                   "basis": "billed estimate primary (D23); list = ARC's no-cache accounting",
                   "price_source": pricing.PRICE_SOURCE_URL,
                   "price_source_date": pricing.PRICE_SOURCE_DATE,
                   "costs_csv_row_appended": row is not None},
-        raw_transcript_path=_rel(raw_dir),
+        raw_transcript_path=_rel(raw_dir, repo),
         config_freeze={"labels": list(plan.labels),
                        "sha256": {lb: plan.profiles[lb]["sha256"] for lb in plan.labels},
                        "patch_series_sha256": harness.series_sha256,
@@ -1471,7 +1497,8 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
         latency=acct.latency, n_calls=acct.n_calls, n_http_requests=acct.n_http_requests,
         approved_block=plan.approved_block, planned_usd=plan.planned_usd, phase=granted.phase,
         cost_cap_usd=plan.cost_cap_usd, hold_placed=hold_placed, rerun_of=plan.rerun_of,
-        r7_replaces=plan.r7_replaces, paid=True, git=git, **acct.detail, **extra)
+        r7_replaces=plan.r7_replaces, paid=True, git=git, **acct.detail, **extra,
+        **(added or {}))
 
 
 def redact_keys(path: Path, values: Sequence[str]) -> bool:
@@ -1488,9 +1515,10 @@ def redact_keys(path: Path, values: Sequence[str]) -> bool:
     return bool(found)
 
 
-def _rel(path: Path) -> str:
+def _rel(path: Path, root: Path | None = None) -> str:
+    """`path` relative to `root` (default: this checkout), or as given if it is outside."""
     try:
-        return path.resolve().relative_to(runmeta.REPO_ROOT).as_posix()
+        return path.resolve().relative_to((root or runmeta.REPO_ROOT).resolve()).as_posix()
     except ValueError:
         return path.as_posix()
 

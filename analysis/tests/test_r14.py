@@ -396,6 +396,37 @@ def test_refuses_extra_runs_and_broken_links(fx, tmp_path):
         third.compute()
 
 
+def test_two_re_runs_of_two_originals_amendment_r15(fx):
+    """R15 (§17.15): two re-runs in all, each of another original. The run killed without an
+    ending, a scorecard or an action counter (as accounted for by arc/account_killed.py, with
+    only `n_steps` in its outcome) is replaced by its re-run, and the sensitivity reading puts
+    it back as a no-clear."""
+    fx.run("S4", cleared_at=30)
+    fx.run("S0")
+    fx.run("S1", cleared_at=35)
+    fx.run("S1", cleared_at=34)
+    stalled = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, actions=38,
+                     scorecard=False)
+    fx.run("S0", rerun_of=stalled)
+    killed = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, scorecard=False,
+                    outcome={"n_steps": 74, "action_counter": None, "truncation": None})
+    before = fx.compute(closed=True)
+    assert before["status"] == r14.PROVISIONAL
+    assert any(killed in x for x in before["provisional_reasons"])
+    # Option B, no re-run: R14 counts an errored run the researcher decides not to re-run as
+    # is (§17.14, Counted runs), a no-clear, so the reading is 3, not 5.
+    b = fx.compute(closed=True, final_runs={killed})
+    assert b["status"] == r14.FINAL and b["reading"]["number"] == 3
+    fx.run("S0", rerun_of=killed)
+    fx.run("S1")
+    s = fx.compute()
+    assert s["status"] == r14.FINAL and s["reading"]["number"] == 3
+    rows = {r["run_id"]: r for r in s["runs"]}
+    assert rows[killed]["counted"] is False and rows[stalled]["counted"] is False
+    assert rows[killed]["actions"] is None          # no scorecard and no action counter
+    assert s["sensitivity"]["reading"]["number"] == 3
+
+
 def test_level_stop_disagreeing_with_the_scorecard_is_flagged(fx):
     rid = fx.run("S4", outcome={"action_counter": 150, "truncation": {"level_stop_fired": True}})
     row = fx.compute()["runs"][0]
@@ -453,7 +484,9 @@ def test_no_run_yet(fx):
 
 def _section() -> str:
     text = (REPO / "PREREG.md").read_text(encoding="utf-8")
-    return text[text.index("### 17.14 Amendment R14"):]
+    start = text.index("### 17.14 Amendment R14")
+    end = text.find("\n### 17.15 ", start)          # amendment R15 follows it
+    return text[start:end if end >= 0 else len(text)]
 
 
 def test_prereg_numbers_match_the_forecast():

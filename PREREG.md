@@ -1207,7 +1207,7 @@ All 39 items were decided by the researcher on 2026-10-01. The text above carrie
 | D39 | §4.3, §4.4 | Controls and validity | Accepted, with D2's partial-memory heuristics added to the per-cell baselines. As implemented (PR #25, generator 0.3.0): the withheld control replaces each fact and clue binding with an equal-length binding for a stand-in entity whose values are never an option, clue or distractor value; the rule sentence, which names no entity, is kept verbatim [Amended 2026-10-02, see §17.3] |
 
 ## 17. Amendment log
-Amendments made: R1 (2026-10-02, §17.1), R2 (2026-10-02, §17.2), R3 (2026-10-02, §17.3), R4 (2026-10-03, §17.4), R5 (2026-10-07, §17.5), R6 (2026-10-09, §17.6), R7 (2026-10-10, §17.7), R8 (2026-10-18, §17.8), R9 (2026-10-24, §17.9), R10 (2026-11-01, §17.10), R11 (2026-11-02, §17.11), R12 (2026-11-11, §17.12), R13 (dated 2026-11-15, in effect only from the merge of PR #98, before any R13 run, §17.13) and R14 (dated 2026-11-29, in effect only from the merge of the pull request that adds it, before any R14 run, §17.14), at the end of this file. Under R6, phase 2 is not run, so A-SC is void, and the failure labels are not made, so A-judge is void. A-cfg was not triggered. Pre-declared amendments, each merged by PR before the event it guards:
+Amendments made: R1 (2026-10-02, §17.1), R2 (2026-10-02, §17.2), R3 (2026-10-02, §17.3), R4 (2026-10-03, §17.4), R5 (2026-10-07, §17.5), R6 (2026-10-09, §17.6), R7 (2026-10-10, §17.7), R8 (2026-10-18, §17.8), R9 (2026-10-24, §17.9), R10 (2026-11-01, §17.10), R11 (2026-11-02, §17.11), R12 (2026-11-11, §17.12), R13 (dated 2026-11-15, in effect only from the merge of PR #98, before any R13 run, §17.13), R14 (dated 2026-11-29, in effect only from the merge of the pull request that adds it, before any R14 run, §17.14) and R15 (dated 2026-12-05, in effect only from the merge of the pull request that adds it, after R14's sixth counted run, §17.15), at the end of this file. Under R6, phase 2 is not run, so A-SC is void, and the failure labels are not made, so A-judge is void. A-cfg was not triggered. Pre-declared amendments, each merged by PR before the event it guards:
 - **A-cfg:** only if the block-1 pilot forces an ARC config change after the freeze record (§7.1) is filled; merged before the first block-2 run. It writes the new values into the §7.1 tables themselves and is merged together with the regenerated `arc/config_freeze.json`: the ARC launcher reads §7.1, so a table added only to this log would make every paid ARC run refuse (PR #23).
 - **A-SC:** the StateCarry code commit and config hash, before any G3 evaluation run and again before any held-out run (§8). [Amended 2026-10-09, see §17.6]
 - **A-judge:** the LLM-judge model and prompt, before failure labelling (§9.7). [Amended 2026-10-09, see §17.6]
@@ -2385,5 +2385,55 @@ The guards are rounded to $0.1 as the launcher sets them. The block and pilot to
 - **The pilots** are `arc_pilot` runs on `g50t-5849a774` under S0, S1 or S4, with `--max-actions 15` and the level-1 stop, under block `10-r14-pilots` only, and never a re-run. Their arm's pilot guard (S0 $4.48, S1 $4.89, S4 $4.04, list) is both the harness cost guard and the planned spend, which must equal it. Their committed exit status is `NO_ERROR_BLINDED` (`GAME_WIN`, `ACTION_BUDGET` or `COST_CAP`) or `ERROR_BLINDED` (every other ending, the clock included).
 - **Left to the operator:** the S4 gate (change 4), the pilots' order and number, and the rule that a pilot which errors or costs too much stops the design (change 6).
 - **The offline stub smoke** (`arc/run_path_offline.py`, change 7), run on 2026-11-30. The 17-action solution was first replayed on the local engine, where level 1 was cleared at the 17th action and not before. Then S4, S0 and S1, each planned by the launcher as a counted `arc_g50t` run, stopped at action 17 with level 1 cleared and the stop recorded in `result.json` and `meta.json`. Every request asked for the standard tier at high thinking. The S0 pilot stopped at 15 actions with no level cleared and a blinded `meta.json`. With the stub's short replies, every S0 action request from the third on held one step of 88,085 characters (the first precondition of change 8). The smoke now checks this itself (`s0_window`: one `user_input` item within S0's 175,000 characters, its sizes printed on the PASS line). That check was added after the run, and the figure is its output on that run's recorded request bodies. The full smoke has not been re-run with it. Tests: `arc/test_run_path_g50t.py`, `arc/test_run_path_inner.py` and `common/tests/test_approval.py`.
+
+After these runs no further paid run is made without a new dated amendment.
+
+### 17.15 Amendment R15 (2026-12-05): a second re-run in R14, after a machine restart
+**Status.** Proposed by Claude after the researcher's decision of 2026-12-05. Offered a second re-run (option A) or a stop (option B), the researcher answered: "A: second re-run". R15 takes effect when the researcher merges the pull request that adds it. That merge adopts the change below and the code that enforces it. The version line and the "Frozen" status line are unchanged. R15 adds no spending approval and changes no block or cap.
+
+**What happened.**
+- R14's sixth counted run, `20261205T021439Z-S0-g50t-s3` (S0, seed 3, block `10-r14`), started at 02:14:39Z on 2026-12-05.
+- The PC restarted at about 06:39Z. The harness saved its last step at 06:38:05Z and last wrote its log at 06:38:06Z. The system booted at 06:40:23Z.
+- The restart killed the launcher and the harness after 74 model steps, which is 73 actions. Level 1 was not cleared by then.
+- No accounting ran. The run's folder had no `meta.json`, `results/costs.csv` had no row, and there was no `result.json` and no closed scorecard. The paid-run lock and the run's spend reservation were left behind.
+- The harness files stayed in the run's scratch folder. Read with the launcher's own accounting code, they give $13.35 list and $11.49 billed for 77 calls (74 steps and 3 harness retries), all served on the standard tier. The run ends `UNKNOWN`, an error ending. One more request was in flight at the restart and has no record anywhere. If it was billed, it cost about $0.2 list.
+- This was the block's second run to need a re-run. The first was `20261204T030905Z-S0-g50t-s2`, whose request got no reply (`results/decisions.md`, 2026-12-04). Its re-run, seed 102, used the block's one re-run (R14 change 5). So under R14 the block stopped until the researcher decided.
+
+**Known when the researcher decided.** These outcomes had been seen, so a reader can judge the decision:
+- S4's check run cleared level 1. The S4 gate passed.
+- S0: seed 1 used its 150 actions without a clear, and so did seed 2's re-run (seed 102). S0 had 0 clears in 2 counted runs.
+- S1: seeds 1 and 2 both cleared level 1, at actions 35 and 34. S1 had 2 clears in 2.
+- The killed S0 seed 3 run had not cleared level 1 by action 73.
+- So under option B, S0 seed 3 stays unknown and the reading is 5 by the censoring rule. Under option A, with S1 at 2 of 2, the reading is 3 if S0's re-run plays its 150 actions without a clear, and 2 if it clears level 1.
+
+**What it changes.**
+1. **Two re-runs in all.** R14's block allows two re-runs in all, not one (R14 change 5). The other rules of change 5 stay: an error ending is re-run once, right after the run it replaces, with seed + 100. A re-run is never re-run, and a re-run that errors is counted as is. `GAME_WIN`, `ACTION_BUDGET` and `COST_CAP` are final, and D20 decides a clock ending.
+2. **The next runs.** The killed run is re-run as `--rerun-of 20261205T021439Z-S0-g50t-s3` with seed 103, right after it. Then comes the seventh run, S1 seed 3, as R14's order says.
+3. **A third re-run.** A third run that needs a re-run stops the block until the researcher decides.
+4. **A run killed before its accounting** is accounted with `arc/account_killed.py`, from its harness files and with the launcher's own code. Its `meta.json` says so (`accounted_after_kill`), and so does its costs row. The killed run is accounted this way, in the checkout that ran it, before its re-run starts.
+
+**Why.** The restart came from outside the model, the API and the arms. Its result is an error ending, which D19's re-run exists for. Without a re-run, S0 seed 3 stays unknown, and the censoring rule makes the reading 5. The block has room for the re-run (Budget).
+
+**Not chosen.** Option B: stop the block with S0 seed 3 unknown. By the censoring rule the reading would then be 5.
+
+**Budget.** No change. Block `10-r14` stays $349 in phase 1b. Spend so far, billed estimates from `results/costs.csv` in the checkout that ran R14:
+- The pilots (block `10-r14-pilots`): $7.13 in 3 runs.
+- Block `10-r14`: $72.70 in the 6 runs before the killed run, and $84.19 with it.
+- R14 in all: $91.32.
+- The two runs left have guards of $42.2 (S0 seed 103) and $46.1 (S1 seed 3), $88.30 together. So the block can reach at most about $172.49, plus at most one action past a guard, well inside $349. Judged by each arm's earlier runs, they may cost about $25 and $7 billed.
+
+**What it does not change.** The readings and their order, the censoring rule, the S4 gate, the order of the seven runs, the guards, D19 for each run, D20, the hold, pilot blinding (§11), the deadline of 2026-12-31, and the rule that R14's runs are never pooled with other runs.
+
+**What it does not show.**
+- The decision came after the outcomes above were seen. The second re-run should be weighed with that in mind.
+- Both S0 seed 3 runs are reported. The re-run is the counted run. As R14 says, the sensitivity reading puts each original run in place of its re-run, so there the killed run counts as is, a no-clear at 73 actions.
+- The killed run's costs row and `meta.json` cannot include the request in flight at the restart.
+- The killed run's start and finish times are close, not exact: its start is the lock's time or, without a lock, the time in its run ID, and its finish is the last write in its scratch folder.
+- Everything R14 lists under "What it does not show" still holds.
+
+**As implemented** (the pull request that adds this amendment).
+- `arc/run_path.py`: `G50T_RERUNS` is 2. `check_g50t_files` allows a re-run while fewer than two runs have been re-run, refuses a re-run of a re-run or of a run that was already re-run, and stops the block when a third run needs a re-run. Tests: `arc/test_run_path_g50t.py`.
+- `arc/account_killed.py` (`uv run python -m arc.account_killed`): the run's ID, its scratch folder, the commit and dirty flag it started from, a short cause, and its own launcher arguments after `--`. It builds the plan with `make_plan`, copies the harness files with `collect_outputs`, prices them with `account_game`, and writes the costs row (`costs_row`) and `meta.json` (`write_meta`, with the freeze record's commit, tree and series). It refuses, writing nothing, when the run already has `meta.json` or a costs row, the scratch folder has no harness steps or is not the run's, the lock names another run or its process may still run, the run would need a hold, or R14's order would not have let the run start. It only reads the lock, the reservation, the last-run record and the hold record, and it says what the operator deletes by hand. `--check` writes nothing. Tests: `arc/test_account_killed.py`, on fake harness files. Its `--check` on the killed run's scratch folder, on 2026-12-05, gave the cost above ($13.348340 list, $11.486103 billed, 77 calls, `UNKNOWN`).
+- `analysis/r14.py` needed no change. It already allows several re-runs, each of a different original run.
 
 After these runs no further paid run is made without a new dated amendment.

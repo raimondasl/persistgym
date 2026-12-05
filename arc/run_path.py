@@ -1453,9 +1453,9 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
                added: Mapping[str, Any] | None = None, repo: Path | None = None) -> Path:
     """The run's meta.json (common.runmeta). `finished` (default: now) and `added` (more
     fields) are for arc/account_killed.py, which accounts for a run whose launcher was killed:
-    its finished time is the run's last recorded activity, and it says how it was accounted.
-    `repo` (default: this checkout) is the checkout the raw paths are given relative to, so
-    the tool run from one checkout for a run of another still writes them relative."""
+    its finished time is the run's last recorded activity, and it says how it was accounted
+    for. `repo` (default: this checkout) is the checkout the raw paths are given relative to,
+    so the tool run from one checkout for a run of another still writes them relative."""
     if plan.acceptance:
         config: Any = {lb: plan.profiles[lb]["config"] for lb in plan.labels}
     else:

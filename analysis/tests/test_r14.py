@@ -398,8 +398,9 @@ def test_refuses_extra_runs_and_broken_links(fx, tmp_path):
 
 def test_two_re_runs_of_two_originals_amendment_r15(fx):
     """R15 (§17.15): two re-runs in all, each of another original. The run killed without an
-    ending or a scorecard (as accounted by arc/account_killed.py) is replaced by its re-run,
-    and the sensitivity reading puts it back as a no-clear."""
+    ending, a scorecard or an action counter (as accounted for by arc/account_killed.py, with
+    only `n_steps` in its outcome) is replaced by its re-run, and the sensitivity reading puts
+    it back as a no-clear."""
     fx.run("S4", cleared_at=30)
     fx.run("S0")
     fx.run("S1", cleared_at=35)
@@ -407,8 +408,8 @@ def test_two_re_runs_of_two_originals_amendment_r15(fx):
     stalled = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, actions=38,
                      scorecard=False)
     fx.run("S0", rerun_of=stalled)
-    killed = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, actions=74,
-                    scorecard=False)
+    killed = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, scorecard=False,
+                    outcome={"n_steps": 74, "action_counter": None, "truncation": None})
     before = fx.compute(closed=True)
     assert before["status"] == r14.PROVISIONAL
     assert any(killed in x for x in before["provisional_reasons"])
@@ -422,6 +423,7 @@ def test_two_re_runs_of_two_originals_amendment_r15(fx):
     assert s["status"] == r14.FINAL and s["reading"]["number"] == 3
     rows = {r["run_id"]: r for r in s["runs"]}
     assert rows[killed]["counted"] is False and rows[stalled]["counted"] is False
+    assert rows[killed]["actions"] is None          # no scorecard and no action counter
     assert s["sensitivity"]["reading"]["number"] == 3
 
 

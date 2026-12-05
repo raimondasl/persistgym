@@ -26,7 +26,7 @@ launcher's own code, so that no number is typed by hand:
   is prepared. The phase is the experiment's budget phase, as the paid guard reads it, and the
   block must have its approval line in results/decisions.md. `finished_utc` is the run's last
   recorded activity (the newest modification time among the scratch folder's files), and
-  `accounted_after_kill` says how the run was accounted, and that a request in flight at the
+  `accounted_after_kill` says how the run was accounted for, and that a request in flight at the
   kill may be missing from the usage. `exit_reason` is what `account_game` reads (UNKNOWN for
   a run killed mid-play).
 
@@ -40,12 +40,16 @@ run ID. The last two are taken before the paid checks, so a little before the ha
 started. `accounted_after_kill.started_utc_from` says which it was. A start earlier than the
 run ID's time is refused.
 
-It refuses (exit 2, nothing written) when: the run folder already has meta.json; costs.csv
-already has a row of this run; the scratch folder has no single harness run with step files,
-or its config is not the frozen profile's, or its game is not the plan's, or a file in it is
-older than the run's start; the start is earlier than the run ID's time; the paid-run lock
-still names this run and its process may still be running, or the lock names a different
-run, or it is a lock the launcher kept; the hold record names this run; the run's spend
+Run it only once no ARC run is still going, the harness's python process included: killing
+the launcher (or `uv run`) alone can leave that process running. It refuses (exit 2, nothing
+written) when: the run folder already has meta.json; costs.csv already has a row of this run;
+the scratch folder has no single harness run with step files, or its config is not the
+frozen profile's, or its game is not the plan's, or a file in it is older than the run's
+start; a file in the scratch folder was written less than 15 minutes ago, unless
+`--harness-ended` says the operator checked that the harness has ended; the start is earlier
+than the run ID's time; the paid-run lock still names this run and its process may still be
+running, or the lock names a different run, or it is a lock the launcher kept (the lock's
+check covers the launcher's process only); the hold record names this run; the run's spend
 reservation disagrees with the arguments; the run would need a hold (it ended COST_CAP or its
 list cost passed its harness guard: stop and ask the researcher); for arc_g50t, the run folder
 that the launcher makes before a run is missing, or R14's order (`run_path.check_g50t_files`,
@@ -57,7 +61,7 @@ folder and costs row must stay in the checkout that runs the rest. At the end it
 wrote and the operator's remaining steps: check that no run is still going, then delete the
 lock file and the run's spend reservation by hand.
 
-`--check` does every check and prints the costs row it would write, and writes nothing.
+`--check` does every check, prints the costs row it would write, and writes nothing.
 Exit codes: 0 done (or checked), 1 failed while writing (it says what was written), 2 refused.
 """
 
@@ -90,6 +94,7 @@ from common import approval, costs, hold, paidlock, runmeta
 
 TOOL = "arc/account_killed.py"
 START_SLACK_S = 2.0          # a scratch file may not be older than the run's start
+QUIET_S = 15 * 60            # a scratch file newer than this: the harness may still be running
 IN_FLIGHT = ("a model request in flight when the run was killed has no record in the harness "
              "files, so if the provider billed it, the usage and cost here leave it out")
 
@@ -108,9 +113,9 @@ class _NoKeysNeeded(dict):
 
 def parse_args(argv: Sequence[str]) -> tuple[argparse.Namespace, argparse.Namespace]:
     argv = list(argv)
-    if "--" not in argv:
+    if "--" not in argv and not {"-h", "--help"} & set(argv):
         raise Refused("give the run's own arc.run_path arguments after `--`")
-    cut = argv.index("--")
+    cut = argv.index("--") if "--" in argv else len(argv)
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--run-id", required=True, help="the killed run's run_id")
     p.add_argument("--scratch", required=True, type=Path,
@@ -122,6 +127,10 @@ def parse_args(argv: Sequence[str]) -> tuple[argparse.Namespace, argparse.Namesp
     p.add_argument("--started-utc", help="the run's start (default: the scratch folder's "
                                          "creation time if plausible, else the lock's if it "
                                          "names this run, else the run ID's time)")
+    p.add_argument("--harness-ended", action="store_true",
+                   help="the operator checked that no ARC run is still going, the harness's "
+                        "python process included (needed while a scratch file is less than "
+                        f"{QUIET_S // 60} minutes old)")
     p.add_argument("--check", action="store_true", help="check and print; write nothing")
     p.add_argument("--repo", type=Path, default=runmeta.REPO_ROOT,
                    help="the checkout the run was started from (default: this one)")
@@ -327,7 +336,13 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
                       f"of ${plan.cost_cap_usd:.2f}, or it ended COST_CAP: it needs a hold. "
                       f"Stop and ask the researcher")
 
-    accounted = _iso(now or datetime.now(UTC))
+    now = now or datetime.now(UTC)
+    if now - finished < timedelta(seconds=QUIET_S) and not opts.harness_ended:
+        raise Refused(f"a file in {scratch} was written at {_iso(finished)}, less than "
+                      f"{QUIET_S // 60} minutes ago, so the harness may still be running. Check "
+                      f"that no ARC run is still going, the harness's python process included, "
+                      f"then give --harness-ended")
+    accounted = _iso(now)
     row = rp.costs_row(plan, acct, git=git)
     row["notes"] = (f"{row['notes']}; accounted after a kill by {TOOL} on {accounted[:10]} "
                     f"({cause}); a request in flight at the kill may be missing")
@@ -349,7 +364,7 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
                                   "files (the run's last recorded activity)"),
             "git_state_from": "the command line (--git-commit, --git-dirty)",
             "prereg_version_from": "PREREG.md at the run's commit",
-            "sdk_versions_from": "this environment's, when the run was accounted",
+            "sdk_versions_from": "this environment's, when the run was accounted for",
             "costs_row_timestamp": "the time of the accounting",
         },
     }
@@ -537,6 +552,9 @@ def main(argv: Sequence[str] | None = None, *, now: datetime | None = None) -> i
         return 2
     print(summary(a))
     if opts.check:
+        print("The costs row it would write:\n" + json.dumps(a.row, indent=2))
+        print("Before writing, check that no ARC run is still going, the harness's python "
+              "process included.")
         print("--check: nothing written")
         return 0
     done: list[str] = []

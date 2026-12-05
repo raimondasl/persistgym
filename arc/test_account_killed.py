@@ -8,12 +8,14 @@ import dataclasses
 import json
 import os
 import re
-from datetime import UTC, datetime
+import shutil
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
 from arc import account_killed as ak
+from arc import pricing
 from arc import run_path as rp
 from arc.test_run_path import (  # noqa: F401 - isolated_env is an autouse fixture
     BILLED,
@@ -25,7 +27,7 @@ from arc.test_run_path import (  # noqa: F401 - isolated_env is an autouse fixtu
 )
 from arc.test_run_path_g50t import _g50t_world, _past, _rid, fake_g50t, g50t_args
 from common import costs, hold, paidlock
-from common.tests.gitrepo import git_out
+from common.tests.gitrepo import git_in, git_out, write_decisions
 
 RUN = "20261201T000000Z-S0-g50t-s3"           # the killed run: S0 seed 3, R14's sixth
 START = datetime(2026, 12, 1, tzinfo=UTC)
@@ -187,8 +189,40 @@ def test_the_raw_path_is_relative_to_the_runs_checkout(world):
 def test_check_writes_nothing(world, capsys):
     paths, _h, scratch = world
     assert ak.main(_argv(paths, scratch, "--check")) == 0
-    assert "nothing written" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "nothing written" in out and "no ARC run is still going" in out
+    assert f'"run_id": "{RUN}"' in out and '"input_tokens"' in out   # the full costs row
     assert _nothing_written(paths)
+
+
+def test_help_needs_no_launcher_arguments(capsys):
+    with pytest.raises(SystemExit) as e:
+        ak.main(["--help"])
+    assert e.value.code == 0 and "--harness-ended" in capsys.readouterr().out
+
+
+def test_a_scratch_file_written_recently_needs_harness_ended(world, capsys):
+    """The harness may outlive its launcher, so a scratch file less than 15 minutes old is
+    refused unless the operator says the harness has ended."""
+    paths, _h, scratch = world
+    soon = LAST + timedelta(minutes=5)
+    capsys.readouterr()
+    assert ak.main(_argv(paths, scratch), now=soon) == 2
+    assert "the harness may still be running" in capsys.readouterr().err
+    assert _nothing_written(paths)
+    assert ak.main(_argv(paths, scratch, "--harness-ended"), now=soon) == 0
+    assert len(_rows(paths)) == 1
+
+
+def test_the_real_creation_time_is_utc(tmp_path):
+    folder = tmp_path / "arcrun-born"
+    folder.mkdir()
+    born = ak._birth_time(folder)
+    if getattr(folder.stat(), "st_birthtime", None) is None:   # no creation time recorded
+        assert born is None
+        return
+    assert born is not None and born.utcoffset() == timedelta(0)
+    assert abs(datetime.now(UTC) - born) < timedelta(minutes=5)
 
 
 def test_after_the_accounting_the_launcher_asks_for_the_second_re_run(world, capsys):
@@ -336,6 +370,59 @@ def test_launcher_arguments_of_another_run_are_refused(world, capsys, launcher, 
 def test_a_bad_git_commit_is_refused(world, capsys, commit, message):
     paths, _h, scratch = world
     _refused(paths, scratch, capsys, message, commit=commit)
+
+
+def _two_harness_runs(scratch: Path) -> None:
+    (run,) = scratch.glob("recordings/*/")
+    shutil.copytree(run, run.with_name(run.name + "-2"))
+
+
+def _another_game(scratch: Path) -> None:
+    (run_meta,) = scratch.glob("recordings/*/run_meta.json")
+    _write(run_meta, json.loads(run_meta.read_text(encoding="utf-8")) | {"game_id": "ft09-x"})
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda s: shutil.rmtree(s), "the scratch folder"),
+    (_two_harness_runs, "holds 2 harness runs"),
+    (_another_game, "the harness run is of game ft09-x"),
+])
+def test_a_scratch_folder_that_is_not_the_runs_is_refused(world, capsys, change, message):
+    paths, _h, scratch = world
+    change(scratch)
+    _refused(paths, scratch, capsys, message)
+
+
+def test_a_cause_with_the_blocks_tag_is_refused(world, capsys):
+    paths, _h, scratch = world
+    _refused(paths, scratch, capsys, "--cause must be", "--cause", "approved_block=10-r14")
+
+
+def test_harness_files_without_a_model_call_are_refused(world, capsys, monkeypatch):
+    paths, _h, scratch = world
+    real = rp.account_game
+    monkeypatch.setattr(rp, "account_game", lambda plan, d, price: dataclasses.replace(
+        real(plan, d, price), n_http_requests=0, usage=pricing.Usage()))
+    _refused(paths, scratch, capsys, "record no model call")
+
+
+def test_a_freeze_record_that_differs_at_the_runs_commit_is_refused(world, capsys):
+    paths, _h, scratch = world
+    record = paths.repo / rp.FREEZE_GIT_PATH
+    original = record.read_bytes()
+    record.write_text(json.dumps(json.loads(original) | {"x": 1}), encoding="utf-8")
+    git_in(paths.repo, "commit", "-q", "-am", "another freeze record")
+    then = git_out(paths.repo, "rev-parse", "HEAD").strip()
+    record.write_bytes(original)
+    git_in(paths.repo, "commit", "-q", "-am", "the freeze record back")
+    _refused(paths, scratch, capsys, f"at the run's commit {then[:12]} differs from",
+             commit=then)
+
+
+def test_a_block_without_its_approval_line_is_refused(world, capsys):
+    paths, _h, scratch = world
+    write_decisions(paths.repo, "# Decisions log\n\n")
+    _refused(paths, scratch, capsys, "has no approval line of block 10-r14")
 
 
 def test_the_launcher_arguments_are_required(world, capsys):

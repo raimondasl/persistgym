@@ -32,23 +32,30 @@ launcher's own code, so that no number is typed by hand:
 
 The git state is the one the run started from, given as arguments (`--git-commit`,
 `--git-dirty`): the checkout may have moved on since the run. `started_utc` is
-`--started-utc` if given, else the paid-run lock's `started_utc` if the lock names this run,
-else the time in the run ID. The last two are taken before the paid checks, so a little
-before the harness started.
+`--started-utc` if given. Else it is the scratch folder's creation time, where the system
+records it (Windows does) and it lies between the run ID's time and the scratch folder's
+oldest file: the launcher takes its own start right after it makes that folder (`execute`).
+Else it is the paid-run lock's `started_utc` if the lock names this run, else the time in the
+run ID. The last two are taken before the paid checks, so a little before the harness
+started. `accounted_after_kill.started_utc_from` says which it was. A start earlier than the
+run ID's time is refused.
 
 It refuses (exit 2, nothing written) when: the run folder already has meta.json; costs.csv
 already has a row of this run; the scratch folder has no single harness run with step files,
 or its config is not the frozen profile's, or its game is not the plan's, or a file in it is
-older than the run's start; the paid-run lock still names this run and its process may still
-be running, or the lock names a different run, or it is a lock the launcher kept; the hold
-record names this run; the run's spend reservation disagrees with the arguments; the run would
-need a hold (it ended COST_CAP or its list cost passed its harness guard: stop and ask the
-researcher); for arc_g50t, the run folder that the launcher makes before a run is missing, or
-R14's order (`run_path.check_g50t_files`, the other runs only) would not have let the run
-start. It only reads the lock directory (the lock, the reservation, the last-run record and
-the hold record). It never deletes or writes them and never places a hold. At the end it says
-what it wrote and the operator's remaining steps: check that no run is still going, then
-delete the lock file and the run's spend reservation by hand.
+older than the run's start; the start is earlier than the run ID's time; the paid-run lock
+still names this run and its process may still be running, or the lock names a different
+run, or it is a lock the launcher kept; the hold record names this run; the run's spend
+reservation disagrees with the arguments; the run would need a hold (it ended COST_CAP or its
+list cost passed its harness guard: stop and ask the researcher); for arc_g50t, the run folder
+that the launcher makes before a run is missing, or R14's order (`run_path.check_g50t_files`,
+the other runs only) would not have let the run start. It reads the lock, the reservation and
+the hold record, and never writes, deletes or updates them or the last-run record. It never
+places a hold. The last-run record therefore still names the run before, and the launcher's
+check that this checkout's ledger has that run's row does not cover the killed run: its
+folder and costs row must stay in the checkout that runs the rest. At the end it says what it
+wrote and the operator's remaining steps: check that no run is still going, then delete the
+lock file and the run's spend reservation by hand.
 
 `--check` does every check and prints the costs row it would write, and writes nothing.
 Exit codes: 0 done (or checked), 1 failed while writing (it says what was written), 2 refused.
@@ -65,7 +72,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from types import SimpleNamespace
@@ -112,8 +119,9 @@ def parse_args(argv: Sequence[str]) -> tuple[argparse.Namespace, argparse.Namesp
     p.add_argument("--git-dirty", required=True, choices=("true", "false"),
                    help="whether tracked files differed from it when the run started")
     p.add_argument("--cause", required=True, help="what killed the launcher, in a few words")
-    p.add_argument("--started-utc", help="the run's start (default: the lock's, if it names "
-                                         "this run)")
+    p.add_argument("--started-utc", help="the run's start (default: the scratch folder's "
+                                         "creation time if plausible, else the lock's if it "
+                                         "names this run, else the run ID's time)")
     p.add_argument("--check", action="store_true", help="check and print; write nothing")
     p.add_argument("--repo", type=Path, default=runmeta.REPO_ROOT,
                    help="the checkout the run was started from (default: this one)")
@@ -269,18 +277,6 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
     except paidlock.LockHeld as e:
         raise Refused(str(e)) from None
     lock_info = _lock_info(lock, run_id)
-    if opts.started_utc:
-        started = _utc(opts.started_utc, "--started-utc")
-        started_from = "given on the command line (--started-utc)"
-    elif lock_info is not None:
-        started = _utc(str(lock_info.get("started_utc")), f"the lock's started_utc ({lock})")
-        started_from = ("the paid-run lock's started_utc, taken before the paid checks, so a "
-                        "little before the harness started")
-    else:
-        # No lock (deleted by the operator): the run ID's own time, when make_plan built it.
-        started = run_start
-        started_from = ("the run ID's time, when the launcher built the plan, before the paid "
-                        "checks, so a little before the harness started (no lock named the run)")
     try:
         holds = [h for h in hold.read_holds(lock) if h.run_id == run_id]
     except (hold.HoldRecordError, OSError) as e:
@@ -290,9 +286,32 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
                       f"ask the researcher")
     _check_reservation(lock, plan, phase)
 
-    # The harness files.
+    # The harness files, and the run's start.
     scratch = opts.scratch
-    finished = _check_scratch(scratch, plan, started)
+    oldest, finished = _check_scratch(scratch, plan)
+    born = _birth_time(scratch)
+    if opts.started_utc:
+        started = _utc(opts.started_utc, "--started-utc")
+        started_from = "given on the command line (--started-utc)"
+    elif born is not None and run_start <= born <= oldest:
+        started = born
+        started_from = ("the scratch folder's creation time: the launcher takes its own start "
+                        "right after it makes that folder")
+    elif lock_info is not None:
+        started = _utc(str(lock_info.get("started_utc")), f"the lock's started_utc ({lock})")
+        started_from = ("the paid-run lock's started_utc, taken before the paid checks, so a "
+                        "little before the harness started")
+    else:
+        # No lock (already deleted): the run ID's own time, when make_plan built it.
+        started = run_start
+        started_from = ("the run ID's time, when the launcher built the plan, before the paid "
+                        "checks, so a little before the harness started (no lock named the run)")
+    if started < run_start:
+        raise Refused(f"the run's start, {_iso(started)} ({started_from}), is earlier than its "
+                      f"run ID's time, {_iso(run_start)}, when the launcher built the plan")
+    if oldest < started - timedelta(seconds=START_SLACK_S):
+        raise Refused(f"a file in {scratch} is older than the run's start ({_iso(started)}): "
+                      f"is this the run's scratch folder?")
     ending = rp.cost_cap_ending(scratch)
     if ending is not None:
         raise Refused(f"the run's harness files show a hold ({ending}): it ended COST_CAP or "
@@ -404,10 +423,20 @@ def _check_reservation(lock: Path, plan: rp.Plan, phase: str) -> None:
                       f"and planned spend {got}, not {want}: check the launcher arguments")
 
 
-def _check_scratch(scratch: Path, plan: rp.Plan, started: datetime) -> datetime:
+def _birth_time(scratch: Path) -> datetime | None:
+    """The scratch folder's creation time, where the system records it (`st_birthtime`:
+    Windows, macOS), else None."""
+    try:
+        born = getattr(scratch.stat(), "st_birthtime", None)
+    except OSError:
+        return None
+    return None if born is None else datetime.fromtimestamp(born, UTC)
+
+
+def _check_scratch(scratch: Path, plan: rp.Plan) -> tuple[datetime, datetime]:
     """The scratch folder holds this run's harness files: one harness run with step files,
-    the plan's game, the frozen profile's config, and nothing older than the run's start.
-    Returns the newest modification time of its files."""
+    the plan's game and the frozen profile's config. Returns the oldest and the newest
+    modification time of its files (`build` checks the oldest against the run's start)."""
     if not scratch.is_dir():
         raise Refused(f"the scratch folder {scratch} does not exist")
     runs = sorted(p.parent for p in (scratch / "recordings").glob("*/run_meta.json"))
@@ -428,10 +457,7 @@ def _check_scratch(scratch: Path, plan: rp.Plan, started: datetime) -> datetime:
                       f"{label} profile")
     files = [p for p in scratch.rglob("*") if p.is_file()]
     times = [p.stat().st_mtime for p in files]
-    if min(times) < started.timestamp() - START_SLACK_S:
-        raise Refused(f"a file in {scratch} is older than the run's start ({_iso(started)}): "
-                      f"is this the run's scratch folder?")
-    return datetime.fromtimestamp(max(times), UTC)
+    return datetime.fromtimestamp(min(times), UTC), datetime.fromtimestamp(max(times), UTC)
 
 
 def write(a: Accounted, done: list[str]) -> None:
@@ -454,7 +480,7 @@ def write(a: Accounted, done: list[str]) -> None:
     granted: Any = SimpleNamespace(phase=a.phase)   # write_meta reads only the phase
     meta = rp.write_meta(a.plan, acct, harness, granted, out_dir=a.out_dir, raw_dir=a.raw_dir,
                          started=a.started, row=a.row, record=a.record, hold_placed=False,
-                         git=a.git, finished=a.finished, added=a.added)
+                         git=a.git, finished=a.finished, added=a.added, repo=a.paths.repo)
     done.append(f"{meta}")
     committed = [meta]
     if not a.plan.blinded:
@@ -490,7 +516,8 @@ def remaining_steps(a: Accounted) -> str:
     pid = (a.lock_info or {}).get("pid")
     return "\n".join([
         (f"Not touched: the lock {a.lock}, the spend reservation {reservation}, the last-run "
-         f"record {last} (it names the same run as before) and the hold record."),
+         f"record {last} (this tool does not update it, so keep this run's folder and costs "
+         f"row in the checkout that runs the rest) and the hold record."),
         "The operator's remaining steps:",
         ("  1. Check that no ARC run is still going"
          + (f" (process {pid}, which took the lock, has ended)." if pid else ".")),

@@ -407,11 +407,15 @@ def test_two_re_runs_of_two_originals_amendment_r15(fx):
     stalled = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, actions=38,
                      scorecard=False)
     fx.run("S0", rerun_of=stalled)
-    killed = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, actions=73,
+    killed = fx.run("S0", ending="UNKNOWN", agent_exit_reason=None, actions=74,
                     scorecard=False)
     before = fx.compute(closed=True)
     assert before["status"] == r14.PROVISIONAL
     assert any(killed in x for x in before["provisional_reasons"])
+    # Option B, no re-run: R14 counts an errored run the researcher decides not to re-run as
+    # is (§17.14, Counted runs), a no-clear, so the reading is 3, not 5.
+    b = fx.compute(closed=True, final_runs={killed})
+    assert b["status"] == r14.FINAL and b["reading"]["number"] == 3
     fx.run("S0", rerun_of=killed)
     fx.run("S1")
     s = fx.compute()

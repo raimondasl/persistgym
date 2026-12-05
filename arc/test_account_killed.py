@@ -4,6 +4,7 @@ throwaway git repository, and nothing calls a model, ARC or the network."""
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import re
@@ -36,8 +37,10 @@ LAUNCHER = g50t_args("S0", 3)
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     """R14's runs before the killed one (S0 seed 2 ended UNKNOWN and was re-run once, as in
-    the real block), the killed run's folder, made by the launcher, and its scratch folder."""
+    the real block), the killed run's folder, made by the launcher, and its scratch folder.
+    The scratch folder's creation time reads as not recorded, unless a test sets it."""
     paths, h = _g50t_world(tmp_path, monkeypatch)
+    monkeypatch.setattr(ak, "_birth_time", lambda scratch: None)
     for day, (label, seed) in enumerate(rp.G50T_ORDER[:4], 1):
         _past(paths, _rid(day, label, seed))
     _past(paths, _rid(5, "S0", 2), ending="", scorecard=None)
@@ -142,6 +145,43 @@ def test_the_lock_gives_the_start_and_is_left_in_place(world, monkeypatch):
     assert meta["started_utc"] == "2026-12-01T00:00:02+00:00"
     assert paths.lock.exists() and reservation.exists()       # read, never deleted
     assert not paidlock.last_run_path(paths.lock, rp.STREAM).exists()
+
+
+@pytest.mark.parametrize("born, started, source", [
+    # between the run ID's time and the oldest scratch file: the launcher's own start
+    (datetime(2026, 12, 1, 0, 0, 41, 500000, tzinfo=UTC), "2026-12-01T00:00:41+00:00",
+     "scratch folder's creation time"),
+    # after the oldest scratch file, or before the run ID's time: not the run's, not used
+    (datetime(2026, 12, 1, 4, 30, tzinfo=UTC), "2026-12-01T00:00:02+00:00", "paid-run lock"),
+    (datetime(2026, 11, 30, 23, 59, tzinfo=UTC), "2026-12-01T00:00:02+00:00", "paid-run lock"),
+])
+def test_the_scratch_folders_creation_time_gives_the_start(world, monkeypatch, born, started,
+                                                           source):
+    paths, _h, scratch = world
+    paths.lock.write_text(json.dumps({"run_id": RUN, "pid": 4242, "host": "h",
+                                      "started_utc": "2026-12-01T00:00:02+00:00"}), "utf-8")
+    monkeypatch.setattr(paidlock, "holder_alive", lambda info: None)
+    monkeypatch.setattr(ak, "_birth_time", lambda s: born if s == scratch else None)
+    assert ak.main(_argv(paths, scratch)) == 0
+    meta = json.loads((paths.results / "arc_g50t" / RUN / "meta.json").read_text("utf-8"))
+    assert meta["started_utc"] == started
+    assert source in meta["accounted_after_kill"]["started_utc_from"]
+
+
+def test_a_start_before_the_run_ids_time_is_refused(world, capsys):
+    paths, _h, scratch = world
+    _refused(paths, scratch, capsys, "is earlier than its run ID's time",
+             "--started-utc", "2026-11-30T23:59:00+00:00")
+
+
+def test_the_raw_path_is_relative_to_the_runs_checkout(world):
+    """Run from one checkout (this one) for a run of another (`--repo`), meta.json still
+    gives the copy of the harness files relative to the run's checkout."""
+    paths, _h, scratch = world
+    paths = dataclasses.replace(paths, raw=paths.repo / "results" / "raw")
+    assert ak.main(_argv(paths, scratch)) == 0
+    meta = json.loads((paths.results / "arc_g50t" / RUN / "meta.json").read_text("utf-8"))
+    assert meta["raw_transcript_path"] == f"results/raw/arc_g50t/{RUN}"
 
 
 def test_check_writes_nothing(world, capsys):

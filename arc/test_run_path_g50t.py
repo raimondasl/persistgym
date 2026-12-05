@@ -497,6 +497,45 @@ def test_a_second_re_run_is_allowed_and_a_third_stops_the_block(world, capsys):
                                                    "until the researcher decides")
 
 
+def test_once_both_re_runs_are_used_an_invalid_re_run_is_refused_for_its_own_reason(world,
+                                                                                    capsys):
+    """The count of re-runs is checked last: a re-run of a run that is not the latest, or of
+    a final ending, is refused as such, not with "a further re-run stops the block"."""
+    paths, h = world
+    _done(paths, 2)
+    _past(paths, _rid(3, "S1", 1), ending="API_ERROR")
+    _past(paths, _rid(4, "S1", 101), rerun_of=_rid(3, "S1", 1))
+    _past(paths, _rid(5, "S1", 2), ending="AGENT_ERROR")
+    _past(paths, _rid(6, "S1", 102), rerun_of=_rid(5, "S1", 2))
+    _past(paths, _rid(7, "S0", 2), ending="ACTION_BUDGET")
+    _refusal(paths, h, capsys, g50t_args("S0", 102, "--rerun-of", _rid(7, "S0", 2)),
+             "it ended ACTION_BUDGET, which D19 makes final")
+    _refusal(paths, h, capsys, g50t_args("S0", 101, "--rerun-of", _rid(2, "S0", 1)),
+             "starts right after the run it replaces")
+
+
+@pytest.mark.parametrize("used", [1, 2])
+def test_an_errored_seventh_run_points_to_its_re_run_or_the_stop(world, capsys, used):
+    """The latest run's error is checked before the end of R14's order, so an errored seventh
+    run asks for its re-run (or, with both re-runs used, stops the block), and does not read
+    as "R14's 7 runs are done"."""
+    paths, h = world
+    _done(paths, 4)
+    _past(paths, _rid(5, "S0", 2), ending="API_ERROR")
+    _past(paths, _rid(6, "S0", 102), rerun_of=_rid(5, "S0", 2))
+    if used == 2:
+        _past(paths, _rid(7, "S0", 3), ending="AGENT_ERROR")
+        _past(paths, _rid(8, "S0", 103), rerun_of=_rid(7, "S0", 3))
+    else:
+        _past(paths, _rid(7, "S0", 3))
+    seventh = _rid(9, "S1", 3)
+    _past(paths, seventh, ending="SCORECARD_CLOSED")
+    message = (f"its D19 re-run comes next.*--rerun-of {seventh} --seed 103" if used == 1 else
+               "needs a re-run, but the block's 2 re-runs in all .*a further re-run stops")
+    for args in (g50t_args("S1", 3), g50t_args("S0", 1)):
+        _refusal(paths, h, capsys, args, message)
+
+
 def test_a_re_run_of_a_re_run_is_refused(world, capsys):
     """The seed rule (`g50t_rules`) already refuses it, and `check_g50t_files` does too."""
     paths, h = world

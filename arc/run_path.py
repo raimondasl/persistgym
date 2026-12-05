@@ -28,9 +28,10 @@ It spends money only after every check below passes, in this order:
    guard and planned spend; their committed exit status is reduced to error or no error. A
    counted run without a readable scorecard.json counts as UNKNOWN (PREREG §0.3 line 2), so
    it is re-run as an error is. The seven counted runs go in the order S4, S0, S1, S1, S0, S0, S1
-   (`check_g50t_files`, run again under the lock), with two D19 re-runs in all (one under
-   R14, two since amendment R15, PREREG §17.15), each right after the run it replaces. An
-   R7 replacement (`--r7-replaces`, amendment R7) is a counted S1 or S2 run with seed 201 or 202 under R7's summary budget, replacing its unit's counted run,
+   (`check_g50t_files`, run again under the lock), with at most `G50T_RERUNS` D19 re-runs
+   in all (one under R14, two since amendment R15, PREREG §17.15), each right after the run
+   it replaces. An R7 replacement (`--r7-replaces`, amendment R7) is a counted S1 or S2 run
+   with seed 201 or 202 under R7's summary budget, replacing its unit's counted run,
    which ended AGENT_ERROR by the summarizer failure (its meta.json and harness log are
    read, `check_r7_files`); its own D19 re-run is `--rerun-of` it with seed 301 or 302. A
    counted run's `--rerun-of` names a run that no run has re-run or replaced yet, and a plain
@@ -690,9 +691,8 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
         if done != list(G50T_ORDER[:len(done)]):
             raise Refused(f"{folder} holds the runs {done}, which are not a start of R14's order "
                           f"({order}): stop and ask the researcher")
-        if len(done) >= len(G50T_ORDER):
-            raise Refused(f"R14's {len(G50T_ORDER)} runs are done ({folder}): no further paid "
-                          f"run is made without a new dated amendment")
+        # An errored latest run comes first, so an errored seventh run points to its re-run
+        # or to the stop rule, not to the end of the order.
         last = None if latest is None else ending[latest["run_id"]]
         if latest is not None and not latest.get("rerun_of") and last not in (
                 FINAL_ENDINGS | {"TIME_BUDGET"}):
@@ -705,6 +705,9 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
                           f"needs a re-run, but {_reruns_used(reruns)}: a further re-run "
                           f"stops the block until the researcher decides (amendments R14 "
                           f"and R15)")
+        if len(done) >= len(G50T_ORDER):
+            raise Refused(f"R14's {len(G50T_ORDER)} runs are done ({folder}): no further paid "
+                          f"run is made without a new dated amendment")
         wanted = G50T_ORDER[len(done)]
         if (label, plan.seed) != wanted:
             raise Refused(f"the next run in R14's order ({order}) is {wanted[0]} seed "
@@ -720,9 +723,6 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
     if taken:
         raise Refused(f"--rerun-of {plan.rerun_of}: it was re-run already by "
                       f"{', '.join(taken)}, and D19 re-runs a run once")
-    if len(reruns) >= G50T_RERUNS:
-        raise Refused(f"--rerun-of {plan.rerun_of}: {_reruns_used(reruns)}. A further re-run "
-                      f"stops the block until the researcher decides (amendments R14 and R15)")
     if latest is not target:
         raise Refused(f"--rerun-of {plan.rerun_of}: a D19 re-run starts right after the run it "
                       f"replaces (PREREG §0.3 line 16), and the latest run is "
@@ -733,6 +733,10 @@ def check_g50t_files(plan: Plan, paths: Paths) -> None:
     if ending[target["run_id"]] in FINAL_ENDINGS:
         raise Refused(f"--rerun-of {plan.rerun_of}: it ended {ending[target['run_id']]}, which "
                       f"D19 makes final (a guard stop is not re-run; amendment R14)")
+    # Last, so that a re-run the rules above refuse anyway is not told the block stopped.
+    if len(reruns) >= G50T_RERUNS:
+        raise Refused(f"--rerun-of {plan.rerun_of}: {_reruns_used(reruns)}. A further re-run "
+                      f"stops the block until the researcher decides (amendments R14 and R15)")
 
 
 def _reruns_used(reruns: Sequence[str]) -> str:
@@ -1446,10 +1450,12 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
                *, out_dir: Path, raw_dir: Path, started: str, row: dict | None,
                record: Mapping[str, Any], hold_placed: bool = False,
                git: dict | None = None, finished: str | None = None,
-               added: Mapping[str, Any] | None = None) -> Path:
+               added: Mapping[str, Any] | None = None, repo: Path | None = None) -> Path:
     """The run's meta.json (common.runmeta). `finished` (default: now) and `added` (more
     fields) are for arc/account_killed.py, which accounts for a run whose launcher was killed:
-    its finished time is the run's last recorded activity, and it says how it was accounted."""
+    its finished time is the run's last recorded activity, and it says how it was accounted.
+    `repo` (default: this checkout) is the checkout the raw paths are given relative to, so
+    the tool run from one checkout for a run of another still writes them relative."""
     if plan.acceptance:
         config: Any = {lb: plan.profiles[lb]["config"] for lb in plan.labels}
     else:
@@ -1463,7 +1469,7 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
     extra: dict[str, Any] = {}
     if plan.blinded:
         extra["blinding"] = {"rule": WITHHELD_NOTE,
-                             "raw_outcome_path": _rel(raw_dir)}
+                             "raw_outcome_path": _rel(raw_dir, repo)}
     else:
         extra["outcome"] = acct.outcome
     return runmeta.write_meta(
@@ -1481,7 +1487,7 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
                   "price_source": pricing.PRICE_SOURCE_URL,
                   "price_source_date": pricing.PRICE_SOURCE_DATE,
                   "costs_csv_row_appended": row is not None},
-        raw_transcript_path=_rel(raw_dir),
+        raw_transcript_path=_rel(raw_dir, repo),
         config_freeze={"labels": list(plan.labels),
                        "sha256": {lb: plan.profiles[lb]["sha256"] for lb in plan.labels},
                        "patch_series_sha256": harness.series_sha256,
@@ -1509,9 +1515,10 @@ def redact_keys(path: Path, values: Sequence[str]) -> bool:
     return bool(found)
 
 
-def _rel(path: Path) -> str:
+def _rel(path: Path, root: Path | None = None) -> str:
+    """`path` relative to `root` (default: this checkout), or as given if it is outside."""
     try:
-        return path.resolve().relative_to(runmeta.REPO_ROOT).as_posix()
+        return path.resolve().relative_to((root or runmeta.REPO_ROOT).resolve()).as_posix()
     except ValueError:
         return path.as_posix()
 

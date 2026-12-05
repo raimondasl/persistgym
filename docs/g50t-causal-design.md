@@ -206,7 +206,7 @@ If C finds decision-relevant aliasing common, a Sol-only version could be recons
 
   An error ending is re-run once (D19), and D20 applies to a clock ending. The block holds one reserve, the largest guard, for one re-run in total. A second re-run stops the block until the researcher decides.
 
-  **Note (2026-12-05):** amendment R15 (`PREREG.md` §17.15) allows two re-runs in all in R14, after a machine restart killed R14's sixth run. A third run that needs a re-run stops the block until the researcher decides. The text above is left as written.
+  **Note (2026-12-05):** amendment R15 (`PREREG.md` §17.15) allows two re-runs in all in R14, after a machine restart killed the sixth run in R14's order. A third run that needs a re-run stops the block until the researcher decides. The text above is left as written.
 - **The outcome:** level 1 cleared within 150 actions, per run. It is read by the five readings above, in their order, with the censoring rule, and with no test of significance.
   - **Secondary:** the actions to clear, whether S1's summaries keep the move log, and the window and notes in S0's own recordings.
 - **Pilots:** one per arm, 15 actions, before the counted runs. They read cost, tokens, errors, payloads and an exit status reduced to error or no error (§11). A pilot that errors, or that exceeds its forecast cost by more than half, stops the design until the researcher says otherwise.

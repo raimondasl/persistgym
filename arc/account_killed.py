@@ -3,7 +3,7 @@
 
     uv run python -m arc.account_killed --run-id <run_id> --scratch <harness scratch folder> \\
         --git-commit <the run's commit> --git-dirty true|false --cause "<what killed it>" \\
-        [--started-utc <ISO time>] [--check] \\
+        [--started-utc <ISO time>] [--check] [--harness-ended] \\
         -- <the run's own arc.run_path arguments>
 
 A run whose launcher dies (power loss, a restart, a killed terminal) never reaches the
@@ -41,12 +41,16 @@ started. `accounted_after_kill.started_utc_from` says which it was. A start earl
 run ID's time is refused.
 
 Run it only once no ARC run is still going, the harness's python process included: killing
-the launcher (or `uv run`) alone can leave that process running. It refuses (exit 2, nothing
-written) when: the run folder already has meta.json; costs.csv already has a row of this run;
+the launcher (or `uv run`) alone can leave that process running. Writing needs
+`--harness-ended`, the operator's word that this was checked. A scratch folder that has been
+quiet for 15 minutes does not show it, since a model request with no timeout can stall for
+hours. It refuses (exit 2, nothing written) when: the run folder already has meta.json;
+costs.csv already has a row of this run;
 the scratch folder has no single harness run with step files, or its config is not the
 frozen profile's, or its game is not the plan's, or a file in it is older than the run's
 start; a file in the scratch folder was written less than 15 minutes ago, unless
-`--harness-ended` says the operator checked that the harness has ended; the start is earlier
+`--harness-ended` says the operator checked that the harness has ended; it would write and
+`--harness-ended` is not given; the start is earlier
 than the run ID's time; the paid-run lock still names this run and its process may still be
 running, or the lock names a different run, or it is a lock the launcher kept (the lock's
 check covers the launcher's process only); the hold record names this run; the run's spend
@@ -61,7 +65,8 @@ folder and costs row must stay in the checkout that runs the rest. At the end it
 wrote and the operator's remaining steps: check that no run is still going, then delete the
 lock file and the run's spend reservation by hand.
 
-`--check` does every check, prints the costs row it would write, and writes nothing.
+`--check` does every check, prints the costs row it would write, and writes nothing. It does
+not need `--harness-ended` unless a scratch file is less than 15 minutes old.
 Exit codes: 0 done (or checked), 1 failed while writing (it says what was written), 2 refused.
 """
 
@@ -129,8 +134,8 @@ def parse_args(argv: Sequence[str]) -> tuple[argparse.Namespace, argparse.Namesp
                                          "names this run, else the run ID's time)")
     p.add_argument("--harness-ended", action="store_true",
                    help="the operator checked that no ARC run is still going, the harness's "
-                        "python process included (needed while a scratch file is less than "
-                        f"{QUIET_S // 60} minutes old)")
+                        "python process included (needed to write, and for --check while a "
+                        f"scratch file is less than {QUIET_S // 60} minutes old)")
     p.add_argument("--check", action="store_true", help="check and print; write nothing")
     p.add_argument("--repo", type=Path, default=runmeta.REPO_ROOT,
                    help="the checkout the run was started from (default: this one)")
@@ -342,6 +347,11 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
                       f"{QUIET_S // 60} minutes ago, so the harness may still be running. Check "
                       f"that no ARC run is still going, the harness's python process included, "
                       f"then give --harness-ended")
+    if not opts.check and not opts.harness_ended:
+        raise Refused(f"writing needs --harness-ended: check first that no ARC run is still "
+                      f"going, the harness's python process included. A scratch folder quiet "
+                      f"for {QUIET_S // 60} minutes does not show it, since a model request "
+                      f"with no timeout can stall for hours")
     accounted = _iso(now)
     row = rp.costs_row(plan, acct, git=git)
     row["notes"] = (f"{row['notes']}; accounted after a kill by {TOOL} on {accounted[:10]} "
@@ -554,7 +564,7 @@ def main(argv: Sequence[str] | None = None, *, now: datetime | None = None) -> i
     if opts.check:
         print("The costs row it would write:\n" + json.dumps(a.row, indent=2))
         print("Before writing, check that no ARC run is still going, the harness's python "
-              "process included.")
+              "process included, then run again with --harness-ended in place of --check.")
         print("--check: nothing written")
         return 0
     done: list[str] = []

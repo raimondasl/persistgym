@@ -69,12 +69,14 @@ def _scratch(scratch: Path) -> Path:
 
 
 def _argv(paths: rp.Paths, scratch: Path, *extra: str, commit: str | None = None,
-          launcher: list[str] = LAUNCHER, run_id: str = RUN) -> list[str]:
+          launcher: list[str] = LAUNCHER, run_id: str = RUN, ended: bool = True) -> list[str]:
+    """The tool's arguments. `ended` gives --harness-ended, which writing needs."""
     commit = commit or git_out(paths.repo, "rev-parse", "HEAD").strip()
     return ["--run-id", run_id, "--scratch", str(scratch), "--git-commit", commit,
             "--git-dirty", "true", "--cause", CAUSE, "--repo", str(paths.repo),
             "--results", str(paths.results), "--raw", str(paths.raw), "--costs",
-            str(paths.costs), "--lock", str(paths.lock), *extra, "--", *launcher]
+            str(paths.costs), "--lock", str(paths.lock), *(["--harness-ended"] if ended else []),
+            *extra, "--", *launcher]
 
 
 def _nothing_written(paths: rp.Paths) -> bool:
@@ -188,9 +190,10 @@ def test_the_raw_path_is_relative_to_the_runs_checkout(world):
 
 def test_check_writes_nothing(world, capsys):
     paths, _h, scratch = world
-    assert ak.main(_argv(paths, scratch, "--check")) == 0
+    assert ak.main(_argv(paths, scratch, "--check", ended=False)) == 0
     out = capsys.readouterr().out
     assert "nothing written" in out and "no ARC run is still going" in out
+    assert "--harness-ended" in out
     assert f'"run_id": "{RUN}"' in out and '"input_tokens"' in out   # the full costs row
     assert _nothing_written(paths)
 
@@ -207,10 +210,26 @@ def test_a_scratch_file_written_recently_needs_harness_ended(world, capsys):
     paths, _h, scratch = world
     soon = LAST + timedelta(minutes=5)
     capsys.readouterr()
-    assert ak.main(_argv(paths, scratch), now=soon) == 2
-    assert "the harness may still be running" in capsys.readouterr().err
+    for extra in ((), ("--check",)):
+        assert ak.main(_argv(paths, scratch, *extra, ended=False), now=soon) == 2
+        assert "the harness may still be running" in capsys.readouterr().err
+        assert _nothing_written(paths)
+    assert ak.main(_argv(paths, scratch), now=soon) == 0
+    assert len(_rows(paths)) == 1
+
+
+def test_writing_needs_harness_ended_even_after_a_quiet_hour(world, capsys):
+    """A quiet scratch folder does not show that the harness has ended (a model request with
+    no timeout can stall for hours), so writing always needs the operator's --harness-ended."""
+    paths, _h, scratch = world
+    later = LAST + timedelta(hours=1)
+    capsys.readouterr()
+    assert ak.main(_argv(paths, scratch, ended=False), now=later) == 2
+    assert "writing needs --harness-ended" in capsys.readouterr().err
     assert _nothing_written(paths)
-    assert ak.main(_argv(paths, scratch, "--harness-ended"), now=soon) == 0
+    assert ak.main(_argv(paths, scratch, "--check", ended=False), now=later) == 0
+    assert _nothing_written(paths)
+    assert ak.main(_argv(paths, scratch), now=later) == 0
     assert len(_rows(paths)) == 1
 
 

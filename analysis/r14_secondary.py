@@ -1,0 +1,468 @@
+"""R14's two other secondary readings, read from the run recordings ($0, exploratory).
+
+Run: ``uv run python -m analysis.r14_secondary [--r14 DIR] [--raw-root DIR] [--no-write]``.
+It reads files only and writes ``results/r14_secondary/<UTC>/summary.json``, ``summary.md``
+and ``meta.json``. Nothing here is a test of significance, and nothing is ranked.
+
+**What is registered.** `PREREG.md` §17.14 (Analysis, Secondary readings) lists two readings
+that `analysis/r14.py` does not compute: "Whether S1's summaries keep the move log, a $0
+reading of the recordings", and "The window and notes in this study's own S0 recordings, read
+with `arc/realplay`". It registers no method for them.
+
+**When the method was written.** On 2026-12-06, after R14's outcomes were seen (reading 3:
+S0 cleared level 1 in 0 of 3 counted runs, S1 in 3 of 3) and before this script was run on
+the recordings. Both readings are therefore exploratory. Seen before it was written: R14's
+outcomes and run records, one S1 summary (seed 3's tenth, which lists the controls and the
+block's position in prose) and one S0 request (seed 103's step 50, which held one step and no
+earlier reply).
+
+**Inputs.**
+- The counted runs as ``analysis.r14``'s FINAL output lists them (``--r14``, default
+  `R14_OUTPUT`): its ``summary.json`` runs with ``counted`` true. S1 has 3, S0 3 and S4 1.
+- For each run, the harness files the launcher copied to
+  ``<raw root>/<run_id>/harness/`` (``--raw-root``, default ``results/raw/arc_g50t``,
+  gitignored and local): ``step_NNN.json``, one per action (the request sent as
+  ``messages_sent``, the reply, ``parsed_action`` and ``usage``), and ``compaction_NNN.json``,
+  one per summary call (``before_step`` and ``summary``). A run without its harness folder is
+  refused. Each run's input files are hashed (SHA-256 over the sorted file names and bytes).
+
+**Reading 1, S1's summaries and the move log** (S1's 3 counted runs, and S4's one run beside
+them, described only, since the Provider Adapter also summarizes on G50T).
+- **The move log before a summary** is the parsed actions of steps 1 to b - 1, where b is its
+  ``before_step``. The summary is made before step b's call, and step t's action is played at
+  step t.
+- **Mentions** are the action labels in the summary's text, in order: ``RESET`` and
+  ``ACTION1`` to ``ACTION7``, as whole words, case-sensitive, as the harness writes them.
+  Labels on a legend line are left out. A legend line, after leading spaces, list markers
+  (``-``, ``*``, ``+`` or a number and ``.``) and the characters `` ` ``, ``*``, ``#`` and
+  ``|``, starts with a label followed, after spaces, `` ` `` and ``*``, by ``:``, ``=``, ``→``
+  or ``->``. Such lines define the controls (for example "- `ACTION1`: UP"), not moves.
+- **Kept suffix k:** the largest k such that the log's last k actions appear, in order, as k
+  consecutive mentions. k is 0 when the newest action is not named.
+- **Full log:** k equals the log's length.
+- **New moves:** the actions since the previous summary's ``before_step`` (every action, for
+  a run's first summary). A summary **keeps its new moves** when k is at least their count.
+- **The mention bound:** a summary with m mentions can list at most m actions exactly.
+- **What this match is.** It is a string match on labels, so it is a lower bound on what a
+  summary keeps: a summary that says "moved right three times" keeps moves in words that it
+  does not count. It reads the summaries only, not whether the model later used them.
+
+**Reading 2, S0's window and notes** (S0's 3 counted runs), read from the requests
+themselves, which hold exactly what the model was shown.
+- **A call** is a step with a reply (``assistant_response`` not null) and a non-zero
+  ``usage.prompt_tokens``. The harness's automatic RESET after a game over makes no call and
+  is left out, and so are its counts below.
+- **Per call:** steps held = the request's user turns (one per step's observation), replies
+  held = its assistant turns (the model's earlier replies, between them), frames held = the
+  ``Frame N:`` headers in its user turns, and characters = the summed length of its messages'
+  content. S0 drops the oldest turns once the conversation passes 175,000 characters (§17.14).
+- **Notes in context** (`arc/realplay` SPEC D11): a reply's notes are
+  ``arc.realplay.context.notes_text(reply)``, its text without its action-label-only lines.
+  A call has notes in context when some reply it holds has at least
+  ``arc.realplay.context.NOTES_MIN_CHARS`` (40) characters of notes.
+- **Route A's window rule beside it** (an extra reading). SPEC D5 takes a Standard call's
+  window as the newest whole steps whose shown frames total at most W = 13
+  (``arc.realplay.history.window_steps``). It is applied here to each step's shown frames as
+  this run's own requests show them: step t's observation is the newest user turn of the call
+  at step t + 1. The two agree at a call when D5's step count equals the steps held. A call
+  whose D5 window needs a step that no call showed (the step before an automatic RESET) is
+  not compared, and is counted.
+- **Beside, described only** (from §17.14, not recomputed here): in each of five other model
+  settings' published G50T Standard runs the median call held 1 step and 7 frames (route A),
+  and Gemini 3.8 Flash's own published high-thinking Standard run held one step at 47.9% of
+  its measured calls, with a median of 2 steps and 8 frames (change 8).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import statistics
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+if __package__ in (None, ""):  # script form: put the repository root on sys.path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from arc.realplay import context, history
+from common import runmeta
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+R14_OUTPUT = Path("results/r14/20261206T041841Z")
+RAW_ROOT = Path("results/raw/arc_g50t")
+EXPERIMENT = "r14_secondary"
+S0_CAP_CHARS = 175_000
+
+_LABEL = re.compile(r"\b(RESET|ACTION[1-7])\b")
+_LEGEND = re.compile(
+    r"^[\s`*#|]*(?:(?:[-*+]|\d+\.)\s+)?[\s`*#|]*(?:RESET|ACTION[1-7])[\s`*]*(?::|=|→|->)")
+_FRAME = re.compile(r"^Frame \d+:", re.MULTILINE)
+
+
+class Refused(Exception):
+    """The inputs are not what this script reads; nothing is written."""
+
+
+# ── inputs ─────────────────────────────────────────────────────────────────────
+
+
+def counted_runs(r14_dir: Path) -> dict[str, list[str]]:
+    """The counted run IDs per arm from ``analysis.r14``'s FINAL ``summary.json``."""
+    path = r14_dir / "summary.json"
+    if not path.is_file():
+        raise Refused(f"no {path}")
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    if summary.get("status") != "FINAL":
+        raise Refused(f"{path} is not FINAL ({summary.get('status')!r})")
+    out: dict[str, list[str]] = {"S0": [], "S1": [], "S4": []}
+    for run in summary["runs"]:
+        if run.get("counted") and run.get("arm") in out:
+            out[run["arm"]].append(run["run_id"])
+    return {arm: sorted(ids) for arm, ids in out.items()}
+
+
+def _numbered(folder: Path, stem: str) -> list[Path]:
+    files = sorted(folder.glob(f"{stem}_*.json"))
+    return [p for p in files if re.fullmatch(rf"{stem}_\d+\.json", p.name)]
+
+
+def load_run(raw_root: Path, run_id: str) -> dict:
+    """A run's step and summary records, in order, and a digest of the files read."""
+    folder = raw_root / run_id / "harness"
+    if not folder.is_dir():
+        raise Refused(f"no harness folder for {run_id} under {raw_root}")
+    step_files = _numbered(folder, "step")
+    comp_files = _numbered(folder, "compaction")
+    if not step_files:
+        raise Refused(f"{run_id}: no step files")
+    digest = hashlib.sha256()
+    steps, comps = [], []
+    for p in step_files + comp_files:
+        data = p.read_bytes()
+        digest.update(p.name.encode() + b"\0" + data + b"\0")
+        (steps if p.name.startswith("step_") else comps).append(json.loads(data))
+    numbers = [int(s["step"]) for s in steps]
+    if numbers != list(range(1, len(steps) + 1)):
+        raise Refused(f"{run_id}: step files are not numbered 1..{len(steps)}")
+    comps.sort(key=lambda c: int(c["before_step"]))
+    return {"run_id": run_id, "steps": steps, "compactions": comps,
+            "sha256": digest.hexdigest(), "n_step_files": len(step_files),
+            "n_compaction_files": len(comp_files)}
+
+
+# ── reading 1: summaries and the move log ──────────────────────────────────────
+
+
+def mentions(text: str) -> list[str]:
+    """The action labels a summary names, in order, legend lines left out."""
+    out: list[str] = []
+    for line in text.splitlines():
+        if _LEGEND.match(line):
+            continue
+        out.extend(_LABEL.findall(line))
+    return out
+
+
+def kept_suffix(log: list[str], named: list[str]) -> int:
+    """The largest k such that log[-k:] appears as k consecutive items of ``named``."""
+    best = 0
+    for k in range(1, min(len(log), len(named)) + 1):
+        tail = log[-k:]
+        if any(named[i:i + k] == tail for i in range(len(named) - k + 1)):
+            best = k
+        else:
+            break
+    return best
+
+
+def summary_rows(run: dict) -> list[dict]:
+    actions = [str(s.get("parsed_action")) for s in run["steps"]]
+    rows, prev = [], 1
+    for c in run["compactions"]:
+        b = int(c["before_step"])
+        log = actions[:b - 1]
+        named = mentions(c.get("summary") or "")
+        k = kept_suffix(log, named)
+        new = b - prev
+        rows.append({"compaction": int(c["compaction"]), "before_step": b,
+                     "n_log": len(log), "n_new": new, "n_mentions": len(named),
+                     "kept_suffix": k, "full_log": k == len(log), "keeps_new": k >= new,
+                     "summary_chars": len(c.get("summary") or "")})
+        prev = b
+    return rows
+
+
+def _share(n: int, d: int) -> float | None:
+    return round(n / d, 4) if d else None
+
+
+def _median(values: list) -> float | None:
+    return statistics.median(values) if values else None
+
+
+def summarize_summaries(rows: list[dict]) -> dict:
+    n = len(rows)
+    return {
+        "n_summaries": n,
+        "n_full_log": sum(r["full_log"] for r in rows),
+        "n_keeps_new": sum(r["keeps_new"] for r in rows),
+        "n_last_action_named": sum(r["kept_suffix"] >= 1 for r in rows),
+        "share_full_log": _share(sum(r["full_log"] for r in rows), n),
+        "share_keeps_new": _share(sum(r["keeps_new"] for r in rows), n),
+        "median_kept_suffix": _median([r["kept_suffix"] for r in rows]),
+        "median_n_log": _median([r["n_log"] for r in rows]),
+        "median_n_new": _median([r["n_new"] for r in rows]),
+        "median_n_mentions": _median([r["n_mentions"] for r in rows]),
+        "n_mentions_below_log": sum(r["n_mentions"] < r["n_log"] for r in rows),
+        "last_summary": rows[-1] if rows else None,
+    }
+
+
+# ── reading 2: S0's window and notes ───────────────────────────────────────────
+
+
+def is_call(step: dict) -> bool:
+    usage = step.get("usage") or {}
+    return step.get("assistant_response") is not None and int(usage.get("prompt_tokens") or 0) > 0
+
+
+def request_counts(step: dict) -> dict:
+    msgs = step.get("messages_sent") or []
+    users = [m for m in msgs if m.get("role") == "user"]
+    replies = [m for m in msgs if m.get("role") == "assistant"]
+    for m in msgs:
+        if not isinstance(m.get("content"), str):
+            raise Refused(f"step {step.get('step')}: a message whose content is not text")
+    notes = [len(context.notes_text(m["content"])) for m in replies]
+    return {"steps_held": len(users), "replies_held": len(replies),
+            "frames_held": sum(len(_FRAME.findall(m["content"])) for m in users),
+            "newest_frames": len(_FRAME.findall(users[-1]["content"])) if users else 0,
+            "chars": sum(len(m["content"]) for m in msgs),
+            "notes_lengths": notes,
+            "has_notes": any(n >= context.NOTES_MIN_CHARS for n in notes)}
+
+
+def d5_steps(sizes: dict[int, int], t_newest: int) -> int | None:
+    """D5's step count at a call whose newest observation is step ``t_newest``; None when a
+    needed step's size is unknown."""
+    if t_newest not in sizes:
+        return None
+    lines = []
+    for t in range(t_newest + 1):
+        if t not in sizes:
+            lines.append(None)
+        else:
+            lines.append({"data": {"frame": [None] * sizes[t]}})
+    # window_steps walks back from the newest step and stops at the first step that would
+    # pass W, so only the steps it reaches need a size.
+    total, k = sizes[t_newest], 1
+    for t in range(t_newest - 1, -1, -1):
+        if lines[t] is None:
+            return None
+        if total + sizes[t] > history.WINDOW_FRAMES:
+            break
+        total += sizes[t]
+        k += 1
+    known = [ln if ln is not None else {"data": {"frame": []}} for ln in lines]
+    via_realplay = len(history.window_steps(known, t_newest))
+    if via_realplay != k:  # the walk above and arc/realplay's D5 must agree
+        raise AssertionError(f"D5 mismatch at step {t_newest}: {k} != {via_realplay}")
+    return k
+
+
+def window_rows(run: dict) -> list[dict]:
+    steps = run["steps"]
+    calls = [s for s in steps if is_call(s)]
+    # step t's observation (t = 0 is the opening observation) is the newest user turn of the
+    # call at step t + 1
+    sizes = {}
+    counts = {}
+    for s in calls:
+        c = request_counts(s)
+        counts[int(s["step"])] = c
+        sizes[int(s["step"]) - 1] = c["newest_frames"]
+    rows = []
+    for s in calls:
+        n = int(s["step"])
+        c = counts[n]
+        d5 = d5_steps(sizes, n - 1)
+        rows.append({"step": n, **{k: c[k] for k in ("steps_held", "replies_held",
+                                                     "frames_held", "chars", "has_notes")},
+                     "max_notes": max(c["notes_lengths"]) if c["notes_lengths"] else 0,
+                     "d5_steps": d5,
+                     "d5_agrees": None if d5 is None else d5 == c["steps_held"]})
+    return rows
+
+
+def _stats(values: list[int]) -> dict | None:
+    if not values:
+        return None
+    s = sorted(values)
+    return {"median": statistics.median(s), "min": s[0], "max": s[-1], "n": len(s)}
+
+
+def summarize_window(rows: list[dict]) -> dict:
+    n = len(rows)
+    steps = [r["steps_held"] for r in rows]
+    compared = [r for r in rows if r["d5_agrees"] is not None]
+    return {
+        "n_calls": n,
+        "steps_held": _stats(steps),
+        "frames_held": _stats([r["frames_held"] for r in rows]),
+        "chars": _stats([r["chars"] for r in rows]),
+        "steps_held_counts": {str(k): steps.count(k) for k in sorted(set(steps))},
+        "n_one_step": steps.count(1),
+        "share_one_step": _share(steps.count(1), n),
+        "n_with_reply": sum(r["replies_held"] >= 1 for r in rows),
+        "n_notes_in_context": sum(r["has_notes"] for r in rows),
+        "share_notes_in_context": _share(sum(r["has_notes"] for r in rows), n),
+        "n_replies_not_steps_minus_one": sum(r["replies_held"] != r["steps_held"] - 1
+                                             for r in rows),
+        "n_over_cap": sum(r["chars"] > S0_CAP_CHARS for r in rows),
+        "d5": {"n_compared": len(compared), "n_not_compared": n - len(compared),
+               "n_agree": sum(r["d5_agrees"] for r in compared),
+               "share_agree": _share(sum(r["d5_agrees"] for r in compared), len(compared)),
+               "n_d5_more": sum(r["d5_steps"] > r["steps_held"] for r in compared),
+               "n_d5_fewer": sum(r["d5_steps"] < r["steps_held"] for r in compared)},
+    }
+
+
+# ── the whole reading ──────────────────────────────────────────────────────────
+
+
+def build(r14_dir: Path, raw_root: Path) -> dict:
+    runs = counted_runs(r14_dir)
+    for arm, want in (("S0", 3), ("S1", 3), ("S4", 1)):
+        if len(runs[arm]) != want:
+            raise Refused(f"{arm}: {len(runs[arm])} counted runs, R14 registers {want}")
+    loaded = {rid: load_run(raw_root, rid) for arm in runs for rid in runs[arm]}
+
+    summaries = {}
+    for arm in ("S1", "S4"):
+        for rid in runs[arm]:
+            rows = summary_rows(loaded[rid])
+            summaries[rid] = {"arm": arm, **summarize_summaries(rows), "rows": rows}
+    s1_rows = [r for rid in runs["S1"] for r in summaries[rid]["rows"]]
+
+    windows = {}
+    for rid in runs["S0"]:
+        rows = window_rows(loaded[rid])
+        n_steps = len(loaded[rid]["steps"])
+        windows[rid] = {"n_steps": n_steps, "n_no_call": n_steps - len(rows),
+                        **summarize_window(rows), "rows": rows}
+    s0_rows = [r for rid in runs["S0"] for r in windows[rid]["rows"]]
+
+    return {
+        "prereg": "PREREG.md §17.14 (amendment R14), Analysis, Secondary readings",
+        "exploratory": True,
+        "method_written": "2026-12-06, after R14's outcomes were seen (module docstring)",
+        "inputs": {"r14_output": str(r14_dir).replace("\\", "/"),
+                   "raw_root": str(raw_root).replace("\\", "/"),
+                   "runs": {rid: {"sha256": loaded[rid]["sha256"],
+                                  "n_step_files": loaded[rid]["n_step_files"],
+                                  "n_compaction_files": loaded[rid]["n_compaction_files"]}
+                            for rid in sorted(loaded)}},
+        "counted_runs": runs,
+        "summaries": {"per_run": summaries, "s1_pooled": summarize_summaries(s1_rows)},
+        "s0_window": {"per_run": windows, "pooled": summarize_window(s0_rows)},
+        "beside": {
+            "route_a_other_settings": "median call 1 step and 7 frames in each of five "
+                                      "settings' published G50T Standard runs (§17.14)",
+            "gemini_published_standard": "one step at 47.9% of measured calls, median 2 "
+                                         "steps and 8 frames (§17.14 change 8)"},
+    }
+
+
+def _pct(x: float | None) -> str:
+    return "-" if x is None else f"{100 * x:.1f}%"
+
+
+def render_md(out: dict) -> str:
+    L = ["# R14's secondary readings from the recordings (exploratory)", "",
+         ("PREREG.md §17.14 registers these readings without a method. The method "
+          "(`analysis/r14_secondary.py`) was written after R14's outcomes were seen. "
+          "Descriptive only."), "",
+         "## S1's summaries and the move log", "",
+         "A string match on action labels, so a lower bound on what a summary keeps.", "",
+         ("| Run | Arm | Summaries | Full log | Keeps its new moves | Last action named | "
+          "Median kept suffix | Median log length | Median mentions |"),
+         "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for rid, s in out["summaries"]["per_run"].items():
+        L.append(f"| {rid} | {s['arm']} | {s['n_summaries']} | {s['n_full_log']} | "
+                 f"{s['n_keeps_new']} | {s['n_last_action_named']} | "
+                 f"{s['median_kept_suffix']} | {s['median_n_log']} | "
+                 f"{s['median_n_mentions']} |")
+    p = out["summaries"]["s1_pooled"]
+    pooled_s1 = (f"S1 pooled: {p['n_summaries']} summaries, {p['n_full_log']} keep the full "
+                 f"log ({_pct(p['share_full_log'])}), {p['n_keeps_new']} keep their new moves "
+                 f"({_pct(p['share_keeps_new'])}), {p['n_mentions_below_log']} name fewer "
+                 f"labels than the log has actions.")
+    L += ["", pooled_s1, "", "## S0's window and notes", "",
+          "Counted from each call's request (`messages_sent`).", "",
+          ("| Run | Calls | One step | Steps held (median, max) | Frames held (median, max) "
+           "| Notes in context | D5 agrees |"),
+          "|---|---:|---:|---|---|---:|---:|"]
+    for rid, w in out["s0_window"]["per_run"].items():
+        L.append(f"| {rid} | {w['n_calls']} | {w['n_one_step']} "
+                 f"({_pct(w['share_one_step'])}) | {w['steps_held']['median']}, "
+                 f"{w['steps_held']['max']} | {w['frames_held']['median']}, "
+                 f"{w['frames_held']['max']} | {w['n_notes_in_context']} "
+                 f"({_pct(w['share_notes_in_context'])}) | {w['d5']['n_agree']} of "
+                 f"{w['d5']['n_compared']} |")
+    q = out["s0_window"]["pooled"]
+    pooled_s0 = (f"S0 pooled: {q['n_calls']} calls, steps held {q['steps_held_counts']}, "
+                 f"notes in context at {q['n_notes_in_context']} "
+                 f"({_pct(q['share_notes_in_context'])}).")
+    beside = ("Beside, from §17.14 and not recomputed: "
+              + out["beside"]["route_a_other_settings"]
+              + ". Gemini 3.8 Flash's published Standard run: "
+              + out["beside"]["gemini_published_standard"] + ".")
+    L += ["", pooled_s0, "", beside, ""]
+    return "\n".join(L)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--r14", type=Path, default=R14_OUTPUT)
+    ap.add_argument("--raw-root", type=Path, default=RAW_ROOT)
+    ap.add_argument("--no-write", action="store_true")
+    a = ap.parse_args(argv)
+    now = datetime.now(UTC)
+    r14_dir = a.r14 if a.r14.is_absolute() else REPO_ROOT / a.r14
+    raw_root = a.raw_root if a.raw_root.is_absolute() else REPO_ROOT / a.raw_root
+    try:
+        out = build(r14_dir, raw_root)
+    except Refused as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    out["inputs"]["r14_output"] = str(a.r14).replace("\\", "/")
+    out["inputs"]["raw_root"] = str(a.raw_root).replace("\\", "/")
+    md = render_md(out)
+    print(md)
+    if a.no_write:
+        return 0
+    run_id = now.strftime("%Y%m%dT%H%M%SZ")
+    d = REPO_ROOT / "results" / EXPERIMENT / run_id
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
+                                    encoding="utf-8", newline="\n")
+    (d / "summary.md").write_text(md, encoding="utf-8", newline="\n")
+    runmeta.write_meta(
+        d, git=runmeta.git_state(), experiment=EXPERIMENT, run_id=run_id,
+        cell_or_config="r14", config={"r14_output": out["inputs"]["r14_output"],
+                                      "raw_root": out["inputs"]["raw_root"]},
+        model_requested=None, model_returned=None, reasoning_effort=None,
+        reasoning_context_requested=None, reasoning_context_echoed=None, template_id=None,
+        repeat_index=0, seeds={}, started_utc=now.isoformat(timespec="seconds"),
+        finished_utc=runmeta.utc_now(), exit_reason="completed", tokens=None, cost_usd=0.0,
+        raw_transcript_path=out["inputs"]["raw_root"],
+        outputs=["summary.json", "summary.md", "meta.json"], paid_calls=0)
+    print(f"wrote {d}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

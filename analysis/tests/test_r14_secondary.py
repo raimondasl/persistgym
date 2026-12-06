@@ -153,7 +153,7 @@ def test_window_rows_and_d5(tmp_path):
     w = rs.summarize_window(rows)
     assert w["n_calls"] == 4 and w["n_one_step"] == 3 and w["n_notes_in_context"] == 1
     assert w["d5"] == {"n_compared": 3, "n_not_compared": 1, "n_agree": 2,
-                       "share_agree": 0.6667, "n_d5_more": 1, "n_d5_fewer": 0}
+                       "share_agree": 0.666667, "n_d5_more": 1, "n_d5_fewer": 0}
     assert w["n_replies_not_steps_minus_one"] == 0
 
 
@@ -222,6 +222,10 @@ def test_main_no_write_prints_and_writes_nothing(tmp_path, capsys, monkeypatch):
     assert rs.main(["--r14", str(r14), "--raw-root", str(raw), "--no-write"]) == 0
     assert "S0 pooled" in capsys.readouterr().out
     assert not (tmp_path / "results").exists()
+
+
+def test_percentages_are_rounded_once():
+    assert rs._pct(rs._share(28, 54)) == "51.9%"   # 51.85...%, not 0.5185 -> 51.8%
 
 
 def test_main_refusal_exits_2(tmp_path, capsys):

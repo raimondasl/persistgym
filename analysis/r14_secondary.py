@@ -196,7 +196,8 @@ def summary_rows(run: dict) -> list[dict]:
 
 
 def _share(n: int, d: int) -> float | None:
-    return round(n / d, 4) if d else None
+    # six places, so that a one-decimal percentage printed from it is not rounded twice
+    return round(n / d, 6) if d else None
 
 
 def _median(values: list) -> float | None:

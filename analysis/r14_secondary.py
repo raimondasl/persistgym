@@ -55,6 +55,16 @@ them, described only, since the Provider Adapter also summarizes on G50T).
   for moves written as labels. It reads the summaries only, not whether the model later used
   them.
 
+**Reading 1b, the S1 summaries read by meaning** (``--read``, default `READ_FILE`, added on
+2026-12-06 after the first run, see Changes below). The label match cannot see moves kept in
+words, so every S1 summary was also read in full and coded by hand in a committed file: what
+move record it keeps (A the full log, B all moves but one, C a per-move record of the current
+attempt only, since the latest RESET, ACTION5 rewind or restart, D only the last one to four
+moves and the position) and how it names the newest move (done, plan or ambiguous). The file
+states its rule and who coded it. This script only counts the codes, per run and pooled, and
+sets them beside each summary's log length. A file that does not code exactly the counted S1
+runs' summaries is refused.
+
 **Reading 2, S0's window and notes** (S0's 3 counted runs), read from the requests
 themselves, which hold exactly what the model was shown.
 - **A call** is a step with a reply (``assistant_response`` not null) and a non-zero
@@ -94,6 +104,8 @@ themselves, which hold exactly what the model was shown.
   ``n_newest_label_appears``), that the digest was described wrongly (now described as the
   code does it), and that the step before an automatic RESET is held by a later call. The last
   finding added ``d5_all``, reported beside the method's ``d5``, which is unchanged.
+- The same check read every S1 summary in full. Its codes became Reading 1b's file, which
+  this script counts.
 """
 
 from __future__ import annotations
@@ -116,6 +128,9 @@ from common import runmeta
 REPO_ROOT = Path(__file__).resolve().parents[1]
 R14_OUTPUT = Path("results/r14/20261206T041841Z")
 RAW_ROOT = Path("results/raw/arc_g50t")
+READ_FILE = Path("results/r14_secondary/read/s1_summaries_read.json")
+RECORDS = ("A", "B", "C", "D")
+NEWEST = ("done", "plan", "ambiguous")
 EXPERIMENT = "r14_secondary"
 S0_CAP_CHARS = 175_000
 
@@ -243,6 +258,44 @@ def summarize_summaries(rows: list[dict]) -> dict:
         "n_mentions_below_log": sum(r["n_mentions"] < r["n_log"] for r in rows),
         "last_summary": rows[-1] if rows else None,
     }
+
+
+def read_counts(path: Path, summaries: dict) -> dict:
+    """Reading 1b: count the hand codes of ``path`` against the S1 summaries' rows."""
+    if not path.is_file():
+        raise Refused(f"no {path}")
+    coded = json.loads(path.read_text(encoding="utf-8"))
+    want = {(rid, r["compaction"]): r for rid, s in summaries.items() if s["arm"] == "S1"
+            for r in s["rows"]}
+    got = {}
+    for row in coded["rows"]:
+        key = (row["run_id"], int(row["compaction"]))
+        if key in got:
+            raise Refused(f"{path}: {key} coded twice")
+        if row["record"] not in RECORDS or row["newest"] not in NEWEST:
+            raise Refused(f"{path}: {key} has an unknown code")
+        got[key] = row
+    if set(got) != set(want):
+        raise Refused(f"{path} does not code exactly the counted S1 summaries "
+                      f"({len(set(want) - set(got))} missing, {len(set(got) - set(want))} "
+                      f"extra)")
+
+    def tally(keys) -> dict:
+        keys = list(keys)
+        n_log = {r: [want[k]["n_log"] for k in keys if got[k]["record"] == r] for r in RECORDS}
+        return {"n": len(keys),
+                "record": {r: len(n_log[r]) for r in RECORDS},
+                "newest": {x: sum(got[k]["newest"] == x for k in keys) for x in NEWEST},
+                "record_n_log_max": {r: (max(v) if v else None) for r, v in n_log.items()},
+                "n_log_over_8": sum(want[k]["n_log"] > 8 for k in keys),
+                "n_log_over_8_A_or_B": sum(want[k]["n_log"] > 8
+                                           and got[k]["record"] in ("A", "B") for k in keys)}
+
+    runs = sorted({k[0] for k in want})
+    return {"file": str(path).replace("\\", "/"), "who": coded.get("who"),
+            "rule": coded.get("rule"),
+            "per_run": {rid: tally(k for k in want if k[0] == rid) for rid in runs},
+            "pooled": tally(want)}
 
 
 # ── reading 2: S0's window and notes ───────────────────────────────────────────
@@ -374,7 +427,7 @@ def summarize_window(rows: list[dict]) -> dict:
 # ── the whole reading ──────────────────────────────────────────────────────────
 
 
-def build(r14_dir: Path, raw_root: Path) -> dict:
+def build(r14_dir: Path, raw_root: Path, read_file: Path | None = None) -> dict:
     runs = counted_runs(r14_dir)
     for arm, want in (("S0", 3), ("S1", 3), ("S4", 1)):
         if len(runs[arm]) != want:
@@ -387,6 +440,7 @@ def build(r14_dir: Path, raw_root: Path) -> dict:
             rows = summary_rows(loaded[rid])
             summaries[rid] = {"arm": arm, **summarize_summaries(rows), "rows": rows}
     s1_rows = [r for rid in runs["S1"] for r in summaries[rid]["rows"]]
+    read = read_counts(read_file, summaries) if read_file is not None else None
 
     windows = {}
     for rid in runs["S0"]:
@@ -408,6 +462,7 @@ def build(r14_dir: Path, raw_root: Path) -> dict:
                             for rid in sorted(loaded)}},
         "counted_runs": runs,
         "summaries": {"per_run": summaries, "s1_pooled": summarize_summaries(s1_rows)},
+        "summaries_read": read,
         "s0_window": {"per_run": windows, "pooled": summarize_window(s0_rows)},
         "beside": {
             "route_a_other_settings": "median call 1 step and 7 frames in each of five "
@@ -443,7 +498,24 @@ def render_md(out: dict) -> str:
                  f"log by label ({_pct(p['share_full_log'])}), {p['n_keeps_new']} match their "
                  f"new moves ({_pct(p['share_keeps_new'])}, plan lines included), "
                  f"{p['n_mentions_below_log']} name fewer labels than the log has actions.")
-    L += ["", pooled_s1, "", "## S0's window and notes", "",
+    L += ["", pooled_s1, ""]
+    rd = out.get("summaries_read")
+    if rd:
+        L += ["### Read by meaning (a hand coding, `" + rd["file"] + "`)", "",
+              ("Record kept: A the full log, B all moves but one, C the current attempt's "
+               "moves only, D the last few moves and the position. Newest move: named as "
+               "done, only as the plan, or ambiguous."), "",
+              "| Run | Summaries | A | B | C | D | Done | Plan | Ambiguous | Longest log coded A |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for rid, t in [*rd["per_run"].items(), ("pooled", rd["pooled"])]:
+            rec, nw = t["record"], t["newest"]
+            L.append(f"| {rid} | {t['n']} | {rec['A']} | {rec['B']} | {rec['C']} | {rec['D']} "
+                     f"| {nw['done']} | {nw['plan']} | {nw['ambiguous']} | "
+                     f"{t['record_n_log_max']['A']} |")
+        p2 = rd["pooled"]
+        L += ["", (f"Of the {p2['n_log_over_8']} summaries whose log has more than 8 actions, "
+                   f"{p2['n_log_over_8_A_or_B']} keep the full log or all moves but one."), ""]
+    L += ["## S0's window and notes", "",
           "Counted from each call's request (`messages_sent`).", "",
           ("| Run | Calls | One step | Steps held (median, max) | Frames held (median, max) "
            "| Notes in context | D5 agrees | D5 agrees, every held turn |"),
@@ -472,18 +544,22 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--r14", type=Path, default=R14_OUTPUT)
     ap.add_argument("--raw-root", type=Path, default=RAW_ROOT)
+    ap.add_argument("--read", type=Path, default=READ_FILE)
     ap.add_argument("--no-write", action="store_true")
     a = ap.parse_args(argv)
     now = datetime.now(UTC)
     r14_dir = a.r14 if a.r14.is_absolute() else REPO_ROOT / a.r14
     raw_root = a.raw_root if a.raw_root.is_absolute() else REPO_ROOT / a.raw_root
+    read_file = a.read if a.read.is_absolute() else REPO_ROOT / a.read
     try:
-        out = build(r14_dir, raw_root)
+        out = build(r14_dir, raw_root, read_file)
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
     out["inputs"]["r14_output"] = str(a.r14).replace("\\", "/")
     out["inputs"]["raw_root"] = str(a.raw_root).replace("\\", "/")
+    out["inputs"]["read"] = str(a.read).replace("\\", "/")
+    out["summaries_read"]["file"] = out["inputs"]["read"]
     md = render_md(out)
     print(md)
     if a.no_write:
@@ -497,7 +573,8 @@ def main(argv: list[str] | None = None) -> int:
     runmeta.write_meta(
         d, git=runmeta.git_state(), experiment=EXPERIMENT, run_id=run_id,
         cell_or_config="r14", config={"r14_output": out["inputs"]["r14_output"],
-                                      "raw_root": out["inputs"]["raw_root"]},
+                                      "raw_root": out["inputs"]["raw_root"],
+                                      "read": out["inputs"]["read"]},
         model_requested=None, model_returned=None, reasoning_effort=None,
         reasoning_context_requested=None, reasoning_context_echoed=None, template_id=None,
         repeat_index=0, seeds={}, started_utc=now.isoformat(timespec="seconds"),

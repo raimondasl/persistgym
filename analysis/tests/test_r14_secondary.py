@@ -187,6 +187,17 @@ def test_d5_matches_realplay_window_steps():
 # ── the whole reading ──────────────────────────────────────────────────────────
 
 
+def _read_file(tmp: Path, rows: list[dict]) -> Path:
+    p = tmp / "read.json"
+    p.write_text(json.dumps({"who": "test", "rule": {}, "rows": rows}), encoding="utf-8")
+    return p
+
+
+S1_READ = [{"run_id": "B-S1-1", "compaction": 1, "record": "A", "newest": "done"},
+           {"run_id": "B-S1-2", "compaction": 1, "record": "C", "newest": "plan"},
+           {"run_id": "B-S1-3", "compaction": 1, "record": "D", "newest": "ambiguous"}]
+
+
 def _full(tmp: Path) -> tuple[Path, Path]:
     raw = tmp / "raw"
     runs = {"S0": ["A-S0-1", "A-S0-2", "A-S0-3"], "S1": ["B-S1-1", "B-S1-2", "B-S1-3"],
@@ -197,6 +208,31 @@ def _full(tmp: Path) -> tuple[Path, Path]:
         _write_run(raw, rid, [_step(i, "ACTION4") for i in range(1, 4)],
                    [{"compaction": 1, "before_step": 3, "summary": "ACTION4 ACTION4"}])
     return _r14(tmp, runs), raw
+
+
+def test_read_counts(tmp_path):
+    r14, raw = _full(tmp_path)
+    out = rs.build(r14, raw, _read_file(tmp_path, S1_READ))
+    p = out["summaries_read"]["pooled"]
+    assert p["n"] == 3 and p["record"] == {"A": 1, "B": 0, "C": 1, "D": 1}
+    assert p["newest"] == {"done": 1, "plan": 1, "ambiguous": 1}
+    assert p["record_n_log_max"] == {"A": 2, "B": None, "C": 2, "D": 2}
+    assert p["n_log_over_8"] == 0 and p["n_log_over_8_A_or_B"] == 0
+    assert out["summaries_read"]["per_run"]["B-S1-2"]["record"]["C"] == 1
+    assert "### Read by meaning" in rs.render_md(out)
+
+
+@pytest.mark.parametrize("rows,match", [
+    (S1_READ[:2], "1 missing, 0 extra"),
+    (S1_READ + [{"run_id": "C-S4-1", "compaction": 1, "record": "A", "newest": "done"}],
+     "0 missing, 1 extra"),
+    (S1_READ + S1_READ[:1], "coded twice"),
+    ([{**S1_READ[0], "record": "E"}] + S1_READ[1:], "unknown code"),
+])
+def test_read_file_must_code_exactly_the_s1_summaries(tmp_path, rows, match):
+    r14, raw = _full(tmp_path)
+    with pytest.raises(rs.Refused, match=match):
+        rs.build(r14, raw, _read_file(tmp_path, rows))
 
 
 def test_build_reads_counted_runs_only_and_pools(tmp_path):
@@ -239,7 +275,9 @@ def test_step_numbering_gap_is_refused(tmp_path):
 def test_main_no_write_prints_and_writes_nothing(tmp_path, capsys, monkeypatch):
     r14, raw = _full(tmp_path)
     monkeypatch.setattr(rs, "REPO_ROOT", tmp_path)
-    assert rs.main(["--r14", str(r14), "--raw-root", str(raw), "--no-write"]) == 0
+    read = _read_file(tmp_path, S1_READ)
+    assert rs.main(["--r14", str(r14), "--raw-root", str(raw), "--read", str(read),
+                    "--no-write"]) == 0
     assert "S0 pooled" in capsys.readouterr().out
     assert not (tmp_path / "results").exists()
 

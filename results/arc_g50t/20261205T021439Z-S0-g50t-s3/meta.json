@@ -1,0 +1,193 @@
+{
+  "experiment": "arc_g50t",
+  "run_id": "20261205T021439Z-S0-g50t-s3",
+  "cell_or_config": "S0",
+  "config": {
+    "id": "google-gemini-3-8-flash-high",
+    "agent": {
+      "MAX_ACTIONS_BASELINE_MULTIPLIER": 5.0,
+      "MAX_CONTEXT_LENGTH": 175000
+    },
+    "runtime": {
+      "sdk": "google-genai",
+      "api": "interactions",
+      "state": "manual_rolling"
+    },
+    "client": {
+      "api_key_env": "GOOGLE_API_KEY",
+      "transport_retry": {
+        "status_codes": [
+          429,
+          503
+        ],
+        "initial_delay_seconds": 2.0,
+        "max_delay_seconds": 60.0,
+        "max_wait_seconds": 1800.0,
+        "jitter_ratio": 0.25
+      }
+    },
+    "request": {
+      "model": "gemini-3.8-flash",
+      "store": false,
+      "service_tier": "standard",
+      "generation_config": {
+        "max_output_tokens": 65536,
+        "thinking_level": "high",
+        "thinking_summaries": "auto"
+      }
+    },
+    "pricing": {
+      "input": 0.75,
+      "output": 3.75
+    }
+  },
+  "model_requested": "gemini-3.8-flash",
+  "model_returned": [
+    "gemini-3.8-flash"
+  ],
+  "reasoning_effort": {
+    "thinking_level": "high"
+  },
+  "reasoning_context_requested": null,
+  "reasoning_context_echoed": null,
+  "template_id": "g50t-5849a774",
+  "repeat_index": 3,
+  "seeds": {
+    "replicate_seed": 3,
+    "note": "labels the replicate; not sent to the model"
+  },
+  "started_utc": "2026-12-05T02:15:17+00:00",
+  "finished_utc": "2026-12-05T06:38:06+00:00",
+  "exit_reason": "UNKNOWN",
+  "agent_exit_reason": null,
+  "tokens": {
+    "input_tokens": 7572192,
+    "cached_input_tokens": 2758870,
+    "output_tokens": 2045119,
+    "reasoning_tokens": 2032993
+  },
+  "cost_usd": {
+    "list": 13.34834,
+    "billed_est": 11.486103,
+    "basis": "billed estimate primary (D23); list = ARC's no-cache accounting",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "price_source_date": "2026-09-30",
+    "costs_csv_row_appended": true
+  },
+  "raw_transcript_path": "results/raw/arc_g50t/20261205T021439Z-S0-g50t-s3",
+  "config_freeze": {
+    "labels": [
+      "S0"
+    ],
+    "sha256": {
+      "S0": "615ea035324fdcdb114b00cfcf7eab55c56ea97b5d8808c12ad9097e93992dda"
+    },
+    "patch_series_sha256": "40ec95ec32560f012baace31911803677cfd664224190e38c8d8b479c820d23b",
+    "patched_commit": "b716253e7da484b4eb402420ec511f2ce36229fe",
+    "patched_tree": "ca0a64fe953ccedff5412eec5b62b9c38c2a0d15",
+    "pinned_commit": "4ca00e607e3364a501fcbf7d1b7537dd2729cec3"
+  },
+  "service_tier": {
+    "requested": "standard",
+    "served": {
+      "standard": 74
+    }
+  },
+  "latency": {
+    "n_ok_calls": 77,
+    "median_s": 212.516,
+    "p90_s": 303.062,
+    "max_s": 365.328
+  },
+  "n_calls": 77,
+  "n_http_requests": 77,
+  "approved_block": "10-r14",
+  "planned_usd": 42.2,
+  "phase": "1b",
+  "cost_cap_usd": 42.2,
+  "hold_placed": false,
+  "rerun_of": null,
+  "r7_replaces": null,
+  "paid": true,
+  "config_id": "google-gemini-3-8-flash-high",
+  "game_requested": "g50t-5849a774",
+  "arc_environment": {
+    "kind": "remote",
+    "base_url": "https://three.arcprize.org"
+  },
+  "requested_service_tier": "standard",
+  "service_tiers_served": {
+    "standard": 74
+  },
+  "reported_models": [
+    "gemini-3.8-flash"
+  ],
+  "n_compactions": 0,
+  "context_trims": null,
+  "transport_retry": {
+    "policy": {
+      "status_codes": [
+        429,
+        503
+      ],
+      "initial_delay_seconds": 2.0,
+      "max_delay_seconds": 60.0,
+      "max_wait_seconds": 1800.0,
+      "jitter_ratio": 0.25
+    },
+    "throttled_responses": 0,
+    "retries": 0,
+    "wait_seconds": 0.0,
+    "longest_episode_seconds": 0.0,
+    "passed_through": 0,
+    "deadline_passthroughs": 0
+  },
+  "cost_guard": {
+    "max_usd": 42.2,
+    "estimated_cost_usd": 13.34834
+  },
+  "wall_clock_s": null,
+  "inner_error": null,
+  "interrupted": false,
+  "truncation_limits": {
+    "max_actions": 150,
+    "after_summary_turns": null,
+    "stop_at_levels_completed": 1
+  },
+  "unrecorded_usage": null,
+  "outcome": {
+    "scorecard_id": null,
+    "game_id_served": null,
+    "n_steps": 74,
+    "action_counter": null,
+    "levels_completed": null,
+    "truncation": null,
+    "outcome": null
+  },
+  "accounted_after_kill": {
+    "by": "arc/account_killed.py",
+    "cause": "the PC restarted at about 06:39Z and killed the launcher and harness after 74 model steps",
+    "accounted_utc": "2026-12-05T18:01:52+00:00",
+    "last_activity_utc": "2026-12-05T06:38:06+00:00",
+    "scratch_folder": "arcrun-pkzhilwo",
+    "what": "the launcher was killed before its accounting ran, so it wrote no costs row and no meta.json. This tool wrote both, and the copy in results/raw/, from the harness files in the run's scratch folder, with the launcher's own code",
+    "missing": "a model request in flight when the run was killed has no record in the harness files, so if the provider billed it, the usage and cost here leave it out",
+    "started_utc_from": "the scratch folder's creation time: the launcher takes its own start right after it makes that folder",
+    "finished_utc_from": "the newest modification time among the scratch folder's files (the run's last recorded activity)",
+    "git_state_from": "the command line (--git-commit, --git-dirty)",
+    "prereg_version_from": "PREREG.md at the run's commit",
+    "sdk_versions_from": "this environment's, when the run was accounted for",
+    "costs_row_timestamp": "the time of the accounting"
+  },
+  "config_hash": "615ea035324fdcdb114b00cfcf7eab55c56ea97b5d8808c12ad9097e93992dda",
+  "prereg_version": "1.0",
+  "sdk_versions": {
+    "openai": "3.22.1",
+    "anthropic": "1.15.0",
+    "google-genai": null,
+    "arc-agi": "0.9.8",
+    "tiktoken": "0.14.0"
+  },
+  "git_commit": "2d613b3ab7e7b9ee8e4c7c877c3243cd091020cc",
+  "git_dirty": true
+}

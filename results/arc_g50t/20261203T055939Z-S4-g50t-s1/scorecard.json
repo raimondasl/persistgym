@@ -1,0 +1,92 @@
+{
+  "source_url": null,
+  "tags": [
+    "persistgym",
+    "arc_g50t",
+    "S4",
+    "seed-1",
+    "20261203T055939Z-S4-g50t-s1",
+    "agent",
+    "benchmarkingagent"
+  ],
+  "opaque": null,
+  "card_id": "d670f0f5-4f1d-43e8-92b6-187d0e10036e",
+  "score": 3.571428571428571,
+  "environments": [
+    {
+      "id": "g50t-5849a774",
+      "runs": [
+        {
+          "id": null,
+          "guid": "7bd8904f-43bd-4806-b3bd-e8a2f4cbcda2",
+          "score": 3.571428571428571,
+          "levels_completed": 1,
+          "actions": 47,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "completed": false,
+          "level_scores": [
+            115.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            47,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            78,
+            175,
+            179,
+            230,
+            96,
+            54,
+            67
+          ],
+          "number_of_levels": null,
+          "number_of_environments": 0,
+          "message": null
+        }
+      ],
+      "score": 3.571428571428571,
+      "actions": 47,
+      "levels_completed": 1,
+      "completed": false,
+      "level_count": 7,
+      "resets": 1
+    }
+  ],
+  "tags_scores": [
+    {
+      "id": "keyboard",
+      "guid": null,
+      "score": 3.571428571428571,
+      "levels_completed": 1,
+      "actions": 47,
+      "resets": null,
+      "state": null,
+      "completed": null,
+      "level_scores": null,
+      "level_actions": null,
+      "level_baseline_actions": null,
+      "number_of_levels": 7,
+      "number_of_environments": 1,
+      "message": null
+    }
+  ],
+  "competition_mode": false,
+  "total_environments_completed": 0,
+  "total_environments": 1,
+  "total_levels_completed": 1,
+  "total_levels": 7,
+  "total_actions": 47
+}

@@ -1,0 +1,92 @@
+{
+  "source_url": null,
+  "tags": [
+    "persistgym",
+    "arc_g50t",
+    "S1",
+    "seed-1",
+    "20261204T004553Z-S1-g50t-s1",
+    "agent",
+    "benchmarkingagent"
+  ],
+  "opaque": null,
+  "card_id": "0ba299e5-35a2-49a6-989a-d940045f66a8",
+  "score": 3.571428571428571,
+  "environments": [
+    {
+      "id": "g50t-5849a774",
+      "runs": [
+        {
+          "id": null,
+          "guid": "6a13f4fe-1e46-4c40-864f-22d3512e1b7c",
+          "score": 3.571428571428571,
+          "levels_completed": 1,
+          "actions": 35,
+          "resets": 1,
+          "state": "NOT_FINISHED",
+          "completed": false,
+          "level_scores": [
+            115.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "level_actions": [
+            35,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "level_baseline_actions": [
+            78,
+            175,
+            179,
+            230,
+            96,
+            54,
+            67
+          ],
+          "number_of_levels": null,
+          "number_of_environments": 0,
+          "message": null
+        }
+      ],
+      "score": 3.571428571428571,
+      "actions": 35,
+      "levels_completed": 1,
+      "completed": false,
+      "level_count": 7,
+      "resets": 1
+    }
+  ],
+  "tags_scores": [
+    {
+      "id": "keyboard",
+      "guid": null,
+      "score": 3.571428571428571,
+      "levels_completed": 1,
+      "actions": 35,
+      "resets": null,
+      "state": null,
+      "completed": null,
+      "level_scores": null,
+      "level_actions": null,
+      "level_baseline_actions": null,
+      "number_of_levels": 7,
+      "number_of_environments": 1,
+      "message": null
+    }
+  ],
+  "competition_mode": false,
+  "total_environments_completed": 0,
+  "total_environments": 1,
+  "total_levels_completed": 1,
+  "total_levels": 7,
+  "total_actions": 35
+}

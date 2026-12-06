@@ -1,0 +1,187 @@
+{
+  "experiment": "arc_g50t",
+  "run_id": "20261204T030905Z-S0-g50t-s2",
+  "cell_or_config": "S0",
+  "config": {
+    "id": "google-gemini-3-8-flash-high",
+    "agent": {
+      "MAX_ACTIONS_BASELINE_MULTIPLIER": 5.0,
+      "MAX_CONTEXT_LENGTH": 175000
+    },
+    "runtime": {
+      "sdk": "google-genai",
+      "api": "interactions",
+      "state": "manual_rolling"
+    },
+    "client": {
+      "api_key_env": "GOOGLE_API_KEY",
+      "transport_retry": {
+        "status_codes": [
+          429,
+          503
+        ],
+        "initial_delay_seconds": 2.0,
+        "max_delay_seconds": 60.0,
+        "max_wait_seconds": 1800.0,
+        "jitter_ratio": 0.25
+      }
+    },
+    "request": {
+      "model": "gemini-3.8-flash",
+      "store": false,
+      "service_tier": "standard",
+      "generation_config": {
+        "max_output_tokens": 65536,
+        "thinking_level": "high",
+        "thinking_summaries": "auto"
+      }
+    },
+    "pricing": {
+      "input": 0.75,
+      "output": 3.75
+    }
+  },
+  "model_requested": "gemini-3.8-flash",
+  "model_returned": [
+    "gemini-3.8-flash"
+  ],
+  "reasoning_effort": {
+    "thinking_level": "high"
+  },
+  "reasoning_context_requested": null,
+  "reasoning_context_echoed": null,
+  "template_id": "g50t-5849a774",
+  "repeat_index": 2,
+  "seeds": {
+    "replicate_seed": 2,
+    "note": "labels the replicate; not sent to the model"
+  },
+  "started_utc": "2026-12-04T03:09:42+00:00",
+  "finished_utc": "2026-12-04T16:45:14+00:00",
+  "exit_reason": "UNKNOWN",
+  "agent_exit_reason": null,
+  "tokens": {
+    "input_tokens": 3610633,
+    "cached_input_tokens": 909483,
+    "output_tokens": 1019714,
+    "reasoning_tokens": 1011879
+  },
+  "cost_usd": {
+    "list": 6.531902,
+    "billed_est": 5.918001,
+    "basis": "billed estimate primary (D23); list = ARC's no-cache accounting",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "price_source_date": "2026-09-30",
+    "costs_csv_row_appended": true
+  },
+  "raw_transcript_path": "results/raw/arc_g50t/20261204T030905Z-S0-g50t-s2",
+  "config_freeze": {
+    "labels": [
+      "S0"
+    ],
+    "sha256": {
+      "S0": "615ea035324fdcdb114b00cfcf7eab55c56ea97b5d8808c12ad9097e93992dda"
+    },
+    "patch_series_sha256": "40ec95ec32560f012baace31911803677cfd664224190e38c8d8b479c820d23b",
+    "patched_commit": "b716253e7da484b4eb402420ec511f2ce36229fe",
+    "patched_tree": "ca0a64fe953ccedff5412eec5b62b9c38c2a0d15",
+    "pinned_commit": "4ca00e607e3364a501fcbf7d1b7537dd2729cec3"
+  },
+  "service_tier": {
+    "requested": "standard",
+    "served": {
+      "standard": 39
+    }
+  },
+  "latency": {
+    "n_ok_calls": 39,
+    "median_s": 234.641,
+    "p90_s": 294.532,
+    "max_s": 315.781
+  },
+  "n_calls": 39,
+  "n_http_requests": 39,
+  "approved_block": "10-r14",
+  "planned_usd": 42.2,
+  "phase": "1b",
+  "cost_cap_usd": 42.2,
+  "hold_placed": false,
+  "rerun_of": null,
+  "r7_replaces": null,
+  "paid": true,
+  "config_id": "google-gemini-3-8-flash-high",
+  "game_requested": "g50t-5849a774",
+  "arc_environment": {
+    "kind": "remote",
+    "base_url": "https://three.arcprize.org"
+  },
+  "requested_service_tier": "standard",
+  "service_tiers_served": {
+    "standard": 39
+  },
+  "reported_models": [
+    "gemini-3.8-flash"
+  ],
+  "n_compactions": 0,
+  "context_trims": null,
+  "transport_retry": {
+    "policy": {
+      "status_codes": [
+        429,
+        503
+      ],
+      "initial_delay_seconds": 2.0,
+      "max_delay_seconds": 60.0,
+      "max_wait_seconds": 1800.0,
+      "jitter_ratio": 0.25
+    },
+    "throttled_responses": 0,
+    "retries": 0,
+    "wait_seconds": 0.0,
+    "longest_episode_seconds": 0.0,
+    "passed_through": 0,
+    "deadline_passthroughs": 0
+  },
+  "cost_guard": {
+    "max_usd": 42.2,
+    "estimated_cost_usd": 6.531902
+  },
+  "wall_clock_s": null,
+  "inner_error": null,
+  "interrupted": true,
+  "truncation_limits": {
+    "max_actions": 150,
+    "after_summary_turns": null,
+    "stop_at_levels_completed": 1
+  },
+  "unrecorded_usage": null,
+  "outcome": {
+    "scorecard_id": "ccb8c95d-44a3-4669-a384-62f65e18fd09",
+    "game_id_served": "g50t-5849a774",
+    "n_steps": 39,
+    "action_counter": 39,
+    "levels_completed": 0,
+    "truncation": {
+      "max_actions": 150,
+      "after_summary_turns": null,
+      "stop_at_levels_completed": 1,
+      "first_summary_before_step": null,
+      "truncated": false,
+      "reason": null,
+      "level_stop_fired": false,
+      "stopped_at_action": null
+    },
+    "outcome": null
+  },
+  "config_hash": "615ea035324fdcdb114b00cfcf7eab55c56ea97b5d8808c12ad9097e93992dda",
+  "prereg_version": "1.0",
+  "sdk_versions": {
+    "openai": "3.22.1",
+    "anthropic": "1.15.0",
+    "google-genai": null,
+    "arc-agi": "0.9.8",
+    "tiktoken": "0.14.0"
+  },
+  "git_commit": "e89d2152c2372b1fec59117628df5657452ccf09",
+  "git_dirty": true
+}

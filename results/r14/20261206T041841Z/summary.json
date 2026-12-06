@@ -1,0 +1,394 @@
+{
+  "generated_utc": "2026-12-06T04:18:41+00:00",
+  "git_commit": "648962578a343578e8435ae1fa651f277b8ffd60",
+  "git_dirty": false,
+  "prereg": "PREREG.md §17.14 (amendment R14)",
+  "prereg_version": "1.0",
+  "status": "FINAL",
+  "provisional_reasons": [],
+  "warnings": [],
+  "inputs": {
+    "results_root": "results",
+    "folder": "arc_g50t/",
+    "runs": [
+      "20261203T055939Z-S4-g50t-s1",
+      "20261203T160639Z-S0-g50t-s1",
+      "20261204T004553Z-S1-g50t-s1",
+      "20261204T014752Z-S1-g50t-s2",
+      "20261204T030905Z-S0-g50t-s2",
+      "20261204T164618Z-S0-g50t-s102",
+      "20261205T021439Z-S0-g50t-s3",
+      "20261205T180220Z-S0-g50t-s103",
+      "20261206T022315Z-S1-g50t-s3"
+    ]
+  },
+  "registered": {
+    "experiment": "arc_g50t",
+    "block": "10-r14",
+    "game": "G50T",
+    "order": [
+      "S4",
+      "S0",
+      "S1",
+      "S1",
+      "S0",
+      "S0",
+      "S1"
+    ],
+    "runs_per_arm": {
+      "S4": 1,
+      "S0": 3,
+      "S1": 3
+    },
+    "max_actions": 150
+  },
+  "closed": false,
+  "final_runs": [],
+  "past_gate": false,
+  "s4_gate": {
+    "state": "passed",
+    "run_id": "20261203T055939Z-S4-g50t-s1",
+    "shows_s0_s1": true
+  },
+  "reading": {
+    "number": 3,
+    "text": "a = 0 and b ≥ 2: consistent with an effect of S1's loss policy. With no difference between the arms, this pattern has a chance of at most about 0.08.",
+    "possible": [
+      3
+    ],
+    "determined": true,
+    "why": "no unknown",
+    "unknowns": {}
+  },
+  "counts": {
+    "S4": {
+      "clears": 1,
+      "no_clears": 0,
+      "censored": 0,
+      "pending": 0,
+      "missing": 0,
+      "registered": 1
+    },
+    "S0": {
+      "clears": 0,
+      "no_clears": 3,
+      "censored": 0,
+      "pending": 0,
+      "missing": 0,
+      "registered": 3
+    },
+    "S1": {
+      "clears": 3,
+      "no_clears": 0,
+      "censored": 0,
+      "pending": 0,
+      "missing": 0,
+      "registered": 3
+    }
+  },
+  "sensitivity": {
+    "note": "each chain's original run in place of its re-run, as is (D19)",
+    "reading": {
+      "number": 3,
+      "text": "a = 0 and b ≥ 2: consistent with an effect of S1's loss policy. With no difference between the arms, this pattern has a chance of at most about 0.08.",
+      "possible": [
+        3
+      ],
+      "determined": true,
+      "why": "no unknown",
+      "unknowns": {}
+    }
+  },
+  "level1_actions": {
+    "S4": [
+      47
+    ],
+    "S0": [],
+    "S1": [
+      35,
+      34,
+      71
+    ]
+  },
+  "order": {
+    "registered": [
+      "S4",
+      "S0",
+      "S1",
+      "S1",
+      "S0",
+      "S0",
+      "S1"
+    ],
+    "observed": [
+      "S4",
+      "S0",
+      "S1",
+      "S1",
+      "S0",
+      "S0",
+      "S1"
+    ],
+    "as_registered": true,
+    "notes": []
+  },
+  "runs": [
+    {
+      "run_id": "20261203T055939Z-S4-g50t-s1",
+      "arm": "S4",
+      "seed": 1,
+      "rerun_of": null,
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-03T05:59:55+00:00",
+      "finished_utc": "2026-12-03T06:42:32+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "cleared",
+      "outcome": "clear",
+      "actions": 47,
+      "level1_actions": 47,
+      "cleared_within_150": true,
+      "wall_clock_s": 2547.306,
+      "cost_billed_usd": 6.319158,
+      "cost_list_usd": 8.157667,
+      "cost_cap_usd": 38.1,
+      "hold_placed": false,
+      "n_compactions": 17,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    },
+    {
+      "run_id": "20261203T160639Z-S0-g50t-s1",
+      "arm": "S0",
+      "seed": 1,
+      "rerun_of": null,
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-03T16:07:19+00:00",
+      "finished_utc": "2026-12-04T00:45:48+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "150 actions",
+      "outcome": "no clear",
+      "actions": 150,
+      "level1_actions": null,
+      "cleared_within_150": false,
+      "wall_clock_s": 31097.968,
+      "cost_billed_usd": 24.100114,
+      "cost_list_usd": 27.179509,
+      "cost_cap_usd": 42.2,
+      "hold_placed": false,
+      "n_compactions": 0,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    },
+    {
+      "run_id": "20261204T004553Z-S1-g50t-s1",
+      "arm": "S1",
+      "seed": 1,
+      "rerun_of": null,
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-04T00:46:30+00:00",
+      "finished_utc": "2026-12-04T01:47:47+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "cleared",
+      "outcome": "clear",
+      "actions": 35,
+      "level1_actions": 35,
+      "cleared_within_150": true,
+      "wall_clock_s": 3669.233,
+      "cost_billed_usd": 5.708907,
+      "cost_list_usd": 6.815689,
+      "cost_cap_usd": 46.1,
+      "hold_placed": false,
+      "n_compactions": 14,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    },
+    {
+      "run_id": "20261204T014752Z-S1-g50t-s2",
+      "arm": "S1",
+      "seed": 2,
+      "rerun_of": null,
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-04T01:48:08+00:00",
+      "finished_utc": "2026-12-04T03:09:00+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "cleared",
+      "outcome": "clear",
+      "actions": 34,
+      "level1_actions": 34,
+      "cleared_within_150": true,
+      "wall_clock_s": 4843.941,
+      "cost_billed_usd": 6.02345,
+      "cost_list_usd": 7.003829,
+      "cost_cap_usd": 46.1,
+      "hold_placed": false,
+      "n_compactions": 13,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    },
+    {
+      "run_id": "20261204T030905Z-S0-g50t-s2",
+      "arm": "S0",
+      "seed": 2,
+      "rerun_of": null,
+      "replaced_by": "20261204T164618Z-S0-g50t-s102",
+      "counted": false,
+      "started_utc": "2026-12-04T03:09:42+00:00",
+      "finished_utc": "2026-12-04T16:45:14+00:00",
+      "agent_exit_reason": null,
+      "exit_reason": "UNKNOWN",
+      "ending": "error",
+      "outcome": "no clear",
+      "actions": 39,
+      "level1_actions": null,
+      "cleared_within_150": false,
+      "wall_clock_s": null,
+      "cost_billed_usd": 5.918001,
+      "cost_list_usd": 6.531902,
+      "cost_cap_usd": 42.2,
+      "hold_placed": false,
+      "n_compactions": 0,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": [
+        "scorecard unreadable (no scorecard.json): ending UNKNOWN (§0.3 line 2)"
+      ]
+    },
+    {
+      "run_id": "20261204T164618Z-S0-g50t-s102",
+      "arm": "S0",
+      "seed": 102,
+      "rerun_of": "20261204T030905Z-S0-g50t-s2",
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-04T16:46:59+00:00",
+      "finished_utc": "2026-12-05T02:14:34+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "150 actions",
+      "outcome": "no clear",
+      "actions": 150,
+      "level1_actions": null,
+      "cleared_within_150": false,
+      "wall_clock_s": 34043.743,
+      "cost_billed_usd": 24.631551,
+      "cost_list_usd": 27.90064,
+      "cost_cap_usd": 42.2,
+      "hold_placed": false,
+      "n_compactions": 0,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    },
+    {
+      "run_id": "20261205T021439Z-S0-g50t-s3",
+      "arm": "S0",
+      "seed": 3,
+      "rerun_of": null,
+      "replaced_by": "20261205T180220Z-S0-g50t-s103",
+      "counted": false,
+      "started_utc": "2026-12-05T02:15:17+00:00",
+      "finished_utc": "2026-12-05T06:38:06+00:00",
+      "agent_exit_reason": null,
+      "exit_reason": "UNKNOWN",
+      "ending": "error",
+      "outcome": "no clear",
+      "actions": null,
+      "level1_actions": null,
+      "cleared_within_150": false,
+      "wall_clock_s": null,
+      "cost_billed_usd": 11.486103,
+      "cost_list_usd": 13.34834,
+      "cost_cap_usd": 42.2,
+      "hold_placed": false,
+      "n_compactions": 0,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": [
+        "scorecard unreadable (no scorecard.json): ending UNKNOWN (§0.3 line 2)"
+      ]
+    },
+    {
+      "run_id": "20261205T180220Z-S0-g50t-s103",
+      "arm": "S0",
+      "seed": 103,
+      "rerun_of": "20261205T021439Z-S0-g50t-s3",
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-05T18:02:55+00:00",
+      "finished_utc": "2026-12-06T02:23:09+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "150 actions",
+      "outcome": "no clear",
+      "actions": 150,
+      "level1_actions": null,
+      "cleared_within_150": false,
+      "wall_clock_s": 30003.154,
+      "cost_billed_usd": 23.754005,
+      "cost_list_usd": 26.843818,
+      "cost_cap_usd": 42.2,
+      "hold_placed": false,
+      "n_compactions": 0,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    },
+    {
+      "run_id": "20261206T022315Z-S1-g50t-s3",
+      "arm": "S1",
+      "seed": 3,
+      "rerun_of": null,
+      "replaced_by": null,
+      "counted": true,
+      "started_utc": "2026-12-06T02:23:51+00:00",
+      "finished_utc": "2026-12-06T04:15:43+00:00",
+      "agent_exit_reason": "ACTION_BUDGET",
+      "exit_reason": "ACTION_BUDGET",
+      "ending": "cleared",
+      "outcome": "clear",
+      "actions": 71,
+      "level1_actions": 71,
+      "cleared_within_150": true,
+      "wall_clock_s": 6703.962,
+      "cost_billed_usd": 11.306187,
+      "cost_list_usd": 13.828145,
+      "cost_cap_usd": 46.1,
+      "hold_placed": false,
+      "n_compactions": 27,
+      "model_returned": [
+        "gemini-3.8-flash"
+      ],
+      "approved_block": "10-r14",
+      "flags": []
+    }
+  ],
+  "skipped": []
+}

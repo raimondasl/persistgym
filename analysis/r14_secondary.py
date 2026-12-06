@@ -24,7 +24,9 @@ earlier reply).
   gitignored and local): ``step_NNN.json``, one per action (the request sent as
   ``messages_sent``, the reply, ``parsed_action`` and ``usage``), and ``compaction_NNN.json``,
   one per summary call (``before_step`` and ``summary``). A run without its harness folder is
-  refused. Each run's input files are hashed (SHA-256 over the sorted file names and bytes).
+  refused. Each run's input files are hashed: SHA-256 over the step files, then the summary
+  files, each group in name order, adding for each file its name, a NUL byte, its bytes and a
+  NUL byte.
 
 **Reading 1, S1's summaries and the move log** (S1's 3 counted runs, and S4's one run beside
 them, described only, since the Provider Adapter also summarizes on G50T).
@@ -43,9 +45,15 @@ them, described only, since the Provider Adapter also summarizes on G50T).
 - **New moves:** the actions since the previous summary's ``before_step`` (every action, for
   a run's first summary). A summary **keeps its new moves** when k is at least their count.
 - **The mention bound:** a summary with m mentions can list at most m actions exactly.
-- **What this match is.** It is a string match on labels, so it is a lower bound on what a
-  summary keeps: a summary that says "moved right three times" keeps moves in words that it
-  does not count. It reads the summaries only, not whether the model later used them.
+- **What this match is** (corrected on 2026-12-06 after the first run, see Changes below).
+  It is a string match on labels, and it can err both ways. It misses moves a summary keeps in
+  words ("moved right three times", a chain of positions). It also counts labels in plans and
+  next steps, and in control lists that the legend rule does not catch (for example
+  "Controls: `ACTION1` (UP), ..."), and these can complete a kept suffix with moves the
+  summary does not record as played. So the kept suffix, "keeps its new moves" and "the
+  newest action's label appears" are not bounds. Only the full-log count cannot be too low
+  for moves written as labels. It reads the summaries only, not whether the model later used
+  them.
 
 **Reading 2, S0's window and notes** (S0's 3 counted runs), read from the requests
 themselves, which hold exactly what the model was shown.
@@ -64,13 +72,28 @@ themselves, which hold exactly what the model was shown.
   window as the newest whole steps whose shown frames total at most W = 13
   (``arc.realplay.history.window_steps``). It is applied here to each step's shown frames as
   this run's own requests show them: step t's observation is the newest user turn of the call
-  at step t + 1. The two agree at a call when D5's step count equals the steps held. A call
-  whose D5 window needs a step that no call showed (the step before an automatic RESET) is
-  not compared, and is counted.
+  at step t + 1. The two agree at a call when D5's step count equals the steps held. The step
+  before an automatic RESET is no call's newest user turn, since the RESET makes no call, so a
+  call whose D5 window reaches that step is not compared, and is counted.
+- **The same rule with every held turn** (``d5_all``, added on 2026-12-06 after the first
+  run, see Changes below). The call after an automatic RESET still holds that step's
+  observation as an older user turn. Here each step's shown frames come from any call that
+  holds it: the call at step n with h user turns holds steps n - h to n - 1, in order. A step
+  held with two different frame counts is refused.
 - **Beside, described only** (from §17.14, not recomputed here): in each of five other model
   settings' published G50T Standard runs the median call held 1 step and 7 frames (route A),
   and Gemini 3.8 Flash's own published high-thinking Standard run held one step at 47.9% of
   its measured calls, with a median of 2 steps and 8 frames (change 8).
+
+**Changes after the first run** (all on 2026-12-06, none to the counts above unless named).
+- The shares are kept to six places, so a printed percentage is rounded once (commit 6a3264a,
+  before the kept output was made).
+- An independent re-derivation and code review of the first kept output found that the label
+  match is not a lower bound (What this match is, now corrected), that the summary table's
+  "Last action named" column named only whether the label appears (renamed, and its count is
+  ``n_newest_label_appears``), that the digest was described wrongly (now described as the
+  code does it), and that the step before an automatic RESET is held by a later call. The last
+  finding added ``d5_all``, reported beside the method's ``d5``, which is unchanged.
 """
 
 from __future__ import annotations
@@ -210,7 +233,7 @@ def summarize_summaries(rows: list[dict]) -> dict:
         "n_summaries": n,
         "n_full_log": sum(r["full_log"] for r in rows),
         "n_keeps_new": sum(r["keeps_new"] for r in rows),
-        "n_last_action_named": sum(r["kept_suffix"] >= 1 for r in rows),
+        "n_newest_label_appears": sum(r["kept_suffix"] >= 1 for r in rows),
         "share_full_log": _share(sum(r["full_log"] for r in rows), n),
         "share_keeps_new": _share(sum(r["keeps_new"] for r in rows), n),
         "median_kept_suffix": _median([r["kept_suffix"] for r in rows]),
@@ -238,9 +261,10 @@ def request_counts(step: dict) -> dict:
         if not isinstance(m.get("content"), str):
             raise Refused(f"step {step.get('step')}: a message whose content is not text")
     notes = [len(context.notes_text(m["content"])) for m in replies]
+    turn_frames = [len(_FRAME.findall(m["content"])) for m in users]
     return {"steps_held": len(users), "replies_held": len(replies),
-            "frames_held": sum(len(_FRAME.findall(m["content"])) for m in users),
-            "newest_frames": len(_FRAME.findall(users[-1]["content"])) if users else 0,
+            "frames_held": sum(turn_frames), "turn_frames": turn_frames,
+            "newest_frames": turn_frames[-1] if users else 0,
             "chars": sum(len(m["content"]) for m in msgs),
             "notes_lengths": notes,
             "has_notes": any(n >= context.NOTES_MIN_CHARS for n in notes)}
@@ -280,21 +304,32 @@ def window_rows(run: dict) -> list[dict]:
     # step t's observation (t = 0 is the opening observation) is the newest user turn of the
     # call at step t + 1
     sizes = {}
+    sizes_all: dict[int, int] = {}   # d5_all: from every held user turn (docstring)
     counts = {}
     for s in calls:
+        n = int(s["step"])
         c = request_counts(s)
-        counts[int(s["step"])] = c
-        sizes[int(s["step"]) - 1] = c["newest_frames"]
+        counts[n] = c
+        sizes[n - 1] = c["newest_frames"]
+        h = c["steps_held"]
+        for j, f in enumerate(c["turn_frames"]):
+            t = n - h + j
+            if sizes_all.setdefault(t, f) != f:
+                raise Refused(f"{run['run_id']}: step {t} held with {sizes_all[t]} and {f} "
+                              f"frames")
     rows = []
     for s in calls:
         n = int(s["step"])
         c = counts[n]
         d5 = d5_steps(sizes, n - 1)
+        d5_all = d5_steps(sizes_all, n - 1)
         rows.append({"step": n, **{k: c[k] for k in ("steps_held", "replies_held",
                                                      "frames_held", "chars", "has_notes")},
                      "max_notes": max(c["notes_lengths"]) if c["notes_lengths"] else 0,
                      "d5_steps": d5,
-                     "d5_agrees": None if d5 is None else d5 == c["steps_held"]})
+                     "d5_agrees": None if d5 is None else d5 == c["steps_held"],
+                     "d5_all_steps": d5_all,
+                     "d5_all_agrees": None if d5_all is None else d5_all == c["steps_held"]})
     return rows
 
 
@@ -309,6 +344,7 @@ def summarize_window(rows: list[dict]) -> dict:
     n = len(rows)
     steps = [r["steps_held"] for r in rows]
     compared = [r for r in rows if r["d5_agrees"] is not None]
+    compared_all = [r for r in rows if r["d5_all_agrees"] is not None]
     return {
         "n_calls": n,
         "steps_held": _stats(steps),
@@ -328,6 +364,10 @@ def summarize_window(rows: list[dict]) -> dict:
                "share_agree": _share(sum(r["d5_agrees"] for r in compared), len(compared)),
                "n_d5_more": sum(r["d5_steps"] > r["steps_held"] for r in compared),
                "n_d5_fewer": sum(r["d5_steps"] < r["steps_held"] for r in compared)},
+        "d5_all": {"n_compared": len(compared_all), "n_not_compared": n - len(compared_all),
+                   "n_agree": sum(r["d5_all_agrees"] for r in compared_all),
+                   "share_agree": _share(sum(r["d5_all_agrees"] for r in compared_all),
+                                         len(compared_all))},
     }
 
 
@@ -387,32 +427,35 @@ def render_md(out: dict) -> str:
           "(`analysis/r14_secondary.py`) was written after R14's outcomes were seen. "
           "Descriptive only."), "",
          "## S1's summaries and the move log", "",
-         "A string match on action labels, so a lower bound on what a summary keeps.", "",
-         ("| Run | Arm | Summaries | Full log | Keeps its new moves | Last action named | "
-          "Median kept suffix | Median log length | Median mentions |"),
+         ("A string match on action labels. It misses moves kept in words and counts labels "
+          "in plans and in some control lists, so only the full-log column is a bound (for "
+          "moves written as labels)."), "",
+         ("| Run | Arm | Summaries | Full log | Keeps its new moves | Newest action's label "
+          "appears | Median kept suffix | Median log length | Median mentions |"),
          "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for rid, s in out["summaries"]["per_run"].items():
         L.append(f"| {rid} | {s['arm']} | {s['n_summaries']} | {s['n_full_log']} | "
-                 f"{s['n_keeps_new']} | {s['n_last_action_named']} | "
+                 f"{s['n_keeps_new']} | {s['n_newest_label_appears']} | "
                  f"{s['median_kept_suffix']} | {s['median_n_log']} | "
                  f"{s['median_n_mentions']} |")
     p = out["summaries"]["s1_pooled"]
     pooled_s1 = (f"S1 pooled: {p['n_summaries']} summaries, {p['n_full_log']} keep the full "
-                 f"log ({_pct(p['share_full_log'])}), {p['n_keeps_new']} keep their new moves "
-                 f"({_pct(p['share_keeps_new'])}), {p['n_mentions_below_log']} name fewer "
-                 f"labels than the log has actions.")
+                 f"log by label ({_pct(p['share_full_log'])}), {p['n_keeps_new']} match their "
+                 f"new moves ({_pct(p['share_keeps_new'])}, plan lines included), "
+                 f"{p['n_mentions_below_log']} name fewer labels than the log has actions.")
     L += ["", pooled_s1, "", "## S0's window and notes", "",
           "Counted from each call's request (`messages_sent`).", "",
           ("| Run | Calls | One step | Steps held (median, max) | Frames held (median, max) "
-           "| Notes in context | D5 agrees |"),
-          "|---|---:|---:|---|---|---:|---:|"]
+           "| Notes in context | D5 agrees | D5 agrees, every held turn |"),
+          "|---|---:|---:|---|---|---:|---:|---:|"]
     for rid, w in out["s0_window"]["per_run"].items():
         L.append(f"| {rid} | {w['n_calls']} | {w['n_one_step']} "
                  f"({_pct(w['share_one_step'])}) | {w['steps_held']['median']}, "
                  f"{w['steps_held']['max']} | {w['frames_held']['median']}, "
                  f"{w['frames_held']['max']} | {w['n_notes_in_context']} "
                  f"({_pct(w['share_notes_in_context'])}) | {w['d5']['n_agree']} of "
-                 f"{w['d5']['n_compared']} |")
+                 f"{w['d5']['n_compared']} | {w['d5_all']['n_agree']} of "
+                 f"{w['d5_all']['n_compared']} |")
     q = out["s0_window"]["pooled"]
     pooled_s0 = (f"S0 pooled: {q['n_calls']} calls, steps held {q['steps_held_counts']}, "
                  f"notes in context at {q['n_notes_in_context']} "

@@ -87,7 +87,7 @@ def test_summary_rows_log_new_moves_and_full_log(tmp_path):
     assert rows[1]["n_log"] == 4 and rows[1]["n_new"] == 2
     assert rows[1]["kept_suffix"] == 2 and rows[1]["keeps_new"] and not rows[1]["full_log"]
     s = rs.summarize_summaries(rows)
-    assert (s["n_full_log"], s["n_keeps_new"], s["n_last_action_named"]) == (1, 2, 2)
+    assert (s["n_full_log"], s["n_keeps_new"], s["n_newest_label_appears"]) == (1, 2, 2)
     assert s["n_mentions_below_log"] == 1
 
 
@@ -133,7 +133,9 @@ def _s0_run(tmp: Path, run_id: str) -> None:
                              {"role": "user", "content": _obs(sizes[1])}]),
         _step(3, "ACTION1", [SYSTEM, {"role": "user", "content": _obs(sizes[2])}]),
         _step(4, "RESET", [SYSTEM, {"role": "user", "content": _obs(sizes[3])}], call=False),
-        _step(5, "ACTION1", [SYSTEM, {"role": "user", "content": _obs(3)}]),
+        # after the automatic RESET the call holds step 3's observation, then step 4's
+        _step(5, "ACTION1", [SYSTEM, {"role": "user", "content": _obs(sizes[3])},
+                             {"role": "user", "content": _obs(3)}]),
     ]
     _write_run(tmp, run_id, steps)
 
@@ -142,19 +144,37 @@ def test_window_rows_and_d5(tmp_path):
     _s0_run(tmp_path, "S")
     rows = rs.window_rows(rs.load_run(tmp_path, "S"))
     assert [r["step"] for r in rows] == [1, 2, 3, 5]
-    assert [r["steps_held"] for r in rows] == [1, 2, 1, 1]
+    assert [r["steps_held"] for r in rows] == [1, 2, 1, 2]
     assert [r["has_notes"] for r in rows] == [False, True, False, False]
     # D5 at step 2: sizes 1 + 7 = 8 <= 13, two steps; at step 3: 7 + 1 = 8, then + 7 > 13,
     # so two steps, but the request held one
     assert [r["d5_steps"] for r in rows[:3]] == [1, 2, 2]
     assert [r["d5_agrees"] for r in rows[:3]] == [True, True, False]
-    # step 5's newest observation is step 4's, which no call showed (step 4 is a RESET)
+    # step 5's D5 window reaches step 3, which is no call's newest turn (step 4 is a RESET)
     assert rows[3]["d5_steps"] is None and rows[3]["d5_agrees"] is None
+    # with every held turn, step 3 (5 frames) is known from step 5's request: 3 + 5 = 8,
+    # and step 2's 7 more would pass 13, so two steps, as held
+    assert [r["d5_all_steps"] for r in rows] == [1, 2, 2, 2]
+    assert [r["d5_all_agrees"] for r in rows] == [True, True, False, True]
     w = rs.summarize_window(rows)
-    assert w["n_calls"] == 4 and w["n_one_step"] == 3 and w["n_notes_in_context"] == 1
+    assert w["n_calls"] == 4 and w["n_one_step"] == 2 and w["n_notes_in_context"] == 1
     assert w["d5"] == {"n_compared": 3, "n_not_compared": 1, "n_agree": 2,
                        "share_agree": 0.666667, "n_d5_more": 1, "n_d5_fewer": 0}
-    assert w["n_replies_not_steps_minus_one"] == 0
+    assert w["n_replies_not_steps_minus_one"] == 1
+    assert w["d5_all"] == {"n_compared": 4, "n_not_compared": 0, "n_agree": 3,
+                           "share_agree": 0.75}
+
+
+def test_a_step_held_with_two_frame_counts_is_refused(tmp_path):
+    steps = [
+        _step(1, "ACTION1", [SYSTEM, {"role": "user", "content": _obs(7)}]),
+        _step(2, "ACTION1", [SYSTEM, {"role": "user", "content": _obs(6)},
+                             {"role": "assistant", "content": "n"},
+                             {"role": "user", "content": _obs(1)}]),
+    ]
+    _write_run(tmp_path, "R", steps)
+    with pytest.raises(rs.Refused, match="step 0 held with 7 and 6 frames"):
+        rs.window_rows(rs.load_run(tmp_path, "R"))
 
 
 def test_d5_matches_realplay_window_steps():

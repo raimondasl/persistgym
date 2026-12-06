@@ -2540,3 +2540,63 @@ No rule, profile, guard or registered reading changes.
 5. S1 seed 3, the seventh and last counted run, with S1's guard of $46.1.
 
 A third run that needs a re-run stops the block until the researcher decides. No reading, guard or registered rule changes other than the re-run allowance. Both S0 seed 3 runs are reported, and the sensitivity reading counts the killed run as is, a no-clear at 74 actions. `analysis/r14.py` lists its actions as empty, since it has no scorecard and its `meta.json` has no action counter. Its 74 actions are `outcome.n_steps` in that `meta.json`. This entry is $0.
+
+## 2026-12-06: R14's runs on G50T's level 1: results (exploratory)
+**The runs** (amendment R14, `PREREG.md` §17.14, with R15's second re-run, §17.15). Gemini 3.8 Flash at high thinking on the standard tier played G50T (`g50t-5849a774`), level 1 only. All R14 runs are exploratory (§17.14, Timing).
+- **Who ran them:** Claude, one run at a time, in Terminal panel tabs of the Claude desktop app, from the worktree on branch `m1/r14-runs`. A PowerShell script outside the repository ran the launcher commands of `arc/README.md` (R14) as `uv run --env-file .env python -m arc.run_path`, with `PERSISTGYM_ALLOW_PAID=1` set for the launcher's process only and at below-normal priority. It stopped at the first refused run, non-zero exit or unexpected ending, and at a pilot above its cost rule.
+- **The pilots** (`arc_pilot`, block `10-r14-pilots`, 04:10 to 05:58 UTC on 2026-12-03): S4, S0 and S1, 15 actions each, in that order. All three ended `NO_ERROR_BLINDED`, and each billed less than 1.5 times its central forecast: S4 $2.11 (limit $2.91), S0 $2.18 ($4.38) and S1 $2.83 ($3.555). That is $7.13 of the block's $13.41. Their outcomes stay in `results/raw/` (§11).
+- **The counted runs** (`arc_g50t`, block `10-r14`, 05:59 UTC on 2026-12-03 to 04:15 UTC on 2026-12-06), in R14's order, each re-run right after the run it replaces. The table is `analysis.r14`'s (below). Hours are the launcher's wall clock, which the two error endings do not have.
+
+| Run | Arm | Counted | Ending | Actions | Level 1 at | Billed $ | List $ | Hours |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| 20261203T055939Z-S4-g50t-s1 | S4 | yes | cleared | 47 | 47 | 6.32 | 8.16 | 0.71 |
+| 20261203T160639Z-S0-g50t-s1 | S0 | yes | 150 actions | 150 | - | 24.10 | 27.18 | 8.64 |
+| 20261204T004553Z-S1-g50t-s1 | S1 | yes | cleared | 35 | 35 | 5.71 | 6.82 | 1.02 |
+| 20261204T014752Z-S1-g50t-s2 | S1 | yes | cleared | 34 | 34 | 6.02 | 7.00 | 1.35 |
+| 20261204T030905Z-S0-g50t-s2 | S0 | no | error | 39 | - | 5.92 | 6.53 | - |
+| 20261204T164618Z-S0-g50t-s102 | S0 | yes | 150 actions | 150 | - | 24.63 | 27.90 | 9.46 |
+| 20261205T021439Z-S0-g50t-s3 | S0 | no | error | 74 | - | 11.49 | 13.35 | - |
+| 20261205T180220Z-S0-g50t-s103 | S0 | yes | 150 actions | 150 | - | 23.75 | 26.84 | 8.33 |
+| 20261206T022315Z-S1-g50t-s3 | S1 | yes | cleared | 71 | 71 | 11.31 | 13.83 | 1.86 |
+
+  `analysis.r14` lists the killed run's actions as empty. Its 74 actions are `outcome.n_steps` in its `meta.json` (entry of 2026-12-05).
+- **The S4 gate passed.** S4 cleared level 1 at action 47, so S0 and S1 ran without a stop.
+- **Two error endings, each re-run once.** S0 seed 2 stalled on an unanswered request and was stopped by hand (entry of 2026-12-04). It was re-run as seed 102. S0 seed 3 was killed by a machine restart after 74 actions and accounted for with `arc/account_killed.py` (entry of 2026-12-05, R15). It was re-run as seed 103. Both originals ended `UNKNOWN` with no scorecard and had not cleared level 1. No run ended `COST_CAP` or `TIME_BUDGET`, and no hold was placed.
+- **Models and tiers.** Every run's returned model was `gemini-3.8-flash`. Every action step that made a model call was served on the standard tier. The calls with no served tier on record are retries, whose usage is counted in the step they retried, and the summary calls of S1 and S4, for which the harness records no tier. Two S0 actions, one each in seeds 1 and 103, were the harness's automatic RESET, with no model call.
+- **Commits.** The pilots recorded 2fd8bce (the merge of PR #114) and 0b52f3f. The counted runs from S4 to S0 seed 2 recorded e89d215, S0 seeds 102 and 3 recorded 2d613b3, and S0 seed 103 and S1 seed 3 recorded b8d7a74 (the merge of PR #116, R15). From 2fd8bce to b8d7a74 no file of the harness's patches, the profiles or `arc/run_path_inner.py` changed. The launcher changed only by R15, merged before the two runs that recorded b8d7a74.
+- **Spend** (billed estimates, `results/costs.csv`, 150 rows, the last of 2026-12-06):
+  - Block `10-r14`: $119.25 of $349 in 9 rows ($137.61 list). Block `10-r14-pilots`: $7.13 of $13.41. R14 in all: $126.38.
+  - Phase 1b $627.21 of $900, phase 0 $27.70 of $100, the project $1,279.91.
+  - R14's forecast expected $178 for the counted runs and $7.2 for the pilots (central). S0's three counted runs billed $24.10, $24.63 and $23.75, against a central $29.2 per run. S4 and S1 cost less than their central forecasts because they stopped when level 1 was cleared.
+  - R14 is complete. No further paid run is made without a new dated amendment (§17.14).
+
+**Departures from the run plan in §17.14 and the entry of 2026-12-02** (PREREG §13):
+1. **The stalled run** (entry of 2026-12-04). S0 seed 2 was stopped by hand, about 11 hours after its last request got no reply, and re-run under D19.
+2. **The killed run** (entry of 2026-12-05). A second re-run needed amendment R15, and the killed run was accounted for by a tool that R15 added, not by the launcher.
+3. **Where the runs ran.** The entry of 2026-12-02 says the runs go from a checkout of `main`. They ran from the branch `m1/r14-runs`. The S1 pilot and the S4 run started on commits that PR #115 merged into `main` only at 06:29 UTC on 2026-12-03 (0b52f3f, the path-study readers, and e89d215, a line-endings test). S0 seeds 102 and 3 started on 2d613b3, the entry of 2026-12-04, which reached `main` with PR #116. None of these commits changed the launcher, the harness or the profiles.
+4. **`git_dirty` is true** for 11 of the 12 runs, every run after the first pilot, because the earlier runs' records were not yet committed. The commit that adds the runs, 6489625, changes no file of b8d7a74 outside `results/`.
+
+**The analysis,** `uv run python -m analysis.r14` on clean commit 6489625, with no flag, wrote `results/r14/20261206T041841Z/`.
+- **Status:** FINAL. Every registered run is there and none is pending. No `--closed`, `--final` or `--past-gate` was needed.
+- **Flags:** the two originals that ended in an error have no scorecard, so they end `UNKNOWN` (§0.3 line 2). Their re-runs replace them in the reading.
+- **The independent re-derivation:** RE-DERIVATION.
+
+**The reading** (registered in §17.14, descriptive, no test of significance):
+- **The outcome.** S0 cleared level 1 in a = 0 of its 3 counted runs, each stopped at 150 actions. S1 cleared it in b = 3 of 3, at actions 35, 34 and 71. No run is censored, pending or missing, so there is no unknown.
+- **Reading 3:** "a = 0 and b ≥ 2: consistent with an effect of S1's loss policy. With no difference between the arms, this pattern has a chance of at most about 0.08." The bound is §17.14's for the whole pattern (a = 0 and b ≥ 2), not for b = 3.
+- **The originals as is** (D19's sensitivity reading): with S0 seed 2 counted as a no-clear at 39 actions and S0 seed 3 as a no-clear at 74, the reading is also 3.
+- **Secondary reading, the actions to clear level 1:** S4 47, S1 35, 34 and 71. S0 did not clear it within 150 actions.
+- **Also reported:** each run's ending, cost, wall clock and returned model (the table above), and the order, which was as registered.
+- **Not yet read:** §17.14's two other secondary readings, whether S1's summaries keep the move log and the window and notes in S0's own recordings (read with `arc/realplay`). Both read the recordings in `results/raw/` and are $0.
+
+**What it points to,** by the outcome §17.14 stated before the runs: "Reading 3. S1's loss policy, its extra compute included, changes success on G50T's level 1 for Gemini. That points to the lost memory as one cause of the failure, for this model and this level only." The reading fits that outcome. S1 made 14, 13 and 27 summary calls in its three runs, about one every 2.5 actions (an extra count from the run records).
+
+**What it does not show:**
+- **The items §17.14 lists.** Other models. Which part of S1's loss policy matters: the summaries, their extra compute, or the trigger threshold. Whether the summaries keep the exact move log. Later levels, or other thinking levels. Another harness revision. A share of G50T's published gap. A result free of selection, since G50T was chosen after the real-play counts were seen. More than a direction, since 3 runs per arm only show an all-or-none pattern.
+- **Level 1's full budget.** S0's runs stopped at 150 actions. Gemini 3.8 Flash's published Standard runs of G50T used level 1's whole budget of 390 actions without clearing it (§17.14, Reason). Whether this study's S0 would clear level 1 between 150 and 390 actions is not known.
+- **The chance bound is not a test.** It assumes independent runs with one common clear rate for both arms, and it is reported as R14 registered it, descriptively.
+- **The arms did not run at the same time.** They ran one after another over three days, in a balanced order. A change in serving over those days cannot be ruled out.
+- **The two error endings both fell on S0.** Their causes, an unanswered request and a machine restart, came from outside the model and the arms. S0's runs lasted 8 to 9.5 hours against 1 to 2 hours for S1's, so they were more exposed to such events. The originals' sensitivity reading counts both as is and also gives reading 3.
+- **One S4 run** shows that this setup can clear level 1, not how often it does.
+
+**Approval.** The researcher's merge of the pull request that adds this entry records the runs, the departures and the reading. It adds no spending approval. The pull request is $0.

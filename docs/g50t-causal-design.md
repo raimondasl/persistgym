@@ -2,6 +2,8 @@
 
 Written 2026-11-29 at the researcher's request ("Design a causal test of the G50T memory loss"). This note proposes and costs. It decides nothing.
 
+**Note (2026-12-06):** option B ran as amendment R14 (`PREREG.md` §17.14, with R15's second re-run, §17.15) from 2026-12-03 to 2026-12-06. Its reading is in `results/r14/20261206T041841Z/` and its results entry in `results/decisions.md` (2026-12-06). The text below is left as written.
+
 **Where the numbers come from.** Most come from committed files, which are named.
 - Some are read from local, uncommitted files, and are marked "(local)": the cached session records under `results/raw/arc_public/sessions/`.
 - The counts from a scratch search probe are marked "(scratch probe)". They are not for reporting.

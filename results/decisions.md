@@ -2609,13 +2609,14 @@ A third run that needs a re-run stops the block until the researcher decides. No
 ## 2026-12-06: R14's two other secondary readings, from the recordings (exploratory)
 **What and why.** §17.14 registers two secondary readings that `analysis/r14.py` does not compute: "Whether S1's summaries keep the move log, a $0 reading of the recordings", and "The window and notes in this study's own S0 recordings, read with `arc/realplay`". It registers no method for them. The entry above lists them as not yet read. The researcher chose to have them done in this session on 2026-12-06, after PR #117 was merged.
 
-**The method and when it was written.** `analysis/r14_secondary.py`'s docstring is the method. It was committed (3e75e13) before the script was run on the recordings and after R14's outcomes were seen, so both readings are exploratory. Seen before it was written: R14's outcomes, one S1 summary and one S0 request. The inputs are the 7 counted runs' harness files in `results/raw/arc_g50t/` (local, not committed), hashed in the output.
+**The method and when it was written.** `analysis/r14_secondary.py`'s docstring is the method. It was committed (3e75e13) before the script was run on the recordings and after R14's outcomes were seen, so both readings are exploratory. Seen before it was written: R14's outcomes and run records, one S1 summary and one S0 request. The inputs are the 7 counted runs' harness files in `results/raw/arc_g50t/` (local, not committed), hashed in the output.
 - **S0's window** is counted from each call's request (`messages_sent`), which holds exactly what the model was shown: the user turns are the steps held, the assistant turns the earlier replies held, and the `Frame N:` headers the frames. Notes in context follow `arc/realplay` SPEC D11: a held reply with at least 40 characters besides its action-label lines. Route A's window rule (SPEC D5: the newest whole steps whose shown frames total at most 13) is set beside it.
 - **S1's summaries** are matched against the move log before them by action label: the labels a summary names, in order, against the actions played before it.
 
 **Changes after the first run** (all on 2026-12-06, listed in the script's docstring):
 - A printed share was rounded twice (51.8% for 28 of 54, which is 51.9%). The display was fixed (6a3264a), and that first output was not kept.
 - An independent re-derivation and code review of the first kept output (described below) found that the label match errs both ways. It misses moves kept in words, and it counts labels in plans and in some control lists. So its counts of summaries that "keep their new moves" and that name the newest action are not bounds. The method text was corrected and the column renamed (6b24277), and the counts are unchanged.
+- The same review found that the method described the input hash wrongly. The description now matches the code (6b24277), and the code and the hashes are unchanged.
 - The same review found that the call after an automatic RESET still holds the step before it as an older turn. `d5_all` reads every held turn and is reported beside the method's `d5`, which is unchanged (6b24277).
 - The same review read every S1 summary in full. Its codes are committed as `results/r14_secondary/read/s1_summaries_read.json`, with their rule and who coded them, and the script counts them (665c3b6).
 
@@ -2641,26 +2642,30 @@ A third run that needs a re-run stops the block until the researcher decides. No
 |---|---:|
 | A, the full log | 3 |
 | B, all moves but one | 4 |
-| C, the current attempt's moves only (since the latest RESET, ACTION5 rewind or restart) | 32 |
+| C, a per-move record of the current attempt only (see The read is a judgment, below) | 32 |
 | D, only the last one to four moves and the position | 15 |
 
   The 3 full logs had 4, 6 and 3 actions. Of the 46 summaries whose log has more than 8 actions, none keeps the full log or all moves but one. The newest move, already played, is named as played or sent in 31, only as the next planned move in 21, and ambiguously in 2. A summary is written before that move's result is shown.
-- **What the summaries keep instead** (from the read, described only): the control mapping, the grid's coordinates, the landmarks (start, switch, gate, goal), the current position and the next steps, and, once found, the clone and rewind mechanic.
+- **What the summaries keep instead** (from the read, described only, not in the coded file): the control mapping, the grid's coordinates, the landmarks (start, switch, gate, goal), the current position and the next steps, and often a description of the clone mechanic. These are the model's own descriptions, and some were wrong. For example, seed 2's summary #4 describes ACTION5 as committing the recording and switching slots, and its last eight summaries (#6 to #13) call ACTION5 "Wait / idle".
 - **S4's 17 summaries** (the Provider Adapter, by label only, described only): none names the whole move log.
 
-**The independent re-derivation.** Three agents worked on the first kept output, without the script's code.
-- **S0:** one agent rebuilt S0's reading from the step files with its own code. All 20 of its checks matched, every field of all 448 call rows included. It also confirmed that each call's newest user turn is the previous step's observation, against the run's recording and the previous request.
+**The independent re-derivation.** Three agents checked the first kept output. Two re-derived it with their own code, without the script's, and a third reviewed the script.
+- **S0:** one agent rebuilt S0's reading from the step files with its own code. All of its checks matched, every field of all 448 call rows included. It also confirmed that each call's newest user turn is the previous step's observation, against the run's recording and the previous request.
 - **S1:** one agent rebuilt S1's label counts with its own code and then read all 54 summaries in full. Its read became the hand coding. Claude re-read the 8 summaries whose log has 8 actions or fewer and spot-checked 5 others, and agreed with each code.
-- **The code:** one agent reviewed the script. Skeptics then tried to refute each point. The points they upheld are the changes listed above. The ones they refuted changed nothing.
+- **The code:** one agent reviewed the script. Skeptics then tried to refute each point. The points they upheld were the label match with the renamed column, the step held after an automatic RESET (`d5_all`) and the input hash's description, all in 6b24277. The ones they refuted changed nothing. The rounding fix came before the review, and the hand read came from the S1 agent above.
+- **The final output.** A last check recounted the entry's numbers from the final output and the coded file, and read the entry's wording. Its upheld points are fixed here.
 
-**What it points to.** S1 cleared level 1 in 3 of 3 runs without carrying its whole move log: past the first few summaries, none kept it. Most kept a record of the current attempt and the state needed to finish it. S0, which never cleared, held one step at about half its calls and saw no earlier reply at 215 of 448. Its window matched what route A's rule assumes, and it was close to Gemini's own published Standard run of G50T.
+**What it points to** (exploratory, described only).
+- **S1.** S1 cleared level 1 in 3 of 3 runs without carrying its whole move log: past the first few summaries, none kept it. Most summaries kept a per-move record of the current attempt (32 of 54 kept only that), beside the controls, landmarks, position and next steps as the model described them. S1's own window of recent steps was short too, since a summary replaced the history about every 2.6 actions (the entry above). What S1 carried beyond it was the summary.
+- **S0.** S0 held one step at about half its calls and saw no earlier reply at 215 of 448. Its window matched what route A's rule assumes, and it was close to Gemini's own published Standard run of G50T.
+- **Not a cause.** Setting the two arms side by side describes what each context held. It does not show that S0's short window, or S1's summaries, decided the outcome.
 
 **What it does not show:**
 - **The method came after the outcomes,** and parts of it after the first output (the read, `d5_all`). These readings are exploratory.
-- **The read is a judgment.** One agent coded it, and Claude checked 13 of 54 codes. Where C ends and D begins is a judgment call.
+- **The read is a judgment.** One agent coded it, and Claude checked 13 of 54 codes. Where C ends and D begins is a judgment call. The coding rule names the latest ACTION5 rewind as one of C's boundaries, but C was not applied that strictly. Several C summaries written after a rewind also keep the moves the replaying clone recorded before it (for example seed 2's #9). So C means the moves that still shape the game, not strictly those since the rewind.
 - **Use.** Neither reading shows what the model used. A summary or reply that held a fact does not show that the model acted on it.
-- **Cause.** These readings describe what each arm's context held. They do not show which part of S1's loss policy changed the outcome (R14, What it does not show).
+- **Cause.** These readings describe what each arm's context held. They do not show whether S1's loss policy changed the outcome, or which part of it matters (R14, What it does not show).
 - **The window comparison is descriptive.** S0 is this study's reproduction, not ARC's harness. Its closeness to Gemini's published Standard run describes two windows, and does not show that the two harnesses are the same. D5's agreement here is on this study's own S0, not on the published runs, which route A measured with a token fit.
-- **Scope.** One model, one level, 3 runs per arm. Everything R14 lists under "What it does not show" also holds.
+- **Scope.** One model, one level, 3 runs per arm. Everything else R14 lists under "What it does not show" also holds. Its item on whether the summaries keep the exact move log is read here, descriptively and for these 54 summaries only.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the readings. It adds no spending approval. The pull request is $0.

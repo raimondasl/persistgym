@@ -2713,3 +2713,108 @@ A third run that needs a re-run stops the block until the researcher decides. No
 **Not decided here:** an R14 clause in the abstract, which fits only in place of the R13 clause proposed for it or with other cuts, an item in §1's list of contributions, a cross-reference from §5 to the G50T runs, whether the text says that an AI agent coded the summaries, any figure or table for R14, and how R14 is used outside v2. Those are the researcher's calls.
 
 **Approval.** The researcher's merge of the pull request that adds this entry puts the items on the list and records the new tag rule. It adds no spending approval. The pull request is $0.
+
+## 2026-12-07: Scoop check of the ARC Prize 2026 paper awards (D31)
+**The check** (read-only, $0). The researcher pointed to ARC Prize's paper awards.
+- **Where they are.** The post "ARC Prize 2026 Results & Analysis" ([arcprize.org](https://arcprize.org/blog/arc-prize-2026-results-analysis), 4 Dec 2026) lists three places and eight honorable mentions among 708 paper-track submissions. Claude read it once on 2026-12-07, and the award list is cached under `results/raw/arc_public/pages/`.
+- **How the papers were read.** A workflow gave one reader to each of eight papers and one to the remaining three ARC-AGI-2 papers. A second agent then re-read every paper a reader marked related or close, and tried to refute the reading.
+- **Coverage.** Ten of the eleven were readable. AlexNot, an ARC-AGI-2 program inductor, was not, so its classification below rests on its title and secondary sources.
+- **Verification.** Most pages were read through a summarizing fetch tool, and some PDFs in full. Claude re-checked the items marked *verified* below against the sources.
+- **What it does not cover.** The other 697 paper-track submissions and OpenReview were not searched.
+
+**Result: D31 does not fire.**
+- No paper read reports ARC-AGI-3 scores for configurations under ARC's harness, or a fork of it, that differ in exactly one of loss policy, notes instruction and reasoning replay (`PREREG.md:997`).
+- No paper read mentions ARC's Standard harness.
+
+**Closest: Tufa Labs, "General approaches now beat domain-specific tricks"** (honorable mention; Kaggle write-up and its supplementary pages). It is the only paper read that runs ARC-AGI-3 under ARC's harness, as the second agent read it (Claude did not re-open the write-up).
+- **The two ARC-harness configurations.**
+  - The authors adapted the Provider Adapter harness to their open-weight model, which scored 0.170%.
+  - A GPT-6.1 Sol control on "the ARC Prize game loop and harness summaries through Codex CLI" scored 54.8%.
+- **Why D31 does not fire.** These are whole-harness contrasts that differ in model, interface and more, not in one component. The authors say matched ablations would be needed.
+- **A related result, on ARC-AGI-2.** A randomized ablation of their own agent (45 simulated runs, seven settings varied at once) estimated that summarizing at the context limit, rather than dropping the oldest rounds down to half the prompt budget, raised the score by 4.7 points (95% CI ±1.4). The benchmark and harness differ from ours, but the direction is the same as our loss-policy step.
+
+**Closest: PRO-LONG** (first place; [arXiv 2607.20064](https://arxiv.org/abs/2607.20064), already cited in preprint v1 §2).
+- **What it ablates.** All its ablations run in its own coding-agent harnesses, not ARC's.
+  - The history the agent can reach: a log cut to the last 25 actions, and a lower compaction threshold. The threshold sweep is new in version 3 (12 Oct 2026), and its lower settings are single runs.
+  - Notes: the workspace cleared every call (Table 3, two runs), and the write and edit tools removed (Table 2).
+  - There is no summary arm and no replay arm.
+- **Two points that bear on our runs** (*verified* in v3):
+  - It plays the same game versions as ours for FT09, SB26, R11L, CD82 and G50T (Appendix A, Table 5).
+  - Its qualitative analysis (§3.3) says both of its agents do well on sb26 and cd82, two of our four path games, "where the current board largely specifies the puzzle dynamics". That is the authors' reading of their own runs, not a test. It is a caution for any reading of our four-game gap as being about state the board does not show.
+
+**Closest: The Idea Gap** (honorable mention; [PDF](https://github.com/maestrosatyam/arc-prize-2026/blob/v1.0/papers/the-idea-gap.pdf)).
+- **The design.** It takes 35 failed level attempts of an open-weight Kaggle agent, replays each to mid-level, and continues it under one change at a time.
+- **The context arms.**
+  - Removing the conversation and the agent's retained code together cut clears to 1 of 35 (paired p 0.008).
+  - Trimming the restored conversation to its most recent 45% stayed inside the range of unchanged repeats (7 of 35).
+- **Limits.** The trim is the agent's own trim, applied once. Arms that can only lose clears have a floor of 5 to 11 of 35, so "inside the range" is a weak bound. There is no summary arm and no replay arm.
+
+**Other related work, for the researcher.** None has a D31 bearing. Numbers are as the papers report them, read through a summarizing tool and re-read by a second agent.
+- **Franzen, "Efficient Long Context for ARC-AGI-3"** (Kaggle write-up).
+  - Shrinking an oldest-first context from 128 Ki to 64 Ki tokens lowered a demo score from 46.49 to 27.75, with one score each.
+  - The trimmed block also shrank, from 58 Ki to 26 Ki, so the drop is not isolated to the history kept.
+  - In limited experiments without reported numbers, summaries did not beat the rolling context.
+- **OPINE-World** (third place; [arXiv 2607.01531](https://arxiv.org/abs/2607.01531)). Removing the agent's natural-language world-model files, and the comments in its saved program, lowered mean RHAE over five games from 55.8 to 17.2. That is with one model at low effort, one run per game and condition, and no test reported.
+- **Chen and Frieder, "Engineering Reasoning Agents for ARC-AGI-2 and ARC-AGI-3"** (honorable mention).
+  - It compares compaction timing and context size. The run counts are not reported, and the differences are near the authors' own noise estimate.
+  - Changes the authors judged by tokens per level lowered action efficiency, and they were reverted.
+- **The other five** do not study an agent's context policy: Looped mdlARC, the pruned Flash-Next paper, AlexNot (by its title and secondary sources), the experience-generation paper and the world-model exposure paper.
+- Whether any of these goes into v2 is the researcher's call. None is on the list.
+
+**A correction found on the way.** `docs/background.md` cited PRO-LONG's "76.1% pass@1".
+- That figure is in the abstracts of versions 1 and 2 (22 and 23 Jul 2026). Version 3's abstract (12 Oct 2026) replaces it with "up to 97.4% best@2" and keeps "4.2-5.8x fewer tokens". Claude checked versions 2 and 3, and the fact-check agent checked version 1, on 2026-12-07.
+- The line now gives v3's average of 18.0 percentage points over a base coding agent across frontier models, and says where 76.1% came from.
+- The preprint and the AGENT draft do not use 76.1%.
+
+**Approval.** No spending. $0.
+
+## 2026-12-07: The list for preprint v2: optional related work, the ARC Prize 2026 results post, an API limitation and a clause at S4's definition
+**The decision** (the researcher, 2026-12-07: "Add the optional v2 items to the list.").
+- A $0 review on 2026-12-07 of recent related work and of the providers' documentation on editing conversation history proposed three optional items for v2. A $0 check of S4's code and recordings on the same day added a fourth.
+- This entry puts them on the list as optional. Whether each goes in stays the researcher's call.
+- The draft's exact sentences stay with the draft, as the list's rule says (entry of 2026-11-10).
+
+**The items** (for the list of 2026-11-10, all optional):
+- **Related work** (§2, beside the sentence on an agent's own earlier reasoning).
+  - Three studies, mostly of open-weight models, measure what dropping a model's own earlier reasoning does to success: arXiv 2611.10982, 2611.13223 (version 4) and 2610.25760.
+  - The effect differs by model and task. It ranges from large losses on some models to gains on a few, one of them large (one model on ScienceWorld).
+  - On a file-lock task, retaining earlier reasoning added little in short episodes, though it helped in 16-turn episodes and raised one model's task success.
+  - None is built so that a needed fact cannot be recovered. None tests an OpenAI, Anthropic or Google API model.
+  - Two more are optional: DC-Bench (2612.01503) beside "Neither study separates ...", and a compaction case study (2611.38421) beside the plan-eviction sentence.
+- **The ARC Prize 2026 results post** (with section 2's per-model qualifiers). The post reports that GPT-6.2 Astra scored 56% on ARC-AGI-3 as a base model and 100% with a provider adapter that carried reasoning state between moves. That is one combined effect, so it does not fire D31.
+- **A limitation** (§9, after "Replay is not isolated").
+  - On the newest models of the three closed APIs checked, editing earlier history invalidates the replayed reasoning after it:
+    - Anthropic: a 400 error, a dropped block or a stale block, by model, setting and batch mode;
+    - OpenAI, on GPT-6.2 and later: the reasoning is removed, and the removal is reported in `input_transformations`;
+    - Google Cloud's Gemini documentation (last updated 2026-12-05): the service omits mismatched thoughts, also when the system instructions or tool declarations change mid-conversation.
+  - On these models, earlier reasoning survives such edits only with append-only history and unchanged instructions and tools, or through a route the provider documents. The Google Cloud page documents no such route.
+  - The Gemini API documentation, which covers the endpoint our S4 runs used, does not state the omission rule.
+- **A clause at S4's definition** (§5).
+  - S4's summary request carries the replayed reasoning under the summarizer's own system prompt.
+  - Google Cloud's documentation says a changed system instruction makes its service omit such thoughts. The Gemini API documentation does not say.
+  - So whether S4's summarizer saw its earlier reasoning is not known.
+
+**Its checks.**
+- **The method.** For the related-work and API items, one agent extracted the facts from the sources without seeing the draft. A second compared the draft with the extraction and the sources, and tried to refute it.
+- **The outcome.** Every draft sentence needed changes. One, on the compaction case study, was marked wrong because it misread that study's comparison, and it was rewritten. The main other corrections:
+  - the related-work effect varies by model as well as by task, and includes gains;
+  - OpenAI's removal is reported in the response, not silent;
+  - Anthropic's check runs only on the models with preserved thinking, and with its setting unset some of them pass the stale block through;
+  - the omission sentence is on Google Cloud's page, not the Gemini API's;
+  - the providers document more routes than "append-only history or compaction".
+- **A further check.** A third agent then checked this entry and the draft against all the evidence. It found the S4 clause's first wording wrong: it said Google does not document what a changed system instruction does, when Google Cloud's page names it as a trigger. Claude confirmed that sentence on the live page, along with its date. All of that agent's findings are applied.
+- **Before posting.** The agents read most pages through a summarizing fetch tool, so each quote and number is re-checked against the source before posting.
+- Claude checked the ARC Prize sentence against the post.
+
+**S4 and Google's omission rule.** A $0 check on 2026-12-07 read S4's harness code (the pinned fork and our patches) and the recordings of its seven runs.
+- **What it found.** Game-turn requests only appended between summaries, under one fixed system prompt. Each summary replaced the whole stored history and kept no earlier turn.
+- **The one exception in the code.** One harness path would place kept reasoning after a new summary: recovery from a summary request that overflows the context. It never ran.
+- **Game turns.** The omission rule, wherever it applies, could not have reached S4's game turns.
+- **Summary requests.** Each one resent the whole history under the summarizer's own system prompt. Google Cloud's page, last updated after the runs, names that change as a trigger. The Gemini API's pages do not.
+- **What is not stated.** The check's scripts are not committed, so its counts are not stated here. The list's optional sentence on S4 waits for a committed script.
+
+**The private copy.** The draft's exact sentences, sources, checks and bib entries are in a new section 9 of `drafts/preprint/v2_changes.md`. Claude drafted the section in a worktree copy, and the researcher appends it to the private file.
+
+**Not decided here:** whether any item goes in, and the award papers' related-work candidates (scoop entry above). Those are the researcher's calls.
+
+**Approval.** The researcher's merge of the pull request that adds this entry puts the items on the list as optional. It adds no spending approval. The pull request is $0.

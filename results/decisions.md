@@ -2818,3 +2818,82 @@ A third run that needs a re-run stops the block until the researcher decides. No
 **Not decided here:** whether any item goes in, and the award papers' related-work candidates (scoop entry above). Those are the researcher's calls.
 
 **Approval.** The researcher's merge of the pull request that adds this entry puts the items on the list as optional. It adds no spending approval. The pull request is $0.
+
+## 2026-12-07: The list for preprint v2: related work from the ARC Prize 2026 paper awards
+**The decision** (the researcher, 2026-12-07: "Yes, add the award papers related-work items to the v2 list").
+- The scoop check above found related work among the paper awards but put none of it on the list. This entry adds it. Every item is optional, and whether each goes in stays the researcher's call.
+- The draft's exact sentences stay with the draft, as the list's rule says (entry of 2026-11-10).
+
+**The items** (for the list of 2026-11-10, all optional):
+- **Related work in §2 on context ablations in competition agents** (Should, if any related work is added). It goes at the end of the paragraph on ARC-AGI-3 harnesses, or as a paragraph of its own before "The gap itself is documented."
+  - **Tufa Labs.** On ARC-AGI-2, a randomized ablation of their own agent estimated that summarizing at the context limit, instead of dropping the oldest rounds, raised the score at 12 simulated hours by 4.7 points (95% CI ±1.4). The summary setting also lists the agent's files and session objects and re-shows its current program, so the gain need not come from the summary text alone. Both settings keep the agent's Python session and files, so derived state kept there survives either one.
+  - **Franzen.** In a Duck-based ARC-AGI-3 agent under a time budget, halving the context window (from 128 Ki to 64 Ki tokens) of an agent that drops its oldest turns lowered a demo-set score from 46.49 to 27.75, with one score each. The drop is not isolated to the history kept. In limited experiments without reported numbers, summaries did not improve on the trimmed context.
+    - A note for the researcher: that is in mild tension with our loss-policy step, in a different setting. The draft text names the difference only through the time budget.
+  - **The Idea Gap.** It restored Franzen's agent at 35 replayed failure states. Removing both its conversation and the code it had written cut clears to 1 of 35. Cutting the restored conversation to its most recent 45% of messages (7 of 35), and dropping only the code (6 of 35), stayed inside the range of five samples of the unchanged agent (5 to 11 of 35). With 35 cases, that is a weak bound.
+  - **A closing sentence.** None of these ablations runs in ARC's harness or on an API model, and none measures the effect of the model's earlier reasoning apart from the rest of the history.
+  - **Could:** Chen and Frieder's version that compacted at every cleared level. It scored 32.08 against 36.20 without the change (run count not reported), a gap of about one standard error on an estimate the authors made from two other runs.
+- **A caution at "Selected games" in the Limitations** (Should).
+  - In a qualitative reading of their own runs, PRO-LONG's authors give SB26 and CD82 as examples of games where the current board largely specifies the dynamics.
+  - Their runs use the same game files as ours, under different conditions (a 500-action cap, up to 20 actions per turn, text grids). Neither of their agents was limited to the current board.
+  - On such games, what the Standard harness lost need not be information the board cannot show again.
+  - **Could:** a matching clause at §5's selection caveat.
+  - The reading names SB26 only in PRO-LONG's third version. If the caution goes in, its bib entry names that version.
+- **Could:**
+  - PRO-LONG's compaction-threshold sweep, saying that its lower settings are single runs and that the paper does not say how its compaction treats old turns.
+  - Tufa Labs' run of an adapted Provider Adapter harness on ARC-AGI-3, as a whole-harness comparison only and without its numbers.
+  - OPINE-World's ablation of its natural-language world-model files, together with the comments and docstrings in its saved program. With one model at low effort, the mean score over five games fell from 55.8 to 17.2, with one run per game and condition and no test reported. It points the same way as our notes step, in a very different system.
+- **Left out on purpose:**
+  - a claim that no award paper decomposes the gap, since one paper could not be read and the rest of the track was not searched;
+  - the five award papers that do not study an agent's context policy;
+  - PRO-LONG's headline numbers and its other history and notes ablations;
+  - Chen and Frieder's other context comparisons;
+  - Tufa's file-tools result and Franzen's notes change.
+
+**Additions to the scoop entry above.**
+- **PRO-LONG's versions.** The scoop entry quotes version 3's §3.3, which names sb26 and cd82. Versions 1 and 2 named ft09 and cd82 instead. So across versions, three of our four path games have been named, as examples rather than as a classification. Both agents did well on these games on average, but single runs ranged widely (their Figure 7).
+- **Tufa Labs' write-up and supplementary pages, re-read by a checker as raw text.**
+  - Its ARC-AGI-3 run, as the supplementary page "Harness comparisons" describes it, used ARC Prize's runtime with an open-model adapter. It kept text reasoning and harness summaries in place of the published configuration's opaque reasoning state and provider-native compaction. So the scoop entry's "under ARC's harness" means an adaptation. The Sol control ran ARC Prize's game loop through Codex CLI.
+  - The scoop entry says "The authors say matched ablations would be needed". That page's sentence calls for "matched model-by-harness ablations" to test their trend that stronger base models need less harness engineering. It is not about the harness's components.
+  - The 4.7-point estimate is read at 12 simulated hours. Its "45 simulated runs" were played for real against a simulated competition clock.
+- **The Idea Gap's bound.** The scoop entry says "Arms that can only lose clears have a floor of 5 to 11 of 35". The trim arm and the no-code arm each cleared two levels that the first unchanged sample did not (Table A2), so they can gain as well as lose. The point stands in another form: they are read against unchanged samples that clear only 5 to 11 of 35, so only a large loss can show.
+- **Chen and Frieder's run counts.** The scoop entry says the run counts are not reported. That holds for the compaction-timing comparison. The served-context comparison (79.70 against 78.60) is reported as single runs.
+- **OPINE-World.** Its ablation also removed docstrings, not only comments.
+
+**Its checks.**
+- **First round** (a workflow of seven agents, $0).
+  - Six checkers, one per paper, re-read the parts of each source the draft relies on, mostly as raw text (a few GitHub pages through a summarizing tool), and tried to refute every claim. A seventh agent checked placement against the v1 draft, consistency with the rest of the list, scope and style.
+  - The checkers judged 95 claims: 51 upheld, 38 partly right, 5 wrong and 1 that could not be checked. The five that were wrong:
+    - **Our notes step.** A note on OPINE-World said our notes step went the other way. In fact, removing our notes instruction also lowered the score.
+    - **Withheld reasoning.** The closing sentence said none of the studies had an arm that withholds earlier reasoning. Where the harness carries earlier reasoning, their cuts withhold it too, together with the turns that carry it. For The Idea Gap, that is an inference from Franzen's account of the same agent.
+    - **Tufa's authors.** Tufa's bib entry named the lab, but its Kaggle page lists four authors.
+    - **Chen's name.** Chen and Frieder's entry spelled "Yi-Chia", as the awards post does. The paper's title page prints "Yi Chia".
+    - **Patch numbering.** A remark that Chen and Frieder number a patch inconsistently came from a text-extraction artifact.
+  - **Other corrections:**
+    - the opening count of write-ups;
+    - that Tufa's ablated agent is an ARC-AGI-2 agent;
+    - the 12-hour reading;
+    - PRO-LONG's versions;
+    - the caution's hedge;
+    - Franzen's time budget;
+    - "45% of messages";
+    - the Tufa quote;
+    - the bib entries' printed fields.
+  - Claude confirmed with the GitHub API that the commit pinned for Chen and Frieder's paper is the only one that touches it.
+- **Second round** (a workflow of three agents, $0).
+  - Two checkers re-checked the revised draft against the sources. A third reviewed this entry against the draft, the scoop entry above and the v1 draft.
+  - The checkers judged 37 claims: 16 upheld, 18 partly right and 3 wrong. The three wrong ones were in the draft's notes, not in its proposed text:
+    - Franzen's trims do not always hand the compute slot to another game.
+    - The Idea Gap ran its paired tests against every unchanged sample, though it tabulates only the first.
+    - On ARC-AGI-2, Tufa's adaptation also reuses ARC Prize's runtime.
+  - The reviewer raised 11 objections to this entry. The most important:
+    - Its closing sentence had dropped the word "ablations".
+    - "Re-read each source in full" overstated how the sources were read.
+    - Its Idea Gap bullet was ambiguous about the 45%.
+  - The scoop-entry statements it found wrong or loose are corrected under "Additions" above.
+  - All findings are applied. Claude re-checked the three wrong ones against the local copies of the sources. Every key number in the proposed texts was upheld.
+
+**The private copy.** The draft's exact sentences, sources, limits, checks and bib entries are in a new section 10 of `drafts/preprint/v2_changes.md`. It replaces section 9's bullet that kept the award papers off the list. Claude drafted the section in a worktree copy, and the researcher appends it to the private file.
+
+**Not decided here:** whether any item goes in. That is the researcher's call.
+
+**Approval.** The researcher's merge of the pull request that adds this entry puts the items on the list as optional. It adds no spending approval. The pull request is $0.

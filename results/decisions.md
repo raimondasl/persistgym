@@ -2669,3 +2669,47 @@ A third run that needs a re-run stops the block until the researcher decides. No
 - **Scope.** One model, one level, 3 runs per arm. Everything else R14 lists under "What it does not show" also holds. Its item on whether the summaries keep the exact move log is read here, descriptively and for these 54 summaries only.
 
 **Approval.** The researcher's merge of the pull request that adds this entry records the readings. It adds no spending approval. The pull request is $0.
+
+## 2026-12-06: The list for preprint v2: R14, R15 and R14's two readings of the recordings added, and the tag, cost and amendment count updated
+**The decision** (the researcher, 2026-12-06: "Yes, add them", to Claude's question "Add R14 and its readings to the v2 list?"). The list of 2026-11-10 and its additions of 2026-11-25, 2026-11-28, 2026-11-29 and 2026-12-01 do not name R14's results, R15 or R14's two readings of the recordings, which came after them. The entry of 2026-12-01 left how v2 states R14 open until it ran. This entry adds them. The draft's exact sentences stay with the draft, as the list's rule says (entry of 2026-11-10).
+
+**The items** (for the list of 2026-11-10):
+- **R14's results** (the results entry of 2026-12-06): a new exploratory section after the real-play section of the entries of 2026-11-28 and 2026-12-01, before "Exploratory: compaction and unusable replies". It reports:
+  - **the design:** the model of the ARC decomposition, Gemini 3.8 Flash at high thinking, on G50T's first level under S0 and S1 as configured in the decomposition (S1's summary budget at R7's 65,536 tokens), after one S4 check, each run set to stop at the level cleared or 150 actions. Beside it, the model's published G50T runs: no Standard clear of level 1 in 390 actions, and Adapter clears in 108, 43 and 30. None of the real-play matched steps comes from this model's runs.
+  - **the outcome:** S4 cleared the level in 47 actions, S0 in none of 3 runs, and S1 in 3 of 3, in 35, 34 and 71 actions.
+  - **the reading,** registered before the runs: reading 3 and its chance bound of about 0.08, stated descriptively.
+  - **the two error endings:** the first re-run as registered, the second under R15, adopted after S0's 0 of 2 and S1's 2 of 2 had been seen, and the originals' sensitivity reading, which gives the same pattern.
+- **R14's two readings of the recordings** (the entry of 2026-12-06 on them), in the same section and labelled exploratory, since their method was not registered and came after the outcomes:
+  - S0's window and notes, with D5's agreement, and the same model's published Standard window described beside it (one to three steps at 9 in 10 measured calls, one step at 47.9%);
+  - S1's summaries, read in full, with the coding's limits: one AI agent coded them, 13 of 54 codes were re-checked, and the categories' boundaries are judgments. "Move log" is not used, since the option C entry uses it for the moves since the last rewind or restart.
+- **What it does not show:** a rate, whether S1's policy changed the outcome and, if it did, which part of it mattered, what the model used, or why the published runs failed. Also stated: no two runs ran at the same time and the arms ran at different times of day, S0 stopped at 150 of the level's 390 actions, S0 is this study's reproduction, the runs give no share of the gap, and G50T was chosen after the real-play counts were seen.
+- **Elsewhere in v2:**
+  - §1's sentence on exploratory analyses, which the entry of 2026-11-25 lists, names R14 among the amendments whose readings were registered before their runs. Among the analyses that were not registered, it names the real-play counts and option C (entries of 2026-11-29 and 2026-12-01) and the method of R14's two readings.
+  - §1: the contributions list's "$750 cost ledger" becomes the total at posting, as in §10.
+  - §5: the sentence that the last patch "applies only to the runs under amendment R7" also names R14's S1 runs.
+  - §8: rows for R14 and R15, with R14's departures, and "R1 to R15".
+  - §9: one limitation for the G50T runs.
+  - §10: R14's cost, and `analysis/r14_secondary.py` among the scripts that read the raw recordings. `analysis/g50t_gemini_window.py` reads the cached published recordings, as route A does.
+  - Appendix A: its heading and caption ("every ARC run") are limited to the path study, or R14's nine runs are added.
+  - Section numbers: with the two new exploratory sections after v1's §6, v1's §7 to §10 become §9 to §12, and v1's literal references to them change.
+
+**Data availability, updated** (in place of the rule of 2026-12-01):
+- v2 names a tag at or after 3a9e0fc, the merge of PR #118. It holds everything the rule of 2026-12-01 names, plus R14's and R15's code and records:
+  - `PREREG.md` §17.14 and §17.15;
+  - the run records under `results/arc_g50t/`, and R14's three pilots under `results/arc_pilot/`;
+  - `analysis/r14.py` and its output `results/r14/20261206T041841Z/`;
+  - `analysis/r14_secondary.py`, its output `results/r14_secondary/20261206T060133Z/` and the coded read `results/r14_secondary/read/s1_summaries_read.json`;
+  - `analysis/g50t_gemini_window.py` and its output `results/g50t_gemini_window/20261130T175737Z/`;
+  - `arc/account_killed.py`.
+- The harness files that R14's readings read, and the published recordings that `analysis/g50t_gemini_window.py` reads, stay under the uncommitted `results/raw/`, as route A's rows do.
+- The repository's only tag today is `preprint-v1`. No tag is made here.
+- **Cost.** The model cost v2 states is the ledger's total when v2 is posted. On 2026-12-06 it is $1,279.91 (billed estimate) over 150 rows. R14's runs are $126.38 of it: the pilots $7.13, and $119.25 for block `10-r14`'s nine runs, the seven counted runs and the two that ended in errors.
+- **Amendments.** There are fifteen (R1 to R15). R9 to R15 were adopted after v1. R9 to R14 added exploratory runs. R15 changed R14's re-run rule and set how a run killed before its accounting is accounted for (§17.15, change 4).
+
+**Its numbers.** Each comes from a committed file, and the draft names the file and key behind each. On 2026-12-06 two agents re-derived them with their own scripts, each blind to the draft's numbers, to `analysis/r14.py` and `analysis/r14_secondary.py`, and to their outputs. One read the committed run records, the ledger and the published-run table. The other read the raw harness files and the coded read. 40 of the 41 compared values agree exactly. The other is a rounding: the first S1 run started at 00:46:30, given as 00:46. Their scripts and outputs are not committed. A hostile referee, a fact-checker and a reader check then reviewed the draft and this entry, with two skeptics on each reviewer's findings. Both skeptics upheld 42 of 64 findings, and one skeptic 11 more. All 53 are applied. None was about a re-derived number. Most were about wording, completeness and sources. Three corrected a stated figure or what it covers: the abstract candidate's length, a "63 of 70" that v1 gives as 63 of 72, and what the $119.25 covers.
+
+**The private copy.** The draft's exact sentences are in a new section 8 of `drafts/preprint/v2_changes.md`, with the placement, the changes elsewhere, the sources and what is left out on purpose. Its section 5 gets the tag rule, the cost and the count above. Claude drafted the section in a worktree copy, and the researcher appends it to the private file.
+
+**Not decided here:** an R14 clause in the abstract, which fits only in place of the R13 clause proposed for it or with other cuts, an item in §1's list of contributions, a cross-reference from §5 to the G50T runs, whether the text says that an AI agent coded the summaries, any figure or table for R14, and how R14 is used outside v2. Those are the researcher's calls.
+
+**Approval.** The researcher's merge of the pull request that adds this entry puts the items on the list and records the new tag rule. It adds no spending approval. The pull request is $0.

@@ -68,7 +68,7 @@ billed and list cost / actions. The billed and list costs are checked against th
 **What is read.** Only `results/arc_path/<run_id>/` folders (or the folders given), and in
 them `scorecard.json` and the `meta.json` fields in `META_FIELDS`. A folder whose `meta.json`
 is not an `arc_path` run is refused, so pilot folders (`arc_pilot`, blinded, PREREG §11) are
-never read. The outputs are built from allowlists (`RUN_FIELDS`, `CURVE_FIELDS`, `OUTPUTS`).
+never read. (`load_run` takes another experiment by keyword, which only `analysis.r16` uses.) The outputs are built from allowlists (`RUN_FIELDS`, `CURVE_FIELDS`, `OUTPUTS`).
 
 Run: ``uv run python -m analysis.arc_action_matched [--k K] [run folders]`` (``--no-write``
 only prints). It writes ``results/arc_action_matched/<UTC>/runs.csv`` (one row per run, at
@@ -278,16 +278,17 @@ def replicate_of(seed: int | None) -> int | None:
     return None if seed is None else int(seed) % SEED_LABEL_STEP
 
 
-def load_run(folder: Path) -> Run | str:
-    """The run in `folder`, or the reason it is skipped. Refused unless its meta.json is an
-    arc_path run (so no pilot folder is ever read)."""
+def load_run(folder: Path, *, experiment: str = EXPERIMENT) -> Run | str:
+    """The run in `folder`, or the reason it is skipped. Refused unless its meta.json is a run
+    of `experiment` (arc_path, unless `analysis.r16` asks for arc_repeat), so no pilot folder is
+    ever read."""
     folder = Path(folder)
     if not (folder / "meta.json").is_file():
-        raise Refused(f"{folder}: no meta.json, not an arc_path run folder")
+        raise Refused(f"{folder}: no meta.json, not an {experiment} run folder")
     meta = _meta(folder)
-    if meta["experiment"] != EXPERIMENT:
-        raise Refused(f"{folder}: experiment {meta['experiment']!r}, not {EXPERIMENT!r}; only "
-                      "arc_path runs are read (pilots are blinded, PREREG §11)")
+    if meta["experiment"] != experiment:
+        raise Refused(f"{folder}: experiment {meta['experiment']!r}, not {experiment!r}; only "
+                      f"{experiment} runs are read (pilots are blinded, PREREG §11)")
     if any(v is not None for v in (meta["truncation_limits"] or {}).values()):
         return "truncated (not a counted run)"
     if not (folder / "scorecard.json").is_file():

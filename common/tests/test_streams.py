@@ -484,7 +484,9 @@ RESERVER = """
             result = {"reserved": True, "reserved_block_usd": r.reserved_block_usd}
         except PaidCallsNotAllowed as e:
             result = {"reserved": False, "why": str(e)}
-        Path(out).write_text(json.dumps(result), encoding="utf-8")
+        done = Path(out + ".tmp")         # renamed once whole: the test reads it as it appears
+        done.write_text(json.dumps(result), encoding="utf-8")
+        done.replace(out)
         while not Path(end).exists():     # keep the lock, and any reservation, until told
             time.sleep(0.005)
 """

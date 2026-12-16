@@ -9,8 +9,11 @@ import csv
 import math
 import random
 import re
+import socket
 import string
 import subprocess
+import threading
+import time
 from decimal import Decimal
 from pathlib import Path
 
@@ -580,12 +583,43 @@ def test_fetch_timeout_refuses(repo, monkeypatch):
     real = approval._git
 
     def slow(r, *args, timeout=None):
-        if args[:1] == ("fetch",):
+        if "fetch" in args:
             raise subprocess.TimeoutExpired(["git", "fetch"], timeout)
         return real(r, *args, timeout=timeout)
     monkeypatch.setattr(approval, "_git", slow)
     with pytest.raises(PaidCallsNotAllowed, match="timed out"):
         _require(repo, _costs(repo.parent))
+
+
+def test_a_fetch_from_a_server_that_goes_silent_ends_by_itself(repo, monkeypatch):
+    """A server on this machine accepts the connection and never answers. git gives up on it
+    (its low-speed limit), long before the timeout of the subprocess, which on Windows does not
+    end such a fetch: git's network helper outlives git and holds its output open."""
+    for proxy in ("http_proxy", "HTTP_PROXY", "all_proxy", "ALL_PROXY"):
+        monkeypatch.delenv(proxy, raising=False)
+    monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "http")
+    monkeypatch.setattr(approval, "FETCH_LOW_SPEED_TIME_S", 1)
+    with socket.create_server(("127.0.0.1", 0)) as server:     # its backlog accepts for it
+        port = server.getsockname()[1]
+        git_in(repo, "remote", "set-url", "origin", f"http://127.0.0.1:{port}/persistgym.git")
+        hang_up = threading.Timer(60, server.close)            # or a failure would never end
+        hang_up.start()
+        started = time.monotonic()
+        reason = approval.fetch_remote(repo, timeout_s=90)
+        took = time.monotonic() - started
+        hang_up.cancel()
+    assert reason is not None and reason.startswith("git fetch origin main failed: ")
+    assert "timed out after" not in reason and 1 <= took < 45
+
+
+def test_the_fetchs_low_speed_limit_is_shorter_than_its_timeout(repo, monkeypatch):
+    seen = []
+    real = approval._git
+    monkeypatch.setattr(approval, "_git", lambda r, *args, **kwargs: (
+        seen.append(args), real(r, *args, **kwargs))[1])
+    assert approval.fetch_remote(repo) is None                 # a fetch that works still does
+    assert seen[-1][:5] == ("-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=30", "fetch")
+    assert approval.FETCH_LOW_SPEED_TIME_S < approval.FETCH_TIMEOUT_S
 
 
 # --- PREREG.md must be the merged (frozen) one ---------------------------------------------
@@ -829,7 +863,7 @@ def test_refusal_message_shows_how_to_approve(tmp_path, armed):
                      r"<exp1>,<exp2>,\.\.\. \| max_usd: <amount>'", str(e.value))
 
 
-# --- experiments pinned to one block (R14: arc_g50t under 10-r14) --------------------------
+# --- experiments pinned to one block (R14: arc_g50t, R16: arc_repeat) ----------------------
 
 @pytest.mark.parametrize("block, experiment, message", [
     ("10-r14", "arc_g50t", None),
@@ -844,6 +878,17 @@ def test_refusal_message_shows_how_to_approve(tmp_path, armed):
     ("10-r14-pilots", "arc_path", "funds arc_pilot only"),
     ("10-r14-pilots", "arc_g50t", "runs under block 10-r14 only"),
     ("10-r14-pilots", "persistgym_pilot", "funds arc_pilot only"),
+    # R16's runs: arc_repeat and block 11-r16 go together, and with nothing else
+    ("11-r16", "arc_repeat", None),
+    (" 11-r16 ", "arc_repeat", None),
+    ("3-arc", "arc_repeat", "runs under block 11-r16 only"),
+    ("10-r14", "arc_repeat", "runs under block 11-r16 only"),
+    (None, "arc_repeat", "runs under block 11-r16 only"),
+    ("11-r16", "arc_path", "funds arc_repeat only"),
+    ("11-r16", "arc_pilot", "funds arc_repeat only"),
+    ("11-r16", "gemini_probe", "funds arc_repeat only"),
+    ("11-r16", "arc_g50t", "runs under block 10-r14 only"),
+    ("11-r16", "persistgym", "funds arc_repeat only"),
 ])
 def test_block_pin_refusal(block, experiment, message):
     reason = approval.block_pin_refusal(block, experiment)
@@ -883,3 +928,41 @@ def test_arc_g50t_is_refused_until_block_10_r14_is_approved(tmp_path, armed):
     assert (granted.phase, granted.max_usd) == ("1b", 349.0)
     with pytest.raises(PaidCallsNotAllowed, match="funds arc_g50t only"):
         _require(repo, c, approved_block="10-r14", experiment="arc_path", planned_usd=120)
+
+
+def test_arc_repeat_is_refused_until_block_11_r16_is_approved(tmp_path, armed):
+    """R16's runs need block 11-r16's approval line. Until it is merged the paid guard refuses
+    them, and no other block's line admits them, even one that lists arc_repeat. Once it is,
+    the block funds arc_repeat only, and a run needs its planned spend of room in it."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    guarded_repo(repo, decisions=decisions_text("1-pilots") + approval_line(
+        "3-arc", ("arc_path", "arc_repeat"), "500") + "\n")
+    c = _costs(tmp_path)
+    with pytest.raises(PaidCallsNotAllowed, match="block '11-r16' is not approved: no valid "
+                                                  "approval line for block '11-r16'"):
+        _require(repo, c, approved_block="11-r16", experiment="arc_repeat", planned_usd=120)
+    with pytest.raises(PaidCallsNotAllowed, match="runs under block 11-r16 only"):
+        _require(repo, c, approved_block="3-arc", experiment="arc_repeat", planned_usd=120)
+    assert _require(repo, c, approved_block="3-arc", experiment="arc_path", planned_usd=120)
+
+    write_decisions(repo, decisions_text("1-pilots") + approval_line(
+        "11-r16", ("arc_repeat", "arc_path"), "580") + "\n")
+    git_in(repo, "commit", "-q", "-am", "approve block 11-r16")
+    push_main(repo)
+    granted = _require(repo, c, approved_block="11-r16", experiment="arc_repeat",
+                       planned_usd=120)
+    assert (granted.phase, granted.max_usd, granted.block_headroom_usd) == ("1b", 580.0, 460.0)
+    with pytest.raises(PaidCallsNotAllowed, match="funds arc_repeat only"):
+        _require(repo, c, approved_block="11-r16", experiment="arc_path", planned_usd=120)
+    with pytest.raises(PaidCallsNotAllowed, match=r"max_usd \$580; planned \$580.01 would"):
+        _require(repo, c, approved_block="11-r16", experiment="arc_repeat", planned_usd=580.01)
+
+
+def test_the_1b_cap_has_room_for_r16s_block_on_top_of_what_was_spent():
+    """PLAN A17 (2026-12-16): the committed ledger's phase 1b up to that day, plus the whole of
+    block 11-r16, fits under the cap, and did not fit under the $900 of before."""
+    before = [r for r in costs.read_rows() if r["timestamp_utc"] < "2026-12-16"]
+    spent = costs.spend_by_phase(before)["1b"]
+    assert costs.headroom(580, "1b", before) >= 0
+    assert spent + 580 > 900

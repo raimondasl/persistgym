@@ -879,3 +879,26 @@ All costs are in USD. The billed estimate comes first; ARC's no-cache list cost 
 
 ### 31.1 Phase caps
 Unchanged by A16: phase 0 $100, 1a $645, 1b $900, 2 $1,250 (§30.1). `PHASE_CAPS` in `common/costs.py` is unchanged. The stop-and-ask rule is unchanged: Claude stops and asks the researcher before any cap is exceeded.
+
+## 32. Amendment A17 (2026-12-16): R16's repeat runs on FT09 and CD82, and phase 1b's cap at $1,210
+- **The change:** `PREREG.md` §17.16 (amendment R16) registers 21 new counted runs of S1, S2 and S4 with Gemini 3.8 Flash at high thinking: four seeds per config on FT09 and three on CD82. They ask whether October's notes step (S1 minus S2) and replay step (S4 minus S2) show up again on the two games that carried them. This amendment funds those runs. No config, harness patch or payload changes.
+- **Status:** exploratory, since the two games were chosen after October's results were read. The runs, the test and the wording are fixed before the first run. The researcher asked for the runs to be prepared on 2026-12-16 ("Prepare ARC repeat runs"). The researcher's merge of the pull request that adds this amendment approves it.
+- **Budget:**
+  - **Block `11-r16`:** $580 in phase 1b.
+  - **Expected cost:** $344 at October's cost per run (`results/r16_forecast/`), about $390 with re-runs after outside causes. A run needs $120 of room when it starts (D22), so the block has to sit about $120 above what the runs are expected to cost. The rest is slack for runs that cost more than October's.
+  - **Phase 1b:** $627.21 spent (`results/costs.csv`, 150 rows), so with the whole block it would end at $1,207.21. That needs the cap at $1,210, up from $900.
+  - **Project total:** $1,279.91 spent. With the whole block spent it would be $1,859.91, plus at most one action past a run's guard. It is expected to be about $1,670.
+  - After these runs no further paid run is made without a new amendment.
+- **Deadline:** every run finishes before 2026-12-31. Gemini 3.8 Flash's prices double on 2027-01-01 (https://aistudio.google.com/docs/pricing, checked 2026-12-16), and no run starts after 2026-12-30 10:00 UTC.
+- **What it does not show:** the items R16 lists. Among them are other games and models, the S0 to S1 step (there is no new S0), and a result free of selection.
+
+### 32.1 Phase caps
+| Phase | Cap before A17 | Cap from A17 | Basis |
+|---|---|---|---|
+| 0 | $100 | $100 | Unchanged |
+| 1a | $645 | $645 | Unchanged |
+| 1b | $900 | $1,210 | R16's block 11-r16 ($580) on $627.21 spent |
+| 2 | $1,250 | $1,250 | Unchanged |
+
+- `PHASE_CAPS` in `common/costs.py` matches this table, and a test checks that it does. The tables of §17.3, §29.1 and §30.1 stay as A2, A14 and A15 wrote them.
+- The stop-and-ask rule is unchanged: Claude stops and asks the researcher before any cap is exceeded.

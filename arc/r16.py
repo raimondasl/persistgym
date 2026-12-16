@@ -18,7 +18,7 @@ counts as it ended, whatever its score. A run that something outside ended is re
 | ``COST_CAP`` (either exit field), or any ending of a run whose spend passed D22's guard (``hold_placed``) | own |
 | ``GAME_WIN``, ``ACTION_BUDGET`` | own. Outside if the scorecard cannot be read |
 | ``TIME_BUDGET`` | own. Outside if the PC slept for `SLEPT_S` or more during the run, since the harness's 12 h clock runs on while it sleeps, or if the scorecard cannot be read |
-| ``AGENT_ERROR`` | own if the harness log shows that, since the last saved step or summary, the model sent at least one reply that could not be used, or that a request was too long for the provider. Outside if neither, or if the scorecard cannot be read |
+| ``AGENT_ERROR`` | own if the harness log shows that, since the last saved step or summary, the model sent at least one reply that could not be used, or that a request was too long for the provider. Outside for any other cause (no reply from the model, or a failure of the harness itself), or if the scorecard cannot be read |
 | ``API_ERROR``, ``SCORECARD_CLOSED``, ``UNKNOWN`` or missing | outside |
 
 Both of October's S1 runs on CD82 ended ``AGENT_ERROR`` after four unusable replies in a row.
@@ -203,7 +203,7 @@ def verdict(meta: Mapping[str, Any], run_dir: Path, raw_dir: Path) -> Verdict:
                    f"cause cannot be told: stop and ask the researcher") from None
     if own_failure(text):
         return Verdict(OWN, "its last request got no usable reply from the model, or was too long")
-    return Verdict(OUTSIDE, "its last request got no reply from the model")
+    return Verdict(OUTSIDE, "its last request got no reply from the model, or the harness failed")
 
 
 def metas_in(folder: Path) -> list[dict]:

@@ -323,7 +323,7 @@ def test_the_outcome_sentences_are_the_registered_ones():
 def test_not_shown_is_the_registered_list():
     after = _prereg().split("**What it does not show.**\n")[1].split("\n\n")[0]
     assert tuple(x.removeprefix("- ") for x in after.splitlines()) == r16.NOT_SHOWN
-    assert len(r16.NOT_SHOWN) == 7
+    assert len(r16.NOT_SHOWN) == 8
 
 
 def test_the_wording_claims_no_more_than_registered():
@@ -332,44 +332,73 @@ def test_the_wording_claims_no_more_than_registered():
         assert ";" not in text and "prove" not in text
 
 
-def _steps(notes: float, replay: float, notes_at=(5.84, 54.06), replay_at=(6.0, 74.9)) -> dict:
-    def one(estimate, at):
+def _steps(notes: float, replay: float, notes_at=(5.84, 54.06), replay_at=(6.0, 74.9),
+           notes_by=(40.0, 20.08), replay_by=(50.0, 30.92)) -> dict:
+    def one(estimate, at, by):
         why = "no cell has any spread"
-        return {"estimate": estimate, "interval": {"level": 0.9, "low": None, "high": None,
-                                                   "why": why} if at is None else
-                {"level": 0.9, "low": at[0], "high": at[1], "why": None}}
-    return {"notes": one(notes, notes_at), "replay": one(replay, replay_at)}
+        return {"estimate": estimate, "per_game": dict(zip(("ft09", "cd82"), by, strict=True)),
+                "interval": {"level": 0.9, "low": None, "high": None, "why": why} if at is None
+                else {"level": 0.9, "low": at[0], "high": at[1], "why": None}}
+    return {"notes": one(notes, notes_at, notes_by), "replay": one(replay, replay_at, replay_by)}
 
 
-def test_outcome_text_fills_in_the_points_and_the_interval():
+BY_GAME = (" By game, the notes step was 40.0 on FT09 and 20.1 on CD82, and the replay step was "
+           "50.0 on FT09 and 30.9 on CD82.")
+
+
+def test_outcome_text_fills_in_the_points_the_intervals_and_each_game():
     steps = _steps(30.04, 40.46)
     assert r16.outcome_text(r16.BOTH, steps) == (
-        "In new runs on the two games where the first runs differed, both steps repeated: removing "
-        "the note-taking instruction lowered the score by 30.0 points, and native replay with its "
-        "message format raised it by 40.5.")
+        "In new runs on FT09 and CD82, the two games that carried both steps in the first runs, "
+        "both steps repeated: removing the note-taking instruction lowered the score by 30.0 "
+        "points, with its 90% interval of 5.8 to 54.1, and native replay with its message format "
+        "raised it by 40.5 points, with its 90% interval of 6.0 to 74.9." + BY_GAME)
     assert r16.outcome_text(r16.ONLY_REPLAY, steps) == (
-        "Native replay with its message format again raised the score, by 40.5 points. The cost of "
-        "removing the note-taking instruction did not clearly repeat (30.0 points, with its 90% "
-        "interval of 5.8 to 54.1).")
+        "Native replay with its message format again raised the score, by 40.5 points, with its "
+        "90% interval of 6.0 to 74.9. The cost of removing the note-taking instruction did not "
+        "clearly repeat (30.0 points, with its 90% interval of 5.8 to 54.1)." + BY_GAME)
     assert r16.outcome_text(r16.ONLY_NOTES, _steps(30.04, -0.04, replay_at=(-20.0, 19.96))) == (
-        "Removing the note-taking instruction again lowered the score, by 30.0 points. The gain "
-        "from native replay with its message format did not clearly repeat (0.0 points, with its "
-        "90% interval of -20.0 to 20.0).")
-    assert r16.outcome_text(r16.NEITHER, steps) == r16.OUTCOMES[r16.NEITHER]
+        "Removing the note-taking instruction again lowered the score, by 30.0 points, with its "
+        "90% interval of 5.8 to 54.1. The gain from native replay with its message format did not "
+        "clearly repeat (0.0 points, with its 90% interval of -20.0 to 20.0)." + BY_GAME)
+    assert r16.outcome_text(r16.NEITHER, steps) == (
+        "Neither step clearly repeated in new runs, so we no longer split the gap between them. "
+        "The notes step was 30.0 points, with its 90% interval of 5.8 to 54.1, and the replay step "
+        "was 40.5 points, with its 90% interval of 6.0 to 74.9. This is not evidence of no effect, "
+        "because the runs are few." + BY_GAME)
     assert r16.outcome_text(r16.DESCRIPTIVE, steps) == r16.NO_TEST
+
+
+def test_outcome_text_says_where_a_repeated_step_did_not_show():
+    """A step can repeat on the mean of the two games while FT09 alone carries it (PREREG
+    §17.16). That is said of steps that repeated only: the others claim nothing."""
+    steps = _steps(35.2, 35.0, notes_by=(76.3, -5.9), replay_by=(76.3, 0.0))
+    notes, replay = " The notes step did not show on CD82.", " The replay step did not show on CD82."
+    both = r16.outcome_text(r16.BOTH, steps)
+    assert "the notes step was 76.3 on FT09 and -5.9 on CD82" in both
+    assert both.endswith(f"0.0 on CD82.{notes}{replay}")
+    assert r16.outcome_text(r16.ONLY_NOTES, steps).endswith(f"0.0 on CD82.{notes}")
+    assert r16.outcome_text(r16.ONLY_REPLAY, steps).endswith(f"0.0 on CD82.{replay}")
+    assert r16.outcome_text(r16.NEITHER, steps).endswith("0.0 on CD82.")
+
+
+def test_one_game_can_carry_a_repeated_step_and_the_report_says_so():
+    """The safety net in use: S1 and S4 at 100 on FT09, and no step on CD82."""
+    cells = {"S1": {"ft09": [100.0] * 4, "cd82": [10.0, 20.0, 12.0]},
+             "S2": {"ft09": [18.0, 28.6, 30.0, 18.0], "cd82": [16.0, 24.0, 20.0]},
+             "S4": {"ft09": [100.0] * 4, "cd82": [10.0, 19.0, 12.5]}}
+    outcome = r16.read_tests(cells)["outcome"]
+    assert outcome == r16.BOTH
+    text = r16.outcome_text(outcome, r16.steps_of(cells))
+    assert text.endswith("The notes step did not show on CD82. The replay step did not show on CD82.")
 
 
 def test_outcome_text_says_when_a_step_has_no_interval():
     none = "no interval, because no cell has any spread"
-    inside = r16.outcome_text(r16.ONLY_REPLAY, _steps(0.0, 40.0, notes_at=None))
-    assert inside.endswith(f"did not clearly repeat (0.0 points, with {none}).")
-    assert r16.outcome_text(r16.NEITHER, _steps(0.0, 1.0, notes_at=None)) == (
-        f"{r16.OUTCOMES[r16.NEITHER]} The notes step has {none}.")
+    assert (f"did not clearly repeat (0.0 points, with {none})."
+            in r16.outcome_text(r16.ONLY_REPLAY, _steps(0.0, 40.0, notes_at=None)))
     both = r16.outcome_text(r16.BOTH, _steps(90.0, 80.0, notes_at=None, replay_at=None))
-    assert both.endswith(f"by 80.0. The notes step has {none}. The replay step has {none}.")
-    # The tested step's own gap is said too, after the registered sentence.
-    other = r16.outcome_text(r16.ONLY_REPLAY, _steps(1.0, 40.0, replay_at=None))
-    assert other.endswith(f"54.1). The replay step has {none}.")
+    assert both.count(none) == 2
 
 
 # --- the interval ---------------------------------------------------------------------------
@@ -438,8 +467,9 @@ def test_complete_design_both_steps(fx):
     s = fx.compute()
     assert s["status"] == "FINAL" and s["outcome"]["name"] == r16.BOTH
     notes, replay = (s["steps"][k]["estimate"] for k in r16.STEPS)
-    assert (f"lowered the score by {notes:.1f} points, and native replay with its message format "
-            f"raised it by {replay:.1f}.") in s["outcome"]["text"]
+    assert f"lowered the score by {notes:.1f} points, with its 90% interval" in s["outcome"]["text"]
+    assert (f"native replay with its message format raised it by {replay:.1f} points, with its 90% "
+            "interval") in s["outcome"]["text"]
     assert s["closed"] is None and s["launches_without_reply"] == []
     assert s["scores"]["S1"]["ft09"] == pytest.approx([SCORE[n] for n in APART["S1"]["ft09"]])
     assert s["order"]["as_registered"] is True and s["warnings"] == []

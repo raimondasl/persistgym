@@ -18,6 +18,7 @@ It waits, and says so (Ctrl+C ends a wait, and the queue):
   run that played resets that count.
 
 It stops, and says why and what the operator can do, when:
+* the pause file `PAUSE` is in results/raw/ (checked between runs only);
 * all runs are done, `--max-runs` runs were played, or the next one could only start after
   `r16.LAST_START`;
 * the runs on disk do not say what comes next (`r16.Stop`);
@@ -65,6 +66,7 @@ POLL_S = 1.0                           # for the child process
 WAIT_POLL_S = 30.0                     # a wait looks at the clock this often
 ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001   # SetThreadExecutionState
 ENABLE_QUICK_EDIT_MODE, ENABLE_EXTENDED_FLAGS = 0x40, 0x80           # SetConsoleMode
+PAUSE = "r16_pause"         # make this file in results/raw/ to stop after the run that is going
 AGAIN = "Then start the queue again: it goes on where it stopped."
 
 
@@ -229,6 +231,9 @@ def run_queue(paths: rp.Paths, *, max_runs: int | None, dry_run: bool) -> tuple[
         if dry_run:
             print(f"  uv run --env-file .env python {shlex.join(launcher_args(coming))}")
             return 0, "--dry-run starts nothing."
+        if (paths.raw / PAUSE).exists():
+            return 0, (f"{paths.raw / PAUSE} asks for a pause. Delete that file and start the "
+                       f"queue again to go on.")
         if max_runs is not None and played >= max_runs:
             return 0, f"--max-runs {max_runs} reached. Start the queue again to go on."
         if not wait_until(start, since):

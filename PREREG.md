@@ -2454,12 +2454,14 @@ After these runs no further paid run is made without a new dated amendment.
 | SB26 | 100.00 | 100.00 | 100.00 |
 | R11L | 11.21 | 14.29 | 14.29 |
 
-Replaced runs on the two games scored otherwise: FT09 S2 at 28.57 and 71.43, and CD82 S1 at 14.29. With FT09 S2's earlier run the notes step on the two games is 28.4 points instead of 55.1, and 15.0 if CD82 S1's first run is used as well. New runs can show whether the steps come back. Gemini 3.8 Flash's prices double on 2027-01-01, so the same runs would cost twice as much later.
+Replaced runs on the two games scored otherwise: FT09 S2 at 28.57 and 71.43, and CD82 S1 at 14.29. With the FT09 S2 run that scored 71.43, the notes step on the two games is 28.4 points instead of 55.1 (49.8 with the one that scored 28.57). It is 15.0 with the 71.43 run and CD82 S1's first run. New runs can show whether the steps come back. Gemini 3.8 Flash's prices double on 2027-01-01, so the same runs would cost twice as much later.
+
+FT09's counted S1 run and its two replaced S2 runs played under the 8,192-token summary budget that R7 raised to 65,536 (§17.7). Both S2 runs ended in the summarizer failure that R7 fixed. So R16's S1 runs on FT09 are the first there under the current profile.
 
 **Timing, stated.** R16 is written on 2026-12-16, after the preprint was published and after every path run, R14 run and published recording had been seen. FT09 and CD82 were chosen because October's steps came from them. So R16 is **exploratory** (§9.10). It is a follow-up on two games chosen after the first results, with its runs, test and wording fixed before its first run. No R16 run exists as this is written.
 
 **What it changes.**
-1. **The runs** (experiment `arc_repeat`, phase 1b, block `11-r16`). Gemini 3.8 Flash at high thinking on the standard tier plays whole games, online on ARC's scorecard, under the frozen S1, S2 and S4 profiles of §7.1 and the pinned harness with patches 0001-0018. Nothing in a request changes from October's current profiles. There are four new seeds per config on FT09 and three on CD82: 21 counted runs. Seeds are labels (§7.4) and start at 11, so no run ID can be confused with October's.
+1. **The runs** (experiment `arc_repeat`, phase 1b, block `11-r16`). Gemini 3.8 Flash at high thinking on the standard tier plays whole games, online on ARC's scorecard, under the frozen S1, S2 and S4 profiles of §7.1 and the pinned harness with patches 0001-0018. Nothing changes from the frozen profiles. The games are requested without a version, as in October. There are four new seeds per config on FT09 and three on CD82: 21 counted runs. Seeds are labels (§7.4) and start at 11, so no run ID can be confused with October's.
 2. **The order,** one run at a time. The games take turns, and in a game's first three passes each config takes each position once.
 
    | Pass | Game | Seed | Order |
@@ -2474,20 +2476,22 @@ Replaced runs on the two games scored otherwise: FT09 S2 at 28.57 and 71.43, and
 
 3. **Which endings count.** This replaces D19 for these runs.
    - **A run that its own play ended counts as it ended,** whatever its score. That covers `GAME_WIN`, `ACTION_BUDGET`, the 12 h clock, a run whose spend passed its $120 guard, and an `AGENT_ERROR` in which the last request was too long for the provider, or got at least one reply from the model and none could be used. Both of October's S1 runs on CD82 ended that last way, with four unusable replies in a row. Under D19 such a run was replaced once, which would tilt a comparison towards whichever config fails this way most often.
-   - **A run that an outside cause ended is re-run once,** right after it, with seed + 100. Outside causes are: `API_ERROR`, `SCORECARD_CLOSED` or no recorded ending (a killed launcher, a PC restart, a stalled request), a scorecard that cannot be read, an `AGENT_ERROR` in which the last request got no reply from the model, and a clock ending of a run during which the PC slept for 30 minutes or more, because the harness's clock runs on.
+   - **A run that an outside cause ended is re-run once,** right after it, with seed + 100. Outside causes are: `API_ERROR`, `SCORECARD_CLOSED` or no recorded ending (a killed launcher, a PC restart, a stalled request), a scorecard that cannot be read, any other `AGENT_ERROR` (the last request got no reply from the model, or the harness failed for another reason), and a clock ending of a run during which the PC slept for 30 minutes or more, because the harness's clock runs on.
    - **D20's latency rule does not apply.** Its limit is twice a config's own median time per call, and that time is mostly how long the config thinks: in October's counted runs about 33 s for S1, 81 s for S2 and 15 s for S4. So the same clock ending would be re-run for S1 and S4 and kept for S2. No S1, S2 or S4 run has ended on the clock so far.
-   - **A launch that got no reply from the model at all is not a run.** Nothing was played, so the same run is started again later. The report lists such launches. The same holds for a run that was killed before its first saved step, which leaves nothing to account for. Its loss is noted in `results/decisions.md`.
+   - **A launch that got no reply from the model at all is not a run.** Nothing was played, so the same run is started again later. The report lists such launches. The same holds for a run that was killed before its first saved step, which leaves no harness record to price. `results/decisions.md` notes it, with an estimated cost if it had got any reply.
    - **A re-run is never re-run.** If an outside cause ends it too, that seed is missing, and the tests use the runs there are. A seed is also missing if a run reaches its guard and its scorecard cannot be read.
    - **No run is stopped by hand because of how it plays.** A run stopped by hand has no recorded ending, so it is re-run, and that could replace a result someone had seen. A stop by hand is for a technical reason only, and the report names each one.
-   - The harness log decides, by fixed patterns (`arc/r16.py`). Applied to the 30 ARC runs so far, the rule calls two endings outside: R14's stalled request and R14's PC restart.
+   - The harness log decides, by fixed patterns (`arc/r16.py`). Applied to the 30 path and R14 runs so far (pilots left out), the rule calls two endings outside: R14's stalled request and R14's PC restart.
 4. **A stalled request.** The launcher stops a run whose harness has written nothing for 60 minutes. The run then has no recorded ending, so it is re-run. In R14 such a request cost 11 hours. The longest wait a working run can show is about 40 minutes: 30 of throttling backoff and 10 for one request.
-5. **Stopping.** Nothing stops the runs because of a result. They stop early only if the block's room, a hold, the dates or the researcher's decision on cost or time stops them. No run starts after 2026-12-30 10:00 UTC, and every run finishes before 2026-12-31 (CLAUDE.md).
-6. **What it supersedes, for these runs only:**
-   - R6 change 1's hard stop and its "reported as outside this pre-registration" (§17.6), and the closing sentences of R14 and R15 that no further paid run is made without a new amendment. R16 is that amendment.
+5. **Stopping.** Nothing stops the runs because of a result. They stop early only if the block's room, a hold, the dates or the researcher's decision on cost or time stops them. Such a decision is recorded in `results/decisions.md` first, with its reason and which scores had been seen, and the report repeats that beside the outcome. No run starts after 2026-12-30 10:00 UTC, and every run finishes before 2026-12-31 (CLAUDE.md).
+6. **What it supersedes, for these runs only.** R16 is the new dated amendment that R14 and R15 require before any later paid run. It supersedes:
+   - R6 change 1 (§17.6): its scope, its hard stop and its "reported as outside this pre-registration". The project total is the one PLAN §32 states.
+   - §12's phase 1b cap of $900, which PLAN §32.1 raises to $1,210.
    - D19, D20 and §0.3 line 2, by change 3.
+   - R7 change 2's replacement run for a unit lost to the summarizer failure (§17.7), by change 3. Such an ending counts as it ended.
    - §7.4's replicates and D18's order, by changes 1 and 2.
    - §15's "no significance is claimed" for the path, for the two tests below. They are tests on R16's own runs. The path decomposition of §3 H4 stays descriptive.
-7. **Nothing else changes.** The hypotheses, H4, H5 and every registered reading, result and published number stay as they are. So do the profiles (§7.1), the tier, the 12 h clock, the per-level action budgets, and D22's $120 guard, its $120 of room and its hold. R16's runs are never pooled with October's, R14's or any other run. No pilot is run: no config, prompt, payload or model changes, and all three configs have played these games.
+7. **Nothing else changes.** The hypotheses, H4, H5 and every registered reading, result and published number stay as they are. So do the profiles (§7.1), the tier, the 12 h clock, the per-level action budgets, and D22's $120 guard, its $120 of room and its hold. R16's runs are never pooled with October's, R14's or any other run. No pilot is run: the profiles, prompts and model are the frozen ones, and each profile has played at least one of the two games.
 
 **Analysis** (`analysis/r16.py`).
 - **Counted runs:** for each game, config and seed, the first run if its own play ended it, otherwise its re-run if its own play ended that.
@@ -2503,10 +2507,12 @@ Replaced runs on the two games scored otherwise: FT09 S2 at 28.57 and 71.43, and
 
 | Outcome | Wording |
 |---|---|
-| Both repeated | "In new runs on the two games where the first runs differed, both steps repeated: removing the note-taking instruction lowered the score by X points, and native replay with its message format raised it by Y." |
-| Only replay | "Native replay with its message format again raised the score, by Y points. The cost of removing the note-taking instruction did not clearly repeat (X points, with its interval)." |
-| Only notes | "Removing the note-taking instruction again lowered the score, by X points. The gain from native replay with its message format did not clearly repeat (Y points, with its interval)." |
-| Neither | "Neither step clearly repeated in new runs, so we no longer split the gap between them." This is not evidence of no effect, because the intervals are wide. |
+| Both repeated | "In new runs on FT09 and CD82, the two games that carried both steps in the first runs, both steps repeated: removing the note-taking instruction lowered the score by X points, with its interval, and native replay with its message format raised it by Y points, with its interval." |
+| Only replay | "Native replay with its message format again raised the score, by Y points, with its interval. The cost of removing the note-taking instruction did not clearly repeat (X points, with its interval)." |
+| Only notes | "Removing the note-taking instruction again lowered the score, by X points, with its interval. The gain from native replay with its message format did not clearly repeat (Y points, with its interval)." |
+| Neither | "Neither step clearly repeated in new runs, so we no longer split the gap between them. The notes step was X points, with its interval, and the replay step was Y points, with its interval. This is not evidence of no effect, because the runs are few." |
+
+After the sentence, the report gives each step's difference on each game. A step can repeat on the mean of the two games while one game carries it. So if a step repeated and its difference on one game is zero or negative, the report adds that the step did not show on that game. If a run's game version differs from October's, the report names it there too.
 
 Under every outcome the report uses points, not shares of the gap, names the games as chosen after the first results, and writes "repeated", not "confirmed" or "replicated".
 
@@ -2522,7 +2528,7 @@ Under every outcome the report uses points, not shares of the gap, names the gam
 The main unknown is how much configs, levels and games differ from each other. The simulation learns that from the runs. With that spread fixed instead, at half, one or two times the model's base value, "neither" ranges from 31% to 79%. The 90% intervals are expected to be about ±24 to 28 points wide.
 
 **Budget.** Block `11-r16`, $580 in phase 1b, whose cap PLAN A17 raises from $900 to $1,210.
-- At October's cost per run the 21 runs cost $344 and take 87 run hours. With re-runs they are expected to cost about $390. That uses the share that re-runs added in October (14%), as a stand-in, since nobody has measured how often an outside cause ends a run.
+- At October's cost per run the 21 runs cost $344 and take 87 run hours. With re-runs they are expected to cost about $390. That uses the share that re-runs added in October (14%) as a cautious stand-in. R16's rule would not have re-run those October runs. By its rule two of the 30 path and R14 runs ended from outside, and they cost about 3% of what the 30 cost.
 - The block is larger than that because a run needs $120 of room when it starts (D22), and to leave slack for runs that cost more than October's. If the room runs out, the runs stop there.
 - Phase 1b has $627.21 spent. With the whole block it would end at $1,207.21.
 - **Left out, and why:** S0 (neither step uses it, and it would add about $333 and 84 run hours), SB26 (its three configs all scored 100, so new runs could only fall), R11L (24 run hours for one run per config, where the three configs scored within 3.1 points of each other).
@@ -2532,6 +2538,7 @@ The main unknown is how much configs, levels and games differ from each other. T
 - The S0 to S1 step. No S0 is run, so that step stays a comparison across dates.
 - Which part of the notes step matters. Removing the instruction removes both the request to write and the notes themselves.
 - Native replay by itself. S4 also changes the message format and gives its summaries 8,192 output tokens instead of 65,536.
+- October's S1 on FT09 once more. That run (100.00) played under the older summary budget of 8,192 output tokens, and the new S1 runs play under 65,536.
 - A result free of selection, since the two games were chosen after October's results.
 - That a step is absent, if it does not repeat. With three or four runs per config, a real step of moderate size can fail the test.
 - A fixed model. Gemini 3.8 Flash has no dated snapshot, so the model served in December may differ from October's.

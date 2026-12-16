@@ -226,7 +226,15 @@ def test_an_agent_error_after_an_unusable_reply_or_a_too_long_request_is_the_run
 ])
 def test_an_agent_error_without_a_reply_is_an_outside_cause(disk, log):
     v = _verdict(disk, "AGENT_ERROR", log=log)
-    assert v == r16.Verdict(r16.OUTSIDE, "its last request got no reply from the model")
+    assert v == r16.Verdict(
+        r16.OUTSIDE, "its last request got no reply from the model, or the harness failed")
+
+
+def test_a_failure_of_the_harness_after_a_usable_reply_is_an_outside_cause(disk):
+    """The reply was fine, and saving the step was not (a full disk)."""
+    log = [STEP, OK, TOKENS, REPLY, _T + "ERROR | [Errno 28] No space left on device", EXIT]
+    v = _verdict(disk, "AGENT_ERROR", log=log)
+    assert v.cause == r16.OUTSIDE and "the harness failed" in v.why
 
 
 def test_a_model_text_that_quotes_a_failure_line_changes_nothing(disk):

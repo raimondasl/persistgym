@@ -574,7 +574,7 @@ def test_the_order_is_read_with_the_raw_logs(repeat, capsys, log, starts):
     if starts:
         assert _account(paths, scratch) == 0
     else:
-        _repeat_refused(paths, scratch, capsys, "its last request got no reply from the model")
+        _repeat_refused(paths, scratch, capsys, "its last request got no reply from the model, or the harness failed")
 
 
 def test_a_launch_without_a_reply_before_it_does_not_count(repeat):

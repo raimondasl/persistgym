@@ -135,20 +135,25 @@ DESCRIPTIVE = "descriptive"
 # PREREG §17.16, "What each outcome lets the report say", word for word. `outcome_text` fills in
 # X (the notes step's points), Y (the replay step's) and "its interval".
 OUTCOMES = {
-    BOTH: ("In new runs on the two games where the first runs differed, both steps repeated: "
-           "removing the note-taking instruction lowered the score by X points, and native replay "
-           "with its message format raised it by Y."),
-    ONLY_REPLAY: ("Native replay with its message format again raised the score, by Y points. The "
-                  "cost of removing the note-taking instruction did not clearly repeat (X points, "
-                  "with its interval)."),
-    ONLY_NOTES: ("Removing the note-taking instruction again lowered the score, by X points. The "
-                 "gain from native replay with its message format did not clearly repeat (Y "
-                 "points, with its interval)."),
+    BOTH: ("In new runs on FT09 and CD82, the two games that carried both steps in the first "
+           "runs, both steps repeated: removing the note-taking instruction lowered the score by "
+           "X points, with its interval, and native replay with its message format raised it by Y"
+           " points, with its interval."),
+    ONLY_REPLAY: ("Native replay with its message format again raised the score, by Y points, "
+                  "with its interval. The cost of removing the note-taking instruction did not "
+                  "clearly repeat (X points, with its interval)."),
+    ONLY_NOTES: ("Removing the note-taking instruction again lowered the score, by X points, with"
+                 " its interval. The gain from native replay with its message format did not "
+                 "clearly repeat (Y points, with its interval)."),
     NEITHER: ("Neither step clearly repeated in new runs, so we no longer split the gap between "
-              "them. This is not evidence of no effect, because the intervals are wide."),
+              "them. The notes step was X points, with its interval, and the replay step was Y "
+              "points, with its interval. This is not evidence of no effect, because the runs are"
+              " few."),
 }
 LETTERS = {"X": "notes", "Y": "replay"}
-_LETTER = re.compile(r"\b([XY])\b( points, with its interval)?")
+_LETTER = re.compile(r"\b([XY]) points, with its interval")
+REPEATED = {BOTH: ("notes", "replay"), ONLY_REPLAY: ("replay",), ONLY_NOTES: ("notes",),
+            NEITHER: ()}
 NO_TEST = ("No test was made, because at least one arm has too few counted runs. The numbers are "
            "descriptive and do not say whether either step repeated.")
 SAME_S2 = "The two tests are not independent, because both steps subtract the same S2 runs."
@@ -161,6 +166,8 @@ NOT_SHOWN = (
      "write and the notes themselves."),
     ("Native replay by itself. S4 also changes the message format and gives its summaries 8,192 "
      "output tokens instead of 65,536."),
+    ("October's S1 on FT09 once more. That run (100.00) played under the older summary budget of "
+     "8,192 output tokens, and the new S1 runs play under 65,536."),
     "A result free of selection, since the two games were chosen after October's results.",
     ("That a step is absent, if it does not repeat. With three or four runs per config, a real "
      "step of moderate size can fail the test."),
@@ -185,7 +192,8 @@ RUN_FIELDS = ("run_id", "game", "arm", "seed", "rerun_of", "counted", "agent_exi
               "accounted_after_kill", "stalled_s", "slept_s", "replies", "summaries", "flags")
 LAUNCH_FIELDS = ("run_id", "game", "arm", "seed", "rerun_of", "ending")
 OCTOBER_FIELDS = ("run_id", "game", "arm", "seed", "rerun_of", "r7_replaces", "counted",
-                  "agent_exit_reason", "score", "levels_completed", "level_count", "actions")
+                  "agent_exit_reason", "score", "levels_completed", "level_count", "actions",
+                  "summary_budget")
 TOP_FIELDS = ("generated_utc", "git_commit", "git_dirty", "prereg", "prereg_version", "status",
               "closed", "inputs", "registered", "outcome", "tests", "steps", "s4_minus_s1",
               "without_lowest_s2", "on_originals", "scores", "seeds", "levels", "replies",
@@ -352,22 +360,21 @@ def _interval_words(i: Mapping[str, Any]) -> str:
 
 def outcome_text(name: str, steps: Mapping[str, dict]) -> str:
     """The registered sentence of an outcome with the steps' points and intervals filled in
-    (`steps` as `steps_of` gives them). A step without an interval is always said to have none."""
+    (`steps` as `steps_of` gives them), and after it each step's difference on each game, which
+    PREREG §17.16 asks for. A step that repeated and did not show on one game is said so."""
     if name not in OUTCOMES:
         return NO_TEST
-    shown = set()
 
     def fill(m: re.Match) -> str:
         s = steps[LETTERS[m[1]]]
-        if m[2] is None:
-            return _points(s["estimate"])
-        shown.add(LETTERS[m[1]])
         return f"{_points(s['estimate'])} points, with {_interval_words(s['interval'])}"
 
-    text = _LETTER.sub(fill, OUTCOMES[name])
-    return text + "".join(f" The {k} step has {_interval_words(s['interval'])}."
-                          for k, s in steps.items() if s["interval"]["low"] is None
-                          and k not in shown)
+    by_game = [" and ".join(f"{_points(v)} on {g.upper()}" for g, v in steps[k]["per_game"].items())
+               for k in ("notes", "replay")]
+    text = (f"{_LETTER.sub(fill, OUTCOMES[name])} By game, the notes step was {by_game[0]}, and the "
+            f"replay step was {by_game[1]}.")
+    return text + "".join(f" The {k} step did not show on {g.upper()}." for k in REPEATED[name]
+                          for g, v in steps[k]["per_game"].items() if v <= 0)
 
 
 # --- runs ----------------------------------------------------------------------------------
@@ -568,14 +575,19 @@ def read_score(run: Run, root: Path) -> None:
     run.card, run.card_version = got, card["environments"][0].get("id")
 
 
+def summary_budget(config: Mapping[str, Any] | None) -> int | None:
+    """The output tokens a run's profile gives each summary, None if it makes none."""
+    runtime = (config or {}).get("runtime") or {}
+    return (runtime.get("compaction") or {}).get("summary_max_output_tokens")
+
+
 def read_raw(run: Run, raw_root: Path) -> None:
     """Set the run's visible reply lengths (characters of each step's reply) and its summary
     counts from its raw folder, or leave them None ("not read")."""
     folder = raw_root / r16.EXPERIMENT / run.run_id
     if not (folder / "harness").is_dir():
         return
-    runtime = (run.meta["config"] or {}).get("runtime") or {}
-    budget = (runtime.get("compaction") or {}).get("summary_max_output_tokens")
+    budget = summary_budget(run.meta["config"])
     try:
         steps = [json.loads(p.read_text(encoding="utf-8"))
                  for p in sorted((folder / "harness").glob("step_*.json"))]
@@ -759,7 +771,9 @@ def october(root: Path) -> dict | str:
              "seed": r.seed, "rerun_of": r.rerun_of, "r7_replaces": r.r7_replaces,
              "counted": r.counted, "agent_exit_reason": r.agent_exit_reason,
              "score": r.score_scorecard, "levels_completed": r.levels_completed,
-             "level_count": r.level_count, "actions": r.actions}
+             "level_count": r.level_count, "actions": r.actions,
+             "summary_budget": summary_budget(json.loads(
+                 (r.folder / "meta.json").read_text(encoding="utf-8")).get("config"))}
             for r in sorted(runs, key=lambda r: r.run_id)]
     rows = [{k: x[k] for k in OCTOBER_FIELDS} for x in rows if x["game"] in r16.GAMES]
     cells = {a: {g: [x["score"] for x in rows
@@ -1030,11 +1044,11 @@ def _october_lines(o: dict | str, games: list[str]) -> list[str]:
     lines = ["## October's runs on the two games (beside these, never pooled)", ""]
     if o == NOT_READ:
         return [*lines, "Not read: there is no results/arc_path here.", ""]
-    lines += ["| Run | Seed | Counted | Ending | Score | Levels | Actions |",
-              "|---|---:|---|---|---:|---:|---:|"]
+    lines += ["| Run | Seed | Counted | Ending | Score | Levels | Actions | Summary budget |",
+              "|---|---:|---|---|---:|---:|---:|---:|"]
     lines += [f"| {x['run_id']} | {_v(x['seed'])} | {'yes' if x['counted'] else 'no'} | "
-              f"{x['agent_exit_reason']} | {_v(x['score'])} | {_levels(x)} | {x['actions']} |"
-              for x in o["runs"]]
+              f"{x['agent_exit_reason']} | {_v(x['score'])} | {_levels(x)} | {x['actions']} | "
+              f"{_v(x['summary_budget'])} |" for x in o["runs"]]
     lines += ["", "Counted under October's own rules (D19 and R7), one run per cell:"]
     lines += [f"- {STEP_LABELS[name]}: {games[0]} {_signed(x['per_game'][r16.GAMES[0]])}, "
               f"{games[1]} {_signed(x['per_game'][r16.GAMES[1]])}, mean {_signed(x['estimate'])}."

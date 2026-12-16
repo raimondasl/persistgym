@@ -311,6 +311,27 @@ def test_ctrl_c_ends_a_wait_and_starts_nothing(tmp_path, monkeypatch, capsys):
             in capsys.readouterr().err)
 
 
+def test_the_pause_file_stops_it_between_runs(tmp_path, monkeypatch, capsys):
+    """The run that is going ends and is accounted for. Once the file is gone, the queue goes on
+    with the next run."""
+    paths = _bare_paths(tmp_path)
+    launcher = Launcher(monkeypatch, paths, {"ending": "GAME_WIN"}, {"ending": "GAME_WIN"})
+    pause = paths.raw / q.PAUSE
+    real = q.run_child
+
+    def asked_during_the_run(command, cwd):
+        pause.parent.mkdir(parents=True, exist_ok=True)
+        pause.touch()
+        return real(command, cwd)
+    monkeypatch.setattr(q, "run_child", asked_during_the_run)
+    assert q.main([], paths=paths) == 0
+    assert len(launcher.started) == 1 and "asks for a pause" in capsys.readouterr().out
+    assert q.main([], paths=paths) == 0 and len(launcher.started) == 1
+    pause.unlink()
+    monkeypatch.setattr(q, "run_child", real)
+    assert q.main(["--max-runs", "1"], paths=paths) == 0 and len(launcher.started) == 2
+
+
 def test_a_dry_run_does_not_wait(tmp_path, monkeypatch, capsys):
     paths = _bare_paths(tmp_path)
     put_run(paths.results, paths.raw, run_id(0, *r16.ORDER[0]), ending="UNKNOWN",

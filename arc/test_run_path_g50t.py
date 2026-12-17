@@ -153,7 +153,7 @@ def _refusal(paths, h, capsys, argv, message) -> str:
 def test_arc_g50t_is_a_phase_1b_arc_experiment_pinned_to_block_10_r14():
     assert costs.EXPERIMENT_PHASE["arc_g50t"] == "1b"
     assert paidlock.EXPERIMENT_STREAM["arc_g50t"] == paidlock.ARC
-    assert approval.BLOCK_OF_EXPERIMENT == {"arc_g50t": R14_BLOCK}
+    assert approval.BLOCK_OF_EXPERIMENT["arc_g50t"] == R14_BLOCK
     assert rp.G50T_EXPERIMENT in rp.PLAY_EXPERIMENTS and "arc_g50t" not in rp.BLINDED_EXPERIMENTS
 
 
@@ -353,6 +353,7 @@ def test_an_r14_run_is_accounted_and_recorded(world):
     (command,) = h.commands
     assert command[command.index("--stop-at-levels-completed") + 1] == "1"
     assert h.inner_kwargs[-1]["log_path"] is None                 # counted: not blinded
+    assert h.inner_kwargs[-1]["watch"] is None                    # R16's stall stop is not R14's
     (row,) = _rows(paths)
     assert row["experiment"] == "arc_g50t" and row["cell_or_config"] == "S4"
     assert "approved_block=10-r14;" in row["notes"] and "exit_reason=ACTION_BUDGET" in row["notes"]

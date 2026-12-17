@@ -55,9 +55,13 @@ than the run ID's time; the paid-run lock still names this run and its process m
 running, or the lock names a different run, or it is a lock the launcher kept (the lock's
 check covers the launcher's process only); the hold record names this run; the run's spend
 reservation disagrees with the arguments; the run would need a hold (it ended COST_CAP or its
-list cost passed its harness guard: stop and ask the researcher); for arc_g50t, the run folder
-that the launcher makes before a run is missing, or R14's order (`run_path.check_g50t_files`,
-the other runs only) would not have let the run start. It reads the lock, the reservation and
+list cost passed its harness guard: stop and ask the researcher); for arc_g50t and arc_repeat,
+the run folder that the launcher makes before a run is missing, or the order (R14's,
+`run_path.check_g50t_files`, or R16's, `run_path.check_repeat_files`, on the other runs only)
+would not have let the run start. R16's last start time is compared with the run's own start,
+the time in its run ID, not with the time now. A run killed before its first saved step has no
+step files, so it is refused: arc/README.md says what to do with one of R16's. The tool reads
+the lock, the reservation and
 the hold record, and never writes, deletes or updates them or the last-run record. It never
 places a hold. The last-run record therefore still names the run before, and the launcher's
 check that this checkout's ledger has that run's row does not cover the killed run: its
@@ -92,7 +96,7 @@ if __package__ in (None, ""):
 
 from arc import apply_patches as ap
 from arc import config_hash as freeze
-from arc import pricing
+from arc import pricing, r16
 from arc import run_path as rp
 from arc import run_path_inner as inner
 from common import approval, costs, hold, paidlock, runmeta
@@ -274,12 +278,12 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
         raise Refused(f"cannot read {paths.costs}: {e}") from None
     if any(r.get("run_id") == run_id for r in rows):
         raise Refused(f"{paths.costs} has a row of run {run_id} already")
-    if plan.experiment == rp.G50T_EXPERIMENT:
+    if plan.experiment in rp.ORDERED_EXPERIMENTS:
         if not out_dir.is_dir():
-            raise Refused(f"{out_dir} does not exist. The launcher makes an arc_g50t run's "
-                          f"folder before the run starts, so this run did not start there: "
-                          f"stop and ask the researcher")
-        _check_g50t_order(plan, paths)
+            raise Refused(f"{out_dir} does not exist. The launcher makes an {plan.experiment} "
+                          f"run's folder before the run starts, so this run did not start "
+                          f"there: stop and ask the researcher")
+        _check_order(plan, paths)
     try:
         rp.check_r7_files(plan, paths)
     except rp.Refused as e:
@@ -378,19 +382,24 @@ def build(opts: argparse.Namespace, launcher: argparse.Namespace, paths: rp.Path
             "costs_row_timestamp": "the time of the accounting",
         },
     }
+    if plan.experiment == r16.EXPERIMENT:
+        # As the launcher's own meta.json of such a run. Its watch died with the launcher, so
+        # how long the PC slept is not known.
+        added |= {"stalled": None, "slept": None}
     return Accounted(plan=plan, paths=paths, scratch=scratch, lock=lock, lock_info=lock_info,
                      row=row, acct=acct, record=record, git=git, phase=phase,
                      started=_iso(started), finished=_iso(finished), added=added,
                      out_dir=out_dir, raw_dir=raw_dir, price=price)
 
 
-def _check_g50t_order(plan: rp.Plan, paths: rp.Paths) -> None:
-    """R14's order and re-run rule (`run_path.check_g50t_files`) on the other runs: would
-    the launcher have let this run start? The run's own folder, without meta.json, is left
-    out, as it was when the run started."""
-    folder = paths.results / plan.experiment
+def _check_order(plan: rp.Plan, paths: rp.Paths) -> None:
+    """The order and re-run rule of R14 (`run_path.check_g50t_files`) or R16
+    (`run_path.check_repeat_files`) on the other runs: would the launcher have let this run
+    start? The run's own folder, without meta.json, is left out, as it was when the run
+    started. R16 also reads, from the raw folder as it is, the harness log of the run before."""
+    repeat = plan.experiment == r16.EXPERIMENT
     with tempfile.TemporaryDirectory(prefix="arckilled-order-") as tmp:
-        for run_dir in folder.iterdir():
+        for run_dir in (paths.results / plan.experiment).glob("*"):
             if not run_dir.is_dir() or run_dir.name == plan.run_id:
                 continue
             copy = Path(tmp) / plan.experiment / run_dir.name
@@ -398,10 +407,12 @@ def _check_g50t_order(plan: rp.Plan, paths: rp.Paths) -> None:
             for name in ("meta.json", "scorecard.json"):
                 if (run_dir / name).is_file():
                     shutil.copyfile(run_dir / name, copy / name)
+        other_runs = dataclasses.replace(paths, results=Path(tmp))
         try:
-            rp.check_g50t_files(plan, dataclasses.replace(paths, results=Path(tmp)))
+            (rp.check_repeat_files if repeat else rp.check_g50t_files)(plan, other_runs)
         except rp.Refused as e:
-            raise Refused(f"R14's order would not have let this run start: {e}") from None
+            raise Refused(f"{'R16' if repeat else 'R14'}'s order would not have let this run "
+                          f"start: {e}") from None
 
 
 def _lock_info(lock: Path, run_id: str) -> dict | None:
@@ -465,11 +476,13 @@ def _check_scratch(scratch: Path, plan: rp.Plan) -> tuple[datetime, datetime]:
     if not scratch.is_dir():
         raise Refused(f"the scratch folder {scratch} does not exist")
     runs = sorted(p.parent for p in (scratch / "recordings").glob("*/run_meta.json"))
+    early = (". If it was killed before its first saved step, see R16 in arc/README.md"
+             if plan.experiment == r16.EXPERIMENT else "")
     if len(runs) != 1:
         raise Refused(f"{scratch} holds {len(runs)} harness runs (recordings/*/run_meta.json), "
-                      f"not one")
+                      f"not one{early}")
     if not list(runs[0].glob("step_*.json")):
-        raise Refused(f"{runs[0]} has no harness step files (step_*.json)")
+        raise Refused(f"{runs[0]} has no harness step files (step_*.json){early}")
     meta = rp._read_json(runs[0] / "run_meta.json")
     game = meta.get("game_id") if isinstance(meta, dict) else None
     if game is not None and game != plan.game:

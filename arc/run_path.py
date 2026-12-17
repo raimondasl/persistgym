@@ -11,6 +11,8 @@ online through ARC's scorecard. One invocation is one run.
         --max-actions 15
     uv run --env-file .env python -m arc.run_path --approved-block 10-r14 \\
         --experiment arc_g50t --config S4 --game g50t-5849a774 --seed 1 --planned-usd 38.1
+    uv run --env-file .env python -m arc.run_path --approved-block 11-r16 \\
+        --experiment arc_repeat --config S2 --game ft09 --seed 11 --planned-usd 120
 
 It spends money only after every check below passes, in this order:
 1. The arguments make sense (`make_plan`): a plain block name, a known profile (S0, S1, S2,
@@ -38,6 +40,14 @@ It spends money only after every check below passes, in this order:
    D19 re-run of an S1 or S2 run that played under the pre-R7 budget is refused (it would
    play under R7's config without being an R7 replacement). These file checks run again
    under the lock, after steps 2-7 (`check_paid`).
+   Amendment R16 (PREREG §17.16; `repeat_rules`) adds experiment arc_repeat: S1, S2 and S4
+   again on FT09 and CD82 (requested without a version, as October's runs were) under the
+   frozen profiles, never truncated, with D22's $120 guard and at least that planned, under
+   block 11-r16 only. The run must be exactly the one arc/r16.py's `next_run` names, read
+   from this checkout's files: the next in R16's order, or the one re-run of the latest run
+   if an outside cause ended it. It must not start after `r16.LAST_START`
+   (`check_repeat_files`, run again under the lock like the other file checks).
+   arc/r16_queue.py starts these runs one after another through this launcher.
 2. No other ARC run holds the ARC stream's lock (`common.paidlock`): one paid run at a time
    per stream, so one PersistGym run may go beside it (PREREG §0.3 line 15, §12). The lock
    is taken before the spend checks, so two ARC runs cannot both pass them. A run that
@@ -69,7 +79,11 @@ It spends money only after every check below passes, in this order:
    commit and tree, and each resolved profile's config hash.
 
 Then it runs arc/run_path_inner.py in the patched harness with a sanitized environment
-(only the needed keys added), in a short scratch directory, and whatever happens:
+(only the needed keys added), in a short scratch directory. An arc_repeat run whose harness
+writes nothing there for `r16.STALL_S` is stopped (`StallWatch`): it ends UNKNOWN, an outside
+cause, and its meta.json (`stalled`, seconds or null) and costs row say so. Its meta.json also
+says how long the PC slept during the run (`slept`, seconds), since the harness's 12 h clock
+runs on while it sleeps (`r16.SLEPT_S`). Whatever happens:
 * if the run's `exit_reason` or `agent_exit_reason` is COST_CAP, or a game run's no-cache
   list spend passed its harness cost guard whatever its ending (the guard is checked only
   before each action, so the step that crosses it can still fail, or the process can die
@@ -92,12 +106,12 @@ The costs row and meta.json record the git state read once, before the harness s
 (common/runmeta.py): no git process runs after the run's model calls.
 
 The harness cost guard (patch 0010, ARC's no-cache list accounting) stops a run at
-`--planned-usd` for pilots and probes, at D22's $120 for counted path runs (which therefore
-need `--planned-usd` >= 120), and at its arm's R14 guard for arc_g50t runs (whose
-`--planned-usd` is that guard). Since list >= billed, a run's spend exceeds its planned spend
-by at most one model call. Pilot outcomes stay in results/raw/ only (pilot blinding,
-PREREG §11): the committed meta.json and costs.csv row of an `arc_pilot` run show errors,
-tokens (no reasoning tokens), latency and cost, not how the game went.
+`--planned-usd` for pilots and probes, at D22's $120 for counted path runs and R16's repeat
+runs (which therefore need `--planned-usd` >= 120), and at its arm's R14 guard for arc_g50t
+runs (whose `--planned-usd` is that guard). Since list >= billed, a run's spend exceeds its
+planned spend by at most one model call. Pilot outcomes stay in results/raw/ only (pilot
+blinding, PREREG §11): the committed meta.json and costs.csv row of an `arc_pilot` run show
+errors, tokens (no reasoning tokens), latency and cost, not how the game went.
 
 Exit codes: 0 the run (or check) completed; 1 it ran but failed or was interrupted;
 2 refused before spending.
@@ -116,6 +130,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -128,7 +143,7 @@ if __package__ in (None, ""):
 
 from arc import apply_patches as ap
 from arc import config_hash as freeze
-from arc import prereg_freeze, pricing
+from arc import prereg_freeze, pricing, r16
 from arc import run_path_inner as inner
 from common import approval, costs, hold, paidlock, runmeta
 from common.approval import MAIN, PaidCallsNotAllowed, RemoteRef
@@ -137,7 +152,7 @@ STREAM = paidlock.ARC                              # PREREG §0.3 line 15: its o
 PATH_GAMES = ("ft09", "sb26", "r11l", "cd82")      # D14: the path (dev) games
 HELD_OUT_GAMES = ("sp80", "vc33", "tn36")          # D14: never played by this launcher yet
 PLAY_EXPERIMENTS = {"arc_pilot": "M0", "arc_path": "M1",   # experiment -> default milestone
-                    "arc_g50t": "M1"}
+                    "arc_g50t": "M1", r16.EXPERIMENT: "M1"}
 ACCEPT_EXPERIMENTS = {"gemini_probe": "M0"}
 BLINDED_EXPERIMENTS = frozenset({"arc_pilot"})     # PREREG §11 pilot blinding
 COUNTED_RUN_COST_GUARD_USD = 120.0                 # D22: harness cost guard, list accounting
@@ -147,6 +162,7 @@ BLINDED_LOG = "inner_output.log"   # a blinded run's harness output, under resul
 WITHHELD_NOTE = "pilot blinding (PREREG §11): reasoning tokens and game outcome withheld"
 WORK_NAME = "paid"
 INTERRUPT_GRACE_S = 120.0
+STALL_POLL_S = 60.0                # how often `StallWatch` looks at the scratch folder
 ARC_KEY = "ARC_API_KEY"
 GAME_RE = re.compile(r"(?P<base>[a-z0-9]{4})(?:-(?P<version>[0-9a-f]{4,64}))?")
 # A game run's ID as make_plan builds it: <UTC>-<profile>-<game>-s<seed>.
@@ -200,6 +216,10 @@ FINAL_ENDINGS = frozenset({"GAME_WIN", "ACTION_BUDGET", "COST_CAP"})
 PILOT_NO_ERROR = "NO_ERROR_BLINDED"
 PILOT_ERROR = "ERROR_BLINDED"
 PILOT_NO_ERROR_ENDINGS = FINAL_ENDINGS
+# Experiments whose run order is read from results/<experiment>/: `execute` makes the run's
+# folder before the run starts, so a run that is never accounted for leaves it behind without
+# meta.json, which stops the block until someone looks (`check_g50t_files`, `r16.next_run`).
+ORDERED_EXPERIMENTS = frozenset({G50T_EXPERIMENT, r16.EXPERIMENT})
 RESULTS = runmeta.REPO_ROOT / "results"
 PREREG_GIT_PATH = "PREREG.md"
 FREEZE_GIT_PATH = "arc/config_freeze.json"       # freeze.FREEZE_PATH, as git names it
@@ -288,7 +308,8 @@ def parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     p.add_argument("--configs", default=",".join(freeze.PROFILES),
                    help="profiles for --acceptance-check (default: all four)")
     p.add_argument("--game", help="path game, e.g. ft09 or ft09-<version>; g50t-5849a774 for "
-                                  "arc_g50t and its pilots (amendment R14)")
+                                  "arc_g50t and its pilots (amendment R14); ft09 or cd82 for "
+                                  "arc_repeat (amendment R16)")
     p.add_argument("--seed", type=int, help="replicate label (not sent to the model)")
     p.add_argument("--rerun-of", help="run_id this run re-runs (PREREG §7.5)")
     p.add_argument("--r7-replaces", metavar="RUN_ID",
@@ -356,6 +377,8 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
         g50t = exp == G50T_EXPERIMENT or (exp == "arc_pilot" and m["base"] == G50T_BASE)
         if g50t:
             g50t_rules(args, label=labels[0], game=game)
+        elif exp == r16.EXPERIMENT:
+            repeat_rules(args, label=labels[0], game=game)
         elif m["base"] not in PATH_GAMES:
             held = m["base"] in HELD_OUT_GAMES
             raise Refused(f"{m['base']} is {'a held-out game' if held else 'not a path game'}; "
@@ -376,6 +399,8 @@ def make_plan(args: argparse.Namespace, record: Mapping[str, Any], *,
         elif g50t:                       # R14's pilot: 15 actions, with the level stop too
             cap = G50T_PILOT_GUARD_USD[labels[0]]
             stop_levels = G50T_STOP_LEVELS
+        elif exp == r16.EXPERIMENT:      # R16: D22's guard, as for a counted path run
+            cap = COUNTED_RUN_COST_GUARD_USD
         elif exp == "arc_path":
             if truncating:
                 raise Refused("counted arc_path runs are never truncated; --max-actions and "
@@ -745,6 +770,95 @@ def _reruns_used(reruns: Sequence[str]) -> str:
             f"{', '.join(reruns)}")
 
 
+# ── Amendment R16: S1, S2 and S4 again on FT09 and CD82 ───────────────
+
+
+def repeat_rules(args: argparse.Namespace, *, label: str, game: str) -> None:
+    """The argument rules of amendment R16 (PREREG §17.16) for an arc_repeat run (no I/O;
+    the design is arc/r16.py's):
+    * the game is one of `r16.GAMES`, without a version, as October's runs were requested,
+      and the profile one of `r16.ARMS`, whose frozen payloads play unchanged;
+    * the run is never truncated, and never an R7 replacement;
+    * `--planned-usd` is at least D22's $120, which is its harness cost guard;
+    * the seed is one of the game's seeds in `r16.ORDER`, or that seed + 100 with
+      `--rerun-of` a run of the same game, profile and seed."""
+    exp = args.experiment
+    if game not in r16.GAMES:
+        raise Refused(f"--game {game}: {exp} plays {' or '.join(r16.GAMES)} only, without a "
+                      f"version, as October's runs were requested (amendment R16)")
+    if label not in r16.ARMS:
+        raise Refused(f"{exp} plays {', '.join(r16.ARMS)} only (amendment R16), not {label}")
+    if args.max_actions is not None or args.after_summary_turns is not None:
+        raise Refused(f"{exp} runs are never truncated (amendment R16): drop --max-actions and "
+                      f"--after-summary-turns")
+    if args.r7_replaces is not None:
+        raise Refused(f"--r7-replaces is for counted arc_path runs only (amendment R7), not "
+                      f"{exp}: a run that an outside cause ended is re-run with --rerun-of")
+    if args.planned_usd < COUNTED_RUN_COST_GUARD_USD:
+        raise Refused(f"an {exp} run can spend up to the D22 cost guard of "
+                      f"${COUNTED_RUN_COST_GUARD_USD:.0f} (list), so --planned-usd must be at "
+                      f"least that")
+    seeds = sorted(s for g, arm, s in r16.ORDER if (g, arm) == (game, label))
+    known = " or ".join(map(str, seeds))
+    if args.rerun_of is None:
+        if args.seed not in seeds:
+            raise Refused(f"{exp} {label} runs on {game} have seed {known} (R16's order), not "
+                          f"{args.seed}. A re-run has seed s + {r16.RERUN_SEED_OFFSET} and "
+                          f"--rerun-of")
+        return
+    original = args.seed - r16.RERUN_SEED_OFFSET
+    if original not in seeds or run_id_parts(args.rerun_of) != (label, game, original):
+        raise Refused(f"--rerun-of {args.rerun_of} with seed {args.seed}: the re-run of {exp} "
+                      f"{label} on {game}, seed s, has seed s + {r16.RERUN_SEED_OFFSET} and "
+                      f"--rerun-of that run, a run ID ending -{label}-{game}-s<s> (s one of "
+                      f"{', '.join(map(str, seeds))}). A re-run is never re-run")
+
+
+def run_start(run_id: str) -> datetime:
+    """The UTC time in a run's ID (`make_plan`): when its launcher made its plan."""
+    return datetime.strptime(run_id[:16], "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
+
+
+def check_repeat_files(plan: Plan, paths: Paths) -> None:
+    """R16's order, its re-run rule and its last start time, for arc_repeat runs. `main` runs
+    it before the lock and again under it, after `check_paid`, so a run that landed in between
+    is seen. Raises Refused.
+
+    * The run's start, the time in its run ID, is not after `r16.LAST_START`. (Not the time
+      now: arc/account_killed.py asks this later about a run that started in time.)
+    * The run is exactly the one `r16.next_run` names from this checkout's
+      results/arc_repeat/, results/raw/arc_repeat/ (the harness log of a run that ended
+      AGENT_ERROR) and costs.csv: the next in R16's order, or the one re-run of the latest
+      run if an outside cause ended it. A launch that got no reply from the model is not a
+      run (`r16.no_reply`), so the same run is accepted again after it.
+    * Where those files do not say what comes next (`r16.Stop`: a run folder without its
+      meta.json, a costs row without its folder, runs out of order), no run starts until the
+      researcher has looked."""
+    if plan.acceptance or plan.experiment != r16.EXPERIMENT:
+        return
+    started = run_start(plan.run_id)
+    if started > r16.LAST_START:
+        raise Refused(f"no {plan.experiment} run starts after {r16.LAST_START:%Y-%m-%d %H:%M} UTC "
+                      f"(amendment R16): every Gemini ARC run finishes before 2026-12-31, when "
+                      f"the prices double. This one would start at {started:%Y-%m-%d %H:%M} UTC")
+    try:
+        coming = r16.next_run(paths.results, paths.raw, paths.costs)
+    except r16.Stop as e:
+        raise Refused(str(e)) from None
+    if coming is None:
+        raise Refused(f"R16's {len(r16.ORDER)} runs are done ({paths.results / plan.experiment}): "
+                      f"no further paid run is made without a new dated amendment")
+    (label,) = plan.labels
+    if (plan.game, label, plan.seed, plan.rerun_of) != (coming.game, coming.arm, coming.seed,
+                                                        coming.rerun_of):
+        this = f"{label} on {plan.game}, seed {plan.seed}" + (
+            f", re-running {plan.rerun_of}" if plan.rerun_of else "")
+        raise Refused(f"the run that comes next is {coming.arm} on {coming.game}, seed "
+                      f"{coming.seed} ({coming.why}), not {this}: --config {coming.arm} --game "
+                      f"{coming.game} --seed {coming.seed}"
+                      + (f" --rerun-of {coming.rerun_of}" if coming.rerun_of else ""))
+
+
 def shown_ending(plan: Plan, reason: str | None) -> str | None:
     """An ending as the committed files, the costs row, the hold and the summary show it: as
     is, or for a blinded pilot (PREREG §11) without the game outcome. A path pilot shows
@@ -1105,12 +1219,86 @@ def inner_command(plan: Plan, harness: Harness, out: Path) -> list[str]:
     return command
 
 
+def _folder_state(folder: Path) -> tuple[int, int, int]:
+    """(files, newest modification time in ns, bytes) under `folder`. Any write changes it,
+    even one after the system clock was set back. Each file is asked for by its path: on
+    Windows a folder listing can give the old time of a file that is still open. Never
+    raises: what cannot be read is left out."""
+    files = newest = size = 0
+    for where, _dirs, names in os.walk(folder):
+        for name in names:
+            try:
+                st = os.stat(os.path.join(where, name))
+            except OSError:
+                continue
+            files, newest, size = files + 1, max(newest, st.st_mtime_ns), size + st.st_size
+    return files, newest, size
+
+
+class StallWatch:
+    """Whether a run has stalled (amendment R16): its harness has written nothing under
+    `folder` for `limit_s`. R14's run 4 waited 11 hours on a request that never got a reply.
+    `run_inner` asks about every `poll_s` seconds, and `stalled_s` then says how long nothing
+    was written, None if the run was not stopped.
+
+    It adds up the time between its own looks, at most two polls each, so the hours a sleeping
+    PC was away do not count: a run that was working before the PC slept gets its full hour
+    after it wakes. The time beyond two polls goes to `slept_s`."""
+
+    def __init__(self, folder: Path, limit_s: float, *, poll_s: float = STALL_POLL_S,
+                 clock: Callable[[], float] = time.monotonic) -> None:
+        self.folder, self.limit_s, self.poll_s = folder, limit_s, poll_s
+        self.stalled_s: float | None = None
+        self.slept_s = 0.0
+        self._clock = clock
+        self._quiet_s = 0.0
+        self._state, self._looked = _folder_state(folder), clock()
+
+    def tick(self) -> float:
+        """The time since the last look, at most two polls of it. `slept_s` gets the rest:
+        looks come about a poll apart, so one that is much later means that the PC slept."""
+        now = self._clock()
+        passed, self._looked = now - self._looked, now
+        awake = min(passed, 2 * self.poll_s)
+        self.slept_s += passed - awake
+        return awake
+
+    def stalled(self) -> bool:
+        """Look at the folder once, and say whether to stop the run."""
+        state, awake = _folder_state(self.folder), self.tick()
+        self._quiet_s = self._quiet_s + awake if state == self._state else 0.0
+        self._state = state
+        if self._quiet_s < self.limit_s:
+            return False
+        self.stalled_s = round(self._quiet_s, 1)
+        return True
+
+
+def _wait_watched(proc: subprocess.Popen, watch: StallWatch) -> int:
+    """Wait for the inner process, and kill its tree once `watch` says it has stalled."""
+    while True:
+        try:
+            code = proc.wait(timeout=watch.poll_s)
+            watch.tick()        # the PC may have slept since the last look
+            return code
+        except subprocess.TimeoutExpired:
+            if not watch.stalled():
+                continue
+        code = kill_tree(proc)
+        print(f"STALLED: the harness wrote nothing for {watch.stalled_s:.0f} s, so the run was "
+              f"stopped. It counts as ended by an outside cause (amendment R16)",
+              file=sys.stderr, flush=True)
+        return code
+
+
 def run_inner(command: list[str], cwd: Path, env: Mapping[str, str], *,
-              grace_s: float = INTERRUPT_GRACE_S, log_path: Path | None = None) -> int:
+              grace_s: float = INTERRUPT_GRACE_S, log_path: Path | None = None,
+              watch: StallWatch | None = None) -> int:
     """Run the inner process. Its output is shown live, or, with `log_path` (blinded pilots,
     PREREG §11), written only to that file: the harness logs the final scorecard, which shows
     level progress, so a blinded run must not print it. On Ctrl+C (which reaches the child
-    too) give it `grace_s` to close the ARC scorecard before killing it."""
+    too) give it `grace_s` to close the ARC scorecard before killing it. With `watch` (R16's
+    runs only) a run that has stalled is killed."""
     print(f"$ {' '.join(command)}  (in {cwd})", flush=True)
     if log_path is None:
         proc = subprocess.Popen(command, cwd=cwd, env=dict(env))
@@ -1121,7 +1309,7 @@ def run_inner(command: list[str], cwd: Path, env: Mapping[str, str], *,
             proc = subprocess.Popen(command, cwd=cwd, env=dict(env), stdout=log,
                                     stderr=subprocess.STDOUT)
     try:
-        return proc.wait()
+        return proc.wait() if watch is None else _wait_watched(proc, watch)
     except KeyboardInterrupt:
         print(f"interrupted: waiting up to {grace_s:.0f} s for the run to close its "
               "scorecard", file=sys.stderr, flush=True)
@@ -1370,7 +1558,7 @@ def place_cost_cap_hold(plan: Plan, ending: Mapping[str, Any], *, lock: Path,
     marked the same way."""
     exit_reason = shown_ending(plan, ending.get("exit_reason"))
     agent_exit = shown_ending(plan, ending.get("agent_exit_reason"))
-    guard = {"arc_path": "D22's run guard",
+    guard = {"arc_path": "D22's run guard", r16.EXPERIMENT: "D22's run guard",
              G50T_EXPERIMENT: f"R14's guard of {plan.cell}"}.get(plan.experiment,
                                                                  "set at its planned spend")
     if plan.g50t and plan.experiment != G50T_EXPERIMENT:
@@ -1409,7 +1597,11 @@ def place_cost_cap_hold(plan: Plan, ending: Mapping[str, Any], *, lock: Path,
     return record
 
 
-def costs_row(plan: Plan, acct: Accounting, *, git: dict) -> dict[str, Any]:
+def costs_row(plan: Plan, acct: Accounting, *, git: dict,
+              stalled: float | None = None, slept: int = 0) -> dict[str, Any]:
+    """The run's costs.csv row. `stalled`: how long its harness had written nothing when the
+    launcher stopped it (`StallWatch`), None if it did not. `slept`: how long the PC slept
+    during the run, which the row says from `r16.SLEPT_S` on."""
     tiers_requested = sorted({plan.profiles[lb]["config"]["request"]["service_tier"]
                               for lb in plan.labels})
     exit_reason = shown_ending(plan, acct.exit_reason)
@@ -1419,6 +1611,10 @@ def costs_row(plan: Plan, acct: Accounting, *, git: dict) -> dict[str, Any]:
         notes.append(f"rerun_of={plan.rerun_of}")
     if plan.r7_replaces:
         notes.append(f"r7_replaces={plan.r7_replaces}")
+    if stalled is not None:
+        notes.append(f"stalled={stalled:.0f}s without a write, so the launcher stopped it")
+    if slept >= r16.SLEPT_S:
+        notes.append(f"slept={slept}s: the PC slept during the run")
     if acct.unrecorded_usage is not None:
         notes.append("includes usage recorded only in run_meta total_usage")
     if any(t != pricing.TIER for t in acct.tiers_served):
@@ -1454,8 +1650,9 @@ def write_meta(plan: Plan, acct: Accounting, harness: Harness, granted: approval
     """The run's meta.json (common.runmeta). `finished` (default: now) and `added` (more
     fields) are for arc/account_killed.py, which accounts for a run whose launcher was killed:
     its finished time is the run's last recorded activity, and it says how it was accounted
-    for. `repo` (default: this checkout) is the checkout the raw paths are given relative to,
-    so the tool run from one checkout for a run of another still writes them relative."""
+    for. `execute` uses `added` for an arc_repeat run's `stalled` and `slept`. `repo`
+    (default: this checkout) is the checkout the raw paths are given relative to, so the tool
+    run from one checkout for a run of another still writes them relative."""
     if plan.acceptance:
         config: Any = {lb: plan.profiles[lb]["config"] for lb in plan.labels}
     else:
@@ -1549,15 +1746,18 @@ def execute(plan: Plan, granted: approval.PaidApproval, harness: Harness, paths:
     scratch = Path(tempfile.mkdtemp(prefix="arcrun-"))
     started = runmeta.utc_now()
     code = 1
-    if plan.experiment == G50T_EXPERIMENT:
-        # R14's order is read from these folders (`check_g50t_files`): one without meta.json,
-        # left by a run whose accounting fails, stops the block until the researcher looks.
+    if plan.experiment in ORDERED_EXPERIMENTS:
+        # R14's and R16's orders are read from these folders: one without meta.json, left by a
+        # run whose accounting fails, stops the block until the researcher looks.
         out_dir.mkdir(parents=True, exist_ok=True)
+    watch = StallWatch(scratch, r16.STALL_S) if plan.experiment == r16.EXPERIMENT else None
     try:
         command = inner_command(plan, harness, scratch / "out")
         code = run_inner(command, scratch, inner_env(plan, harness, scratch),
-                         log_path=raw_dir / BLINDED_LOG if plan.blinded else None)
+                         log_path=raw_dir / BLINDED_LOG if plan.blinded else None, watch=watch)
     finally:
+        stalled = None if watch is None else watch.stalled_s
+        slept = 0 if watch is None else round(watch.slept_s)
         # Every reason this run keeps the lock for goes into the lock file: a second one is
         # added to the first (`paidlock.keep` returns the file it wrote), not lost.
         kept = {"info": held}
@@ -1588,7 +1788,7 @@ def execute(plan: Plan, granted: approval.PaidApproval, harness: Harness, paths:
                     placed = place_cost_cap_hold(plan, ending, lock=lock, keep=keep)
                 hold_settled = True
             if acct.any_call:
-                candidate = costs_row(plan, acct, git=git)
+                candidate = costs_row(plan, acct, git=git, stalled=stalled, slept=slept)
                 costs.append_row(candidate, paths.costs)
                 row = candidate
         except BaseException:
@@ -1626,7 +1826,8 @@ def execute(plan: Plan, granted: approval.PaidApproval, harness: Harness, paths:
         release_reservation(lock, granted)
         meta = write_meta(plan, acct, harness, granted, out_dir=out_dir, raw_dir=raw_dir,
                           started=started, row=row, record=record,
-                          hold_placed=placed is not None, git=git)
+                          hold_placed=placed is not None, git=git,
+                          added=None if watch is None else {"stalled": stalled, "slept": slept})
         committed = [meta]
         if not plan.blinded and not plan.acceptance:
             scorecard = (_read_json(raw_dir / inner.RESULT_FILE) or {}).get("scorecard")
@@ -1638,14 +1839,16 @@ def execute(plan: Plan, granted: approval.PaidApproval, harness: Harness, paths:
         for path in committed:
             redact_keys(path, [os.environ.get(k, "") for k in plan.key_names])
         shutil.rmtree(scratch, ignore_errors=True)
-        print(summary_text(plan, acct, meta, row, hold_placed=placed is not None))
+        print(summary_text(plan, acct, meta, row, hold_placed=placed is not None,
+                           stalled=stalled, slept=slept))
     if plan.acceptance:
         return 0 if code == 0 and acct.exit_reason == "ALL_ACCEPTED" else 1
     return code
 
 
 def summary_text(plan: Plan, acct: Accounting, meta: Path, row: dict | None, *,
-                 hold_placed: bool = False) -> str:
+                 hold_placed: bool = False, stalled: float | None = None,
+                 slept: int = 0) -> str:
     exit_reason = shown_ending(plan, acct.exit_reason)
     lines = [f"\n{plan.describe()} (run {plan.run_id})",
              f"  exit reason: {exit_reason}",
@@ -1657,6 +1860,11 @@ def summary_text(plan: Plan, acct: Accounting, meta: Path, row: dict | None, *,
              f"  costs.csv row: {'appended' if row else 'none (no model call was made)'}"]
     if plan.r7_replaces:
         lines.insert(1, f"  R7 replacement of {plan.r7_replaces}")
+    if stalled is not None:
+        lines.append(f"  stalled: nothing was written for {stalled:.0f} s, so the launcher "
+                     f"stopped the run")
+    if slept >= r16.SLEPT_S:
+        lines.append(f"  slept: the PC slept for {slept} s during the run")
     if hold_placed:
         lines.append(f"  HOLD placed: no paid run starts until the researcher merges "
                      f"'{approval.format_clear_line(plan.run_id)}' (PREREG §7.7)")
@@ -1679,6 +1887,7 @@ def main(argv: Sequence[str] | None = None, *, paths: Paths | None = None) -> in
         plan = make_plan(args, record)
         check_r7_files(plan, paths)
         check_g50t_files(plan, paths)
+        check_repeat_files(plan, paths)
         lock = paths.lock or paidlock.lock_path(paths.repo, STREAM)
     except (Refused, freeze.FreezeError, paidlock.LockHeld) as e:
         print(f"refused: {e}", file=sys.stderr)
@@ -1692,6 +1901,7 @@ def main(argv: Sequence[str] | None = None, *, paths: Paths | None = None) -> in
             # no other ARC run can land until this one ends.
             check_r7_files(plan, paths)
             check_g50t_files(plan, paths)
+            check_repeat_files(plan, paths)
             print(f"approved: block {plan.approved_block!r} ({granted.phase}), planned "
                   f"${plan.planned_usd:.2f}, block headroom after this run "
                   f"${granted.block_headroom_usd:.2f}"

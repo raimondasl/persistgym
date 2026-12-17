@@ -42,10 +42,11 @@ OPTIONAL_COLUMNS = {"service_tier_served", "cache_write_tokens", "latency_s"}
 
 # Hard caps per budget phase (USD): PLAN.md §12 as amended by A2 (§17.3, 2026-10-01): 1a 450 -> 500,
 # 2 950 -> 1250, both approved by the researcher, by A14 (§29.1, 2026-11-11): 1a 500 -> 620, at
-# the researcher's request, and by A15 (§30.1, 2026-11-24): 1a 620 -> 645, for R13's block 9-r13.
+# the researcher's request, by A15 (§30.1, 2026-11-24): 1a 620 -> 645, for R13's block 9-r13, and
+# by A17 (§32.1, 2026-12-16): 1b 900 -> 1210, for R16's block 11-r16.
 # Stop and ask the researcher before exceeding.
-# tests/test_common.py checks that this matches the §30.1 table.
-PHASE_CAPS = {"0": 100.0, "1a": 645.0, "1b": 900.0, "2": 1250.0}
+# tests/test_common.py checks that this matches the §32.1 table.
+PHASE_CAPS = {"0": 100.0, "1a": 645.0, "1b": 1210.0, "2": 1250.0}
 
 # Which budget phase each `experiment` value counts toward (PLAN.md §12 and amendment A1).
 EXPERIMENT_PHASE = {
@@ -92,6 +93,10 @@ EXPERIMENT_PHASE = {
     # approval line a later pull request adds. Its pilots are arc_pilot runs, in phase 0,
     # under block 10-r14-pilots only (arc/run_path.py G50T_PILOT_BLOCK)
     "arc_g50t": "1b",
+    # Amendment R16 (PREREG §17.16, 2026-12-16): S1, S2 and S4 again on FT09 and CD82 with new
+    # seeds (arc/r16.py ORDER), in block 11-r16 only (common/approval.py BLOCK_OF_EXPERIMENT),
+    # with the cap raise of PLAN A17
+    "arc_repeat": "1b",
     "statecarry_persistgym": "2",
     "statecarry_arc_dev": "2",
     "statecarry_heldout": "2",

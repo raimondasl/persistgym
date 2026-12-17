@@ -15,8 +15,9 @@ from pathlib import Path
 import pytest
 
 from arc import account_killed as ak
-from arc import pricing
+from arc import pricing, r16
 from arc import run_path as rp
+from arc.test_r16_design import NO_REPLY, REPLIED, put_run, run_id
 from arc.test_run_path import (  # noqa: F401 - isolated_env is an autouse fixture
     BILLED,
     LIST,
@@ -26,6 +27,7 @@ from arc.test_run_path import (  # noqa: F401 - isolated_env is an autouse fixtu
     isolated_env,
 )
 from arc.test_run_path_g50t import _g50t_world, _past, _rid, fake_g50t, g50t_args
+from arc.test_run_path_r16 import NOW, fake_repeat, repeat_args, repeat_world, set_clock
 from common import costs, hold, paidlock
 from common.tests.gitrepo import git_in, git_out, write_decisions
 
@@ -469,3 +471,150 @@ def test_a_run_id_that_is_not_a_game_runs_is_refused(world, capsys, run_id):
     assert ak.main(_argv(paths, scratch, run_id=run_id)) == 2
     assert "is not a game run's ID" in capsys.readouterr().err
     assert _nothing_written(paths)
+
+
+# ── Amendment R16's runs (arc_repeat, PREREG §17.16) ───────────────────
+
+KILLED = "20261218T000000Z-S1-ft09-s11"       # the killed run: the third of R16's order
+KILLED_AT = datetime(2026, 12, 18, 2, tzinfo=UTC)
+
+
+def _repeat_scratch(scratch: Path) -> Path:
+    """The harness files of an arc_repeat S1 run on FT09, killed mid-play at KILLED_AT."""
+    fake_repeat(scratch)
+    (scratch / "out" / "result.json").unlink()
+    (run_meta,) = scratch.glob("recordings/*/run_meta.json")
+    _write(run_meta, json.loads(run_meta.read_text(encoding="utf-8"))
+           | {"exit_reason": "UNKNOWN", "agent_exit_reason": None, "game_id": "ft09"})
+    _write(scratch / "out" / "config.json", RECORD["profiles"]["S1"]["config"])
+    for p in scratch.rglob("*"):
+        if p.is_file():
+            os.utime(p, (KILLED_AT.timestamp(), KILLED_AT.timestamp()))
+    return scratch
+
+
+@pytest.fixture
+def repeat(tmp_path, monkeypatch):
+    """R16's first two runs, the third one's folder, made by its launcher, and its scratch."""
+    paths, h = repeat_world(tmp_path, monkeypatch)
+    monkeypatch.setattr(ak, "_birth_time", lambda scratch: None)
+    for i in range(2):
+        put_run(paths.results, paths.raw, run_id(i, *r16.ORDER[i]))
+    (paths.results / "arc_repeat" / KILLED).mkdir()
+    return paths, h, _repeat_scratch(tmp_path / "arcrun-test")
+
+
+def _account(paths, scratch, *extra, run_id=KILLED, launcher=None) -> int:
+    return ak.main(_argv(paths, scratch, *extra, run_id=run_id,
+                         launcher=launcher or repeat_args("S1")))
+
+
+def _repeat_refused(paths, scratch, capsys, message, **kwargs) -> None:
+    capsys.readouterr()
+    assert _account(paths, scratch, **kwargs) == 2
+    err = capsys.readouterr().err
+    assert message in err, err
+    run = kwargs.get("run_id", KILLED)
+    assert not _rows(paths) and not (paths.raw / "arc_repeat" / run).exists()
+    assert not (paths.results / "arc_repeat" / run / "meta.json").exists()
+
+
+def test_a_killed_repeat_run_is_accounted_and_its_re_run_comes_next(repeat, monkeypatch, capsys):
+    """End to end: the order on the other runs, the costs row and meta.json, and then the
+    launcher asks for the killed run's one re-run, which may start."""
+    paths, h, scratch = repeat
+    assert _account(paths, scratch, "--check") == 0 and not _rows(paths)
+    assert _account(paths, scratch) == 0
+    (row,) = _rows(paths)
+    assert (row["run_id"], row["experiment"], row["cell_or_config"]) == (KILLED, "arc_repeat",
+                                                                         "S1")
+    assert row["notes"].startswith("approved_block=11-r16; ") and "stalled" not in row["notes"]
+    meta = json.loads((paths.results / "arc_repeat" / KILLED / "meta.json").read_text("utf-8"))
+    assert (meta["phase"], meta["planned_usd"], meta["cost_cap_usd"]) == ("1b", 120.0, 120.0)
+    assert meta["stalled"] is None and meta["accounted_after_kill"]["cause"] == CAUSE
+    assert "slept" in meta and meta["slept"] is None          # its watch died with the launcher
+    assert (meta["exit_reason"], meta["agent_exit_reason"]) == ("UNKNOWN", None)
+
+    set_clock(monkeypatch, NOW + timedelta(days=2))            # after the killed run
+    capsys.readouterr()
+    assert rp.main(repeat_args("S1", "cd82"), paths=paths) == 2
+    assert (f"comes next is S1 on ft09, seed 111 (the re-run of {KILLED}: it ended UNKNOWN)"
+            in capsys.readouterr().err)
+    h.inner = lambda command, cwd: fake_repeat(cwd)
+    assert rp.main(repeat_args("S1", "ft09", 111, "--rerun-of", KILLED), paths=paths) == 0
+
+
+def test_a_repeat_run_without_its_folder_is_refused(repeat, capsys):
+    paths, _h, scratch = repeat
+    (paths.results / "arc_repeat" / KILLED).rmdir()
+    _repeat_refused(paths, scratch, capsys, "The launcher makes an arc_repeat run's folder")
+
+
+def test_a_repeat_run_out_of_r16s_order_is_refused(repeat, capsys):
+    """The run before it ended by an outside cause and was not re-run: the launcher would not
+    have let this one start."""
+    paths, _h, scratch = repeat
+    put_run(paths.results, paths.raw, run_id(1, *r16.ORDER[1]), ending="API_ERROR")
+    _repeat_refused(paths, scratch, capsys, "R16's order would not have let this run start: the "
+                                            "run that comes next is S4 on ft09, seed 111")
+
+
+def test_another_unaccounted_repeat_run_is_refused(repeat, capsys):
+    paths, _h, scratch = repeat
+    (paths.results / "arc_repeat" / run_id(2, *r16.ORDER[2])).mkdir()
+    _repeat_refused(paths, scratch, capsys, "without a readable meta.json of that run")
+
+
+@pytest.mark.parametrize("log, starts", [(REPLIED, True), (NO_REPLY, False)])
+def test_the_order_is_read_with_the_raw_logs(repeat, capsys, log, starts):
+    """The run before ended AGENT_ERROR. Its harness log, in the raw folder, says whether that
+    was its own ending, so that this run could start, or an outside cause."""
+    paths, _h, scratch = repeat
+    put_run(paths.results, paths.raw, run_id(1, *r16.ORDER[1]), ending="AGENT_ERROR", log=log)
+    if starts:
+        assert _account(paths, scratch) == 0
+    else:
+        _repeat_refused(paths, scratch, capsys, "its last request got no reply from the model, or the harness failed")
+
+
+def test_a_launch_without_a_reply_before_it_does_not_count(repeat):
+    """S4's first launch got no reply from the model and was started again. The order check
+    leaves it out, as the launcher did."""
+    paths, _h, scratch = repeat
+    put_run(paths.results, paths.raw, "20261101T003000Z-S4-ft09-s11", ending="AGENT_ERROR",
+            n_calls=0)
+    assert _account(paths, scratch) == 0
+
+
+@pytest.mark.parametrize("recording", [True, False])
+def test_a_repeat_run_killed_before_its_first_step_points_to_the_readme(repeat, monkeypatch,
+                                                                        capsys, recording):
+    """There is nothing to account for. arc/README.md says what the operator does: once the
+    run's empty folder is deleted, the same run comes next."""
+    paths, _h, scratch = repeat
+    (run_dir,) = (p.parent for p in scratch.glob("recordings/*/run_meta.json"))
+    for p in run_dir.glob("step_*.json") if recording else run_dir.iterdir():
+        p.unlink()
+    _repeat_refused(paths, scratch, capsys, "If it was killed before its first saved step, see R16 "
+                                            "in arc/README.md")
+    readme = (rp.runmeta.REPO_ROOT / "arc" / "README.md").read_text(encoding="utf-8")
+    assert "**A run killed before its first saved step**" in readme
+    with pytest.raises(r16.Stop, match="killed before its first step"):
+        r16.next_run(paths.results, paths.raw, paths.costs)
+    (paths.results / "arc_repeat" / KILLED).rmdir()
+    coming = r16.next_run(paths.results, paths.raw, paths.costs)
+    assert (coming.arm, coming.game, coming.seed, coming.rerun_of) == ("S1", "ft09", 11, None)
+
+
+def test_r16s_last_start_is_compared_with_the_runs_own_start(repeat, monkeypatch, capsys):
+    """A run that started in time may be accounted for after the last start, and one that
+    started after it is refused, whenever the tool runs."""
+    paths, _h, scratch = repeat
+    set_clock(monkeypatch, r16.LAST_START + timedelta(hours=12))
+    late = "20261230T100001Z-S1-ft09-s11"
+    folder = paths.results / "arc_repeat"
+    (folder / KILLED).rename(folder / late)
+    _repeat_refused(paths, scratch, capsys, "no arc_repeat run starts after 2026-12-30 10:00",
+                    run_id=late)
+    (folder / late).rename(folder / KILLED)
+    assert _account(paths, scratch) == 0

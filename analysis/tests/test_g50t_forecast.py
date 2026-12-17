@@ -9,6 +9,7 @@ import pytest
 
 from analysis import g50t_forecast as gf
 from arc import pricing
+from common import costs
 
 RATE = {"billed_usd": {"low": 0.1, "central": 0.2, "high": 0.3},
         "list_usd": {"low": 0.1, "central": 0.25, "high": 0.4},
@@ -160,6 +161,7 @@ def test_forecast_on_the_committed_records():
                 <= f["g50t_rates"][arm]["list_usd"]["high"] + 1e-12)
     assert f["pilots"]["actions"] == gf.PILOT_ACTIONS < 17
     assert f["pilots"]["arms"] == list(gf.PILOT_ARMS)
-    assert f["phase_1b"]["cap_usd"] == 900.0
-    assert 0 < f["phase_1b"]["headroom_usd"] < 900
+    cap = costs.PHASE_CAPS["1b"]              # the live cap: $1,210 since A17 (§32.1)
+    assert f["phase_1b"]["cap_usd"] == cap
+    assert 0 < f["phase_1b"]["headroom_usd"] < cap
     assert gf.markdown(f).startswith("# G50T causal test")

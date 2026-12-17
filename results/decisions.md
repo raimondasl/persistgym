@@ -2897,3 +2897,56 @@ A third run that needs a re-run stops the block until the researcher decides. No
 **Not decided here:** whether any item goes in. That is the researcher's call.
 
 **Approval.** The researcher's merge of the pull request that adds this entry puts the items on the list as optional. It adds no spending approval. The pull request is $0.
+
+## 2026-12-16: Amendment R16 and PLAN A17: repeat runs of S1, S2 and S4 on FT09 and CD82 (block 11-r16)
+**The request** (the researcher, 2026-12-16: "Prepare ARC repeat runs"). Before that, Claude had described what the runs would show and what they would not, with their cost and odds. This entry prepares them. Nothing has run.
+
+**Why.** The preprint's notes step and replay step come almost entirely from FT09 and CD82, with one counted run per config and game. `PREREG.md` §17.16 gives October's scores, the replaced ones included. The prices double on 2027-01-01, so these runs are cheaper now than at any later time.
+
+**The runs** (`PREREG.md` §17.16). 21 counted runs with Gemini 3.8 Flash, one at a time: S1, S2 and S4, with four new seeds each on FT09 and three on CD82, in a fixed order. The tests, the re-run rule and the wording for each outcome are fixed there.
+
+**Prices, checked 2026-12-16.** https://aistudio.google.com/docs/pricing gives Gemini 3.8 Flash's paid Standard tier as input $0.75, cached input $0.075 and output $3.75 per million tokens "through December 31, 2026", then $1.50, $0.15 and $7.50 from January 1, 2027. These are the prices in `arc/pricing.py`. The deprecations page lists no shutdown date for the model. The changelog (entries of 2026-12-01 to 2026-12-16) names no change to it.
+
+**Spend and caps** (`results/costs.csv`: 150 rows, $1,279.91 in all):
+- **Phase 1b:** $627.21 of $900 spent. The block needs the cap at $1,210 (PLAN §32).
+- **Expected:** $344 at October's cost per run, about $390 with re-runs.
+- **With the whole block spent:** $1,207.21 in phase 1b and $1,859.91 in all, plus at most one action past a run's guard.
+
+**What to expect.** In a simulation built on the runs so far, both steps repeat in 21% to 37% of cases, only the replay step in 23% to 25%, only the notes step in 3%, and neither in 34% to 53% (`results/r16_forecast/`). So there is a real chance, from a third to a little over a half, that the answer is "this did not clearly repeat". The odds depend on the model behind them, and §17.16 says how much.
+
+**Not chosen:**
+- **Run nothing** and take the 43% and 57% shares out of v2's abstract. That costs $0 and leaves the paper honest. The shares leave the abstract under every outcome of these runs too.
+- **A larger set** with SB26, R11L and S0. It adds cost and hours without a better test of the two steps (§17.16, Budget).
+
+approved_block: 11-r16 | experiments: arc_repeat | max_usd: 580
+
+**Before the first run** (the researcher):
+1. Review and merge the pull request that adds this entry.
+2. Check that the Google account's prepaid balance and the Gemini project's spend limit both leave about $460 for December, the forecast's bad case, or $580 to cover the whole block. Claude can see neither. R14 already spent about $126 on this project in December.
+3. In the main checkout, pull `main` (it is 76 commits behind today) and run `uv sync`.
+4. Restart the PC once, pause Windows updates until the runs end, and leave it on.
+
+**How they run.**
+- **Where:** the main checkout, in Windows Terminal, outside the Claude app. A restart of the app ends its background tasks, and in a classic console window a click can freeze the run.
+- **How:** one command starts the queue. It plays the runs in order, re-runs a run that an outside cause ended, waits out short outages, keeps the PC awake, and stops when anything needs a decision:
+
+      $env:PERSISTGYM_ALLOW_PAID = "1"
+      uv run --env-file .env python -m arc.r16_queue
+      Remove-Item Env:PERSISTGYM_ALLOW_PAID
+
+  These three lines are for PowerShell, from the main checkout's folder. The last one goes in once the queue has ended.
+- **When:** the runs take about 5 days at October's pace and about 8 at R14's. A first run on 2026-12-19 or 2026-12-20 leaves two to three days to spare at the slower pace. The latest first start is 2026-12-22 10:50 UTC at R14's pace and 2026-12-25 09:56 UTC at October's, with nothing to spare. Runs not made by 2026-12-30 10:00 UTC stay missing, and §17.16 says how the analysis reads what there is.
+- **A first check:** with `--dry-run` the queue prints the next command and starts nothing, and with `--max-runs 1` it stops after one run.
+- **To pause after the run that is going,** make an empty file `results/raw/r16_pause` (`New-Item results/raw/r16_pause`). The queue stops before the next run, and goes on once the file is deleted and it is started again. Don't use Ctrl+C to pause: a run stopped by hand costs its money and uses its one re-run. No run is stopped because of how it plays.
+- **If it stops,** the queue says why. After a PC restart, the killed run is accounted for with `arc/account_killed.py` before the queue starts again (`arc/README.md`, R16).
+- **Results:** the results, the costs rows and the analysis go in a later pull request.
+
+**Checks on this pull request.** All of them cost $0.
+- **The code** was attacked by two reviewers before the amendment was final.
+  - The first played 18 scripted failures through the patched harness with a stub model, and stopped a real process tree that had gone quiet. It found that D20's latency rule would treat the same ending differently in S1, S2 and S4, and that an outage could use up a seed. Both rules were changed.
+  - The second wrote its own version of the counted-run rule, the tests and the intervals. It agreed with `analysis/r16.py` on 550 random designs and on October's real runs, apart from the same latency rule.
+- **The text** was checked by two more. One re-derived every number from the committed records and reproduced the odds with its own simulation. The other compared each rule with the code. They found that October's S1 run on FT09 had an older summary budget, and that the sentence for "both repeated" could have been used when CD82 showed nothing. §17.16 now names the first, and the report has to give each game's difference.
+- **The four profiles** passed the offline run with a stub model in the patched harness.
+- **Not tried:** a real online run of this experiment, and a real restart or sleep of the PC during one. The first run is the test of the first.
+
+**Approval.** The researcher's merge of the pull request that adds this entry adopts R16 and PLAN A17, raises phase 1b's cap to $1,210 and approves block `11-r16` ($580). The pull request itself is $0.

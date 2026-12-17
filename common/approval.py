@@ -98,6 +98,7 @@ to `arc_pilot`. An `arc_pilot` run is pinned by its game, which this module does
 the ARC launcher (arc/run_path.py `make_plan`) runs R14's pilots on G50T under
 `10-r14-pilots` only, and nothing else under it. Both approval lines are added by a later
 pull request, so until it is merged every R14 run refuses here.
+Amendment R16 (PREREG §17.16) pins `arc_repeat` to block `11-r16`, which funds nothing else.
 
 The guard protects against mistakes (an example line, a stale or unmerged approval, a
 corrupt ledger), not against someone who edits this code or the repository's git config.
@@ -124,6 +125,12 @@ from common.prereg import prereg_state
 ALLOW_ENV = "PERSISTGYM_ALLOW_PAID"
 DECISIONS_MD = "results/decisions.md"  # relative to the repo root, as git paths are
 FETCH_TIMEOUT_S = 60.0
+# git gives up by itself on a fetch that gets less than this many bytes a second for this many
+# seconds. On Windows the timeout above does not end a connection that went silent: it kills
+# git, and then waits for git's network helper, which holds git's output open. (A server that is
+# silent before the TLS handshake is done falls under curl's connect timeout, 300 s.)
+FETCH_LOW_SPEED_LIMIT = 1000
+FETCH_LOW_SPEED_TIME_S = 30
 
 _TOKEN = r"[A-Za-z0-9._-]+"
 NAME_RE = re.compile(_TOKEN, re.ASCII)
@@ -139,9 +146,11 @@ CLEAR_RE = re.compile(rf"cleared_hold: (?P<run_id>{_TOKEN})", re.ASCII)
 # in phase 1b: the seven runs' guards and one reserve. Amendment R15 allows two re-runs in
 # all within the same $349) and nothing else is, and its pilots (arc_pilot on G50T, phase 0)
 # by block 10-r14-pilots, which funds nothing else (the launcher checks the game:
-# arc/run_path.py G50T_PILOT_BLOCK).
-BLOCK_OF_EXPERIMENT = {"arc_g50t": "10-r14"}
-PINNED_BLOCKS = {"10-r14": ("arc_g50t",), "10-r14-pilots": ("arc_pilot",)}
+# arc/run_path.py G50T_PILOT_BLOCK). R16 (PREREG §17.16): the repeat runs on FT09 and CD82 are
+# funded by block 11-r16 ($580 in phase 1b, PLAN A17), and nothing else is (arc/r16.py BLOCK).
+BLOCK_OF_EXPERIMENT = {"arc_g50t": "10-r14", "arc_repeat": "11-r16"}
+PINNED_BLOCKS = {"10-r14": ("arc_g50t",), "10-r14-pilots": ("arc_pilot",),
+                 "11-r16": ("arc_repeat",)}
 
 
 class PaidCallsNotAllowed(RuntimeError):
@@ -420,7 +429,8 @@ def fetch_remote(repo: Path, ref: RemoteRef = MAIN,
     """`git fetch <remote> <branch>`, written with an explicit destination so the
     remote-tracking ref is updated whatever the remote's fetch config says. None on success,
     otherwise why it failed. The remote must be configured: given a name that is not a
-    configured remote, git would fetch from a path of that name instead."""
+    configured remote, git would fetch from a path of that name instead. A request that gets
+    no answer ends after FETCH_LOW_SPEED_TIME_S."""
     for part in (ref.remote, ref.branch):
         if not NAME_RE.fullmatch(part) or part.startswith("-"):
             return f"invalid remote ref {ref.label!r}"
@@ -428,7 +438,9 @@ def fetch_remote(repo: Path, ref: RemoteRef = MAIN,
         if _git(repo, "remote", "get-url", ref.remote).returncode != 0:
             return (f"git fetch {ref.remote} {ref.branch} failed: no git remote named "
                     f"{ref.remote!r} is configured")
-        r = _git(repo, "fetch", "--quiet", "--no-tags", ref.remote,
+        r = _git(repo, "-c", f"http.lowSpeedLimit={FETCH_LOW_SPEED_LIMIT}",
+                 "-c", f"http.lowSpeedTime={FETCH_LOW_SPEED_TIME_S}",
+                 "fetch", "--quiet", "--no-tags", ref.remote,
                  f"+refs/heads/{ref.branch}:{ref.tracking}", timeout=timeout_s)
     except subprocess.TimeoutExpired:
         return f"git fetch {ref.remote} {ref.branch} timed out after {timeout_s:.0f} s"

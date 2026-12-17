@@ -34,6 +34,13 @@ G0_B = {"S0": 0.5, "S1": 0.6, "S2": 0.7, "S4": 0.8}
 G0_L = {"L_S0": 20.0, "L_S4": 10.0, "L_midpoint": 15.0}
 
 
+@pytest.fixture(autouse=True)
+def _the_cap_at_checkpoint_c(monkeypatch):
+    """The phase-1b cap when Checkpoint C was read, $900 (§10.3). PLAN A17 (§32.1, 2026-12-16)
+    raised the live cap to $1,210 for R16's block, long after that reading."""
+    monkeypatch.setitem(costs.PHASE_CAPS, "1b", cc.CAP_1B_FROZEN)
+
+
 def _card(level_actions, levels_completed, baselines=BASELINES, extra=None):
     scores = [am.level_score(b, a, i < levels_completed)
               for i, (b, a) in enumerate(zip(baselines, level_actions, strict=True))]

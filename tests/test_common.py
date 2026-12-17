@@ -30,7 +30,7 @@ def test_append_and_sum(tmp_path):
     # Headroom counts billed spend (spend_usd), not the larger of list and billed as before:
     # PLAN's caps are in billed dollars (D23), and on Flex list is twice billed, so counting
     # list would stop a phase at about half its real spend.
-    assert costs.headroom(100, "1b", rows) == pytest.approx(900 - 10 - 100)
+    assert costs.headroom(100, "1b", rows) == pytest.approx(1210 - 10 - 100)
 
 
 def test_spend_usd_is_billed_falling_back_to_list():
@@ -52,12 +52,14 @@ def test_headroom_falls_back_to_list_and_refuses_rows_without_cost():
             costs.headroom(10, "0", [_row(), _row(**bad)])
 
 
-def test_phase_caps_are_the_a15_caps():
+def test_phase_caps_are_the_a17_caps():
     # PLAN.md amendment A2 (§17.3), approved by the researcher on 2026-10-01: 1a 450 -> 500,
     # phase 2 950 -> 1250; amendment A14 (§29.1), approved on 2026-11-11: 1a 500 -> 620;
-    # amendment A15 (§30.1, 2026-11-24): 1a 620 -> 645; 0 and 1b unchanged.
-    assert costs.PHASE_CAPS == {"0": 100.0, "1a": 645.0, "1b": 900.0, "2": 1250.0}
+    # amendment A15 (§30.1, 2026-11-24): 1a 620 -> 645; amendment A17 (§32.1, 2026-12-16):
+    # 1b 900 -> 1210; 0 unchanged.
+    assert costs.PHASE_CAPS == {"0": 100.0, "1a": 645.0, "1b": 1210.0, "2": 1250.0}
     assert costs.headroom(0, "1a", []) == pytest.approx(645)
+    assert costs.headroom(0, "1b", []) == pytest.approx(1210)
     assert costs.headroom(0, "2", []) == pytest.approx(1250)
 
 
@@ -72,8 +74,11 @@ def _plan_cap_table(heading_text: str) -> dict[str, float]:
 
 
 def test_phase_caps_match_plans_latest_table():
-    # A15's table (§30.1) is the latest; A2's (§17.3) and A14's (§29.1) stay as they were written
-    assert _plan_cap_table("30.1 Phase caps") == costs.PHASE_CAPS
+    # A17's table (§32.1) is the latest; A2's (§17.3), A14's (§29.1) and A15's (§30.1) stay as
+    # they were written
+    assert _plan_cap_table("32.1 Phase caps") == costs.PHASE_CAPS
+    assert _plan_cap_table("30.1 Phase caps") == {"0": 100.0, "1a": 645.0, "1b": 900.0,
+                                                  "2": 1250.0}
     assert _plan_cap_table("29.1 Phase caps") == {"0": 100.0, "1a": 620.0, "1b": 900.0,
                                                   "2": 1250.0}
     assert _plan_cap_table("17.3 Phase caps") == {"0": 100.0, "1a": 500.0, "1b": 900.0,
@@ -154,7 +159,7 @@ def test_summary_prints_spend_billed_and_list(monkeypatch, capsys):
     assert costs.main() == 0
     lines = {x.split()[0]: x.split()[1:] for x in capsys.readouterr().out.splitlines()[2:]}
     assert lines["0"] == ["0.75", "0.75", "1.50", "100"]   # Flex row: spend is billed
-    assert lines["1b"] == ["20.00", "0.00", "20.00", "900"]  # no billed: spend is list
+    assert lines["1b"] == ["20.00", "0.00", "20.00", "1210"]  # no billed: spend is list
     assert lines["total"] == ["20.75", "0.75", "21.50"]
     monkeypatch.setattr(costs, "read_rows", lambda: [_row(cost_usd_list="",
                                                            cost_usd_billed_est="")])

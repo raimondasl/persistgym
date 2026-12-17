@@ -190,9 +190,9 @@ def test_option_a_inputs_and_recorded_costs(model, option_a):
     # 1a $500 and phase 2 $1,250: approved by the researcher on 2026-10-01 (PLAN §17.3).
     assert option_a.caps == {"0": 100, "1a": 500, "1b": 900, "2": 1250}
     # The forecasts used the caps the paid guard enforced then (PLAN §17.3). A14 (§29.1,
-    # 2026-11-11) has since raised 1a to $620, and A15 (§30.1, 2026-11-24) to $645. The other
-    # phases are unchanged.
-    assert option_a.caps == {**costs.PHASE_CAPS, "1a": 500}
+    # 2026-11-11) has since raised 1a to $620, A15 (§30.1, 2026-11-24) raised it to $645, and
+    # A17 (§32.1, 2026-12-16) raised 1b to $1,210. The other phases are unchanged.
+    assert option_a.caps == {**costs.PHASE_CAPS, "1a": 500, "1b": 900}
     arc = option_a.arc
     assert set(arc.loc[arc.role == "path", "game"]) == {"FT09", "SB26", "R11L", "CD82"}
     assert set(arc.loc[arc.role == "heldout", "game"]) == {"SP80", "VC33", "TN36"}

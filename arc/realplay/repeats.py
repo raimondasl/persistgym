@@ -124,7 +124,7 @@ import re
 import sys
 import time
 from collections import Counter
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from fractions import Fraction
@@ -404,20 +404,25 @@ def rates(rows: Iterable[Row]) -> dict:
     return {s: _rate(n[s], r[s]) for s in SIDES}
 
 
-def strata(rows: Iterable[Row]) -> dict[tuple, dict[str, list[int]]]:
-    """Per stratum and side, ``[rows, repeats]``, over the rows of either side."""
+def strata(rows: Iterable[Row], side: Callable[[Row], str | None] = lambda r: r.side,
+           key: Callable[[Row], tuple] = lambda r: r.stratum
+           ) -> dict[tuple, dict[str, list[int]]]:
+    """Per stratum and side, ``[rows, repeats]``, over the rows of either side. `side` and
+    `key` default to H2's: the row's side and (game, run, level, screen, action). The key's
+    first element must be the game."""
     out: dict[tuple, dict[str, list[int]]] = {}
     for row in rows:
-        s = row.side
+        s = side(row)
         if s is None:
             continue
-        cell = out.setdefault(row.stratum, {SIDE_IN_VIEW: [0, 0], SIDE_DROPPED: [0, 0]})[s]
+        cell = out.setdefault(key(row), {SIDE_IN_VIEW: [0, 0], SIDE_DROPPED: [0, 0]})[s]
         cell[0] += 1
         cell[1] += row.repeated
     return out
 
 
-def game_terms(rows: Iterable[Row]) -> dict[str, dict]:
+def game_terms(rows: Iterable[Row], side: Callable[[Row], str | None] = lambda r: r.side,
+               key: Callable[[Row], tuple] = lambda r: r.stratum) -> dict[str, dict]:
     """H2: per game, the summed terms ``w * (p1 - p0)`` and weights over strata on both sides.
 
     With ``n1, r1`` the just-dropped rows and repeats and ``n0, r0`` the just-in-view ones,
@@ -425,12 +430,12 @@ def game_terms(rows: Iterable[Row]) -> dict[str, dict]:
     kept as exact fractions (RP-e).
     """
     out: dict[str, dict] = {}
-    for key, sides in strata(rows).items():
+    for k, sides in strata(rows, side, key).items():
         n1, r1 = sides[SIDE_DROPPED]
         n0, r0 = sides[SIDE_IN_VIEW]
         if n1 == 0 or n0 == 0:
             continue
-        g = out.setdefault(key[0], {"term": Fraction(0), "weight": Fraction(0),
+        g = out.setdefault(k[0], {"term": Fraction(0), "weight": Fraction(0),
                                     "n_strata": 0, "n_rows": 0})
         g["term"] += Fraction(n0 * r1 - n1 * r0, n1 + n0)
         g["weight"] += Fraction(n1 * n0, n1 + n0)
@@ -477,6 +482,49 @@ def h2(rows: Sequence[Row], seed: int = SEED, resamples: int = RESAMPLES) -> dic
             "games": boot["games"], "n_strata": sum(g["n_strata"] for g in terms.values()),
             "n_rows_in_strata": sum(g["n_rows"] for g in terms.values()),
             "bootstrap": {k: boot[k] for k in ("seed", "resamples", "percentiles")}}
+
+
+# ── Added after review (REPEATS.md, "Added on 2026-12-18 after the first committed run") ──
+
+EDGE_MARGINS = range(-6, 7)                # the margins shown one by one
+SAME_DISTANCES = range(2, 14)              # 2 to 13 steps between the try and the return
+
+
+def _in_or_dropped(row: Row) -> str | None:
+    """The side by the margin's sign alone, for rows 2 to 13 steps after their try."""
+    if row.distance not in SAME_DISTANCES:
+        return None
+    return SIDE_IN_VIEW if row.margin >= 0 else SIDE_DROPPED
+
+
+def edge_checks(rows: Sequence[Row], seed: int = SEED, resamples: int = RESAMPLES) -> dict:
+    """Whether the jump is at the window's edge or comes with time since the try.
+
+    * ``by_margin``: H1's rate at each margin from -6 to 6. At one window size, margins 0 and
+      -1 are one step apart in time, so a jump between them is at the edge.
+    * ``same_distance``: rows 2 to 13 steps after their try, in view (margin 0 or more)
+      against dropped (below 0), as H2 compares them but with strata (game, distance): the same
+      game and the same number of steps since the try, with different window sizes. Its interval
+      resamples games as H2's does."""
+    by_margin = {}
+    for m in EDGE_MARGINS:
+        sel = [r for r in rows if r.margin == m]
+        by_margin[str(m)] = _rate(len(sel), sum(r.repeated for r in sel))
+    terms = game_terms(rows, _in_or_dropped, lambda r: (r.game_id, r.distance))
+    boot = bootstrap(terms, seed, resamples)
+    pooled: Counter = Counter()
+    for r in rows:
+        s = _in_or_dropped(r)
+        if s is not None:
+            pooled[s, "n"] += 1
+            pooled[s, "r"] += r.repeated
+    return {"by_margin": by_margin,
+            "same_distance": {
+                "distances": [SAME_DISTANCES.start, SAME_DISTANCES.stop - 1],
+                **{s: _rate(pooled[s, "n"], pooled[s, "r"]) for s in SIDES},
+                "estimate_pp": _pp(mh_estimate(terms)), "ci95_pp": boot["ci95_pp"],
+                "n_games": boot["n_games"],
+                "n_strata": sum(g["n_strata"] for g in terms.values())}}
 
 
 def h3(rows: Sequence[Row]) -> dict:
@@ -575,6 +623,7 @@ def summarize(counts: Sequence[RunCount], cache: Mapping[str, Any],
                "repeat_calls_not_measured": total["h5_repeat_calls_not_measured"],
                "calls_not_measured": total["calls_not_measured"]},
         "h6": h6(rows, by_config),
+        "edge_checks": edge_checks(rows, seed, resamples),
         "rules": {"r1": {"calls_not_measured": total["calls_not_measured"],
                          "returns_not_measured": total["returns_not_measured"],
                          "pairs_distance_2_or_more_not_measured":
@@ -810,6 +859,21 @@ def summary_markdown(s: dict) -> str:
     for config, v in s["h6"].items():
         out.append(f"| {config} | {v['runs']} | {v['calls']} | {v['calls_measured']} | "
                    f"{_rate_text(v[SIDE_IN_VIEW])} | {_rate_text(v[SIDE_DROPPED])} |")
+    e = s["edge_checks"]
+    sd = e["same_distance"]
+    out += ["", "## Added after review: the edge or the time since the try", "",
+            ("The just-dropped rows come a few steps later after their try than the just-in-view "
+             "rows. These two readings were added on 2026-12-18 after a review pointed that out "
+             "(REPEATS.md, last section)."), "",
+            "| Margin | " + " | ".join(e["by_margin"]) + " |",
+            "|---|" + "---:|" * len(e["by_margin"]),
+            "| Repeats | " + " | ".join(f"{v['repeats']}/{v['rows']}" for v in e["by_margin"].values())
+            + " |", ""]
+    para(f"At the same number of steps since the try ({sd['distances'][0]} to "
+         f"{sd['distances'][1]}), the try's step was still in view in {_rate_text(sd[SIDE_IN_VIEW])} "
+         f"and dropped in {_rate_text(sd[SIDE_DROPPED])}. Matched on game and exact distance "
+         f"({sd['n_strata']} strata in {sd['n_games']} games), the difference is "
+         f"{_num(sd['estimate_pp'])} points, 95% interval {_ci(sd['ci95_pp'])}.")
     r1, r2 = s["rules"]["r1"], s["rules"]["r2"]
     out += ["", "## Rules applied", ""]
     out.append(f"- R1: {r1['returns_not_measured']} returns on calls D10 does not measure are "

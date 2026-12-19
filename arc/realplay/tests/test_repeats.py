@@ -426,3 +426,23 @@ def test_summary_is_the_same_on_a_rerun(cache):
     a, b = R.run("a", **kw), R.run("b", **kw)
     assert a["summary"] == b["summary"]
     assert R.summary_markdown(a["summary"]) == R.summary_markdown(b["summary"])
+
+
+def test_edge_checks_by_margin_and_at_the_same_distance():
+    """The rate at each margin, and in view against dropped matched on (game, distance)."""
+    def row(game, distance, margin, repeated):
+        return R.Row(game_id=game, guid="g", config="c", level=0, screen_id=0, screen="s",
+                      action="ACTION1", line=10, k=5, distance=distance, margin=margin,
+                      repeated=repeated)
+    rows = [row("aaaa", 3, 1, False), row("aaaa", 3, 1, False), row("aaaa", 3, -1, True),
+            row("aaaa", 3, -1, False), row("bbbb", 5, 0, False), row("bbbb", 5, -2, True),
+            row("bbbb", 20, -9, True)]
+    e = R.edge_checks(rows, resamples=200)
+    assert e["by_margin"]["1"] == {"rows": 2, "repeats": 0, "rate": 0.0}
+    assert e["by_margin"]["-1"]["repeats"] == 1 and e["by_margin"]["-6"]["rows"] == 0
+    sd = e["same_distance"]
+    assert sd["just_in_view"]["rows"] == 3 and sd["just_dropped"]["rows"] == 3   # 20 is out
+    # (aaaa, 3): n1=2 r1=1, n0=2 r0=0, w=1, term 1/2. (bbbb, 5): n1=1 r1=1, n0=1 r0=0, w=1/2,
+    # term 1/2. Estimate (1/2 + 1/2) / (1 + 1/2) = 2/3.
+    assert sd["estimate_pp"] == pytest.approx(200 / 3)
+    assert sd["n_games"] == 2 and sd["n_strata"] == 2

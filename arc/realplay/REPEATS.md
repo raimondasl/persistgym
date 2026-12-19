@@ -95,3 +95,13 @@ did nothing, does it try that move again more often once that try has left its c
 ## Outputs
 `uv run python -m arc.realplay.repeats` writes `results/realplay_repeats/<UTC>/summary.json`,
 `summary.md` and `meta.json`, and the rows to `results/raw/realplay_repeats/<UTC>/rows.csv`.
+
+## Added on 2026-12-18 after the first committed run
+A review of the text pointed out that, at one window size, the just-dropped rows come one to five
+steps later after their try than the just-in-view rows, so H1 and H2 alone do not separate the
+window's edge from the time since the try. Two readings were added to the script before its
+second run, and they do not change H1 to H6:
+- **The rate at each margin** from -6 to 6. Margins 0 and -1 are one step apart in time.
+- **The same distance.** Rows 2 to 13 steps after their try, with the try's step in view (margin 0
+  or more) against dropped (below 0). Strata are (game, distance), so the two sides differ in the
+  window's size, not in the time since the try. The estimate and its interval are as H2's.

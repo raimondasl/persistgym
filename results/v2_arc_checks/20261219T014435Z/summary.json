@@ -1,0 +1,984 @@
+{
+  "generated_utc": "2026-12-19T01:44:35+00:00",
+  "git_commit": "b35dbd76f9387840bacdf6f1e22fcc7b00794f1b",
+  "git_dirty": false,
+  "status": "DESCRIPTIVE",
+  "method_written": "2026-12-18, after every ARC path run and preprint v1 were known (module docstring)",
+  "inputs": {
+    "results_root": "results",
+    "raw_root": ".../results/raw",
+    "h4_output": "results/arc_h4/20261012T174002Z",
+    "h4_sha256": "cc83d3dfc6b89451fca8ecd49d057fd1df530a96892d6c7818cc1ceaedcb8b94",
+    "arc_path_folders": [
+      "20261006T144656Z-S4-cd82-s1",
+      "20261006T171726Z-S0-ft09-s1",
+      "20261007T133444Z-S4-sb26-s1",
+      "20261007T143700Z-S0-sb26-s1",
+      "20261008T013832Z-S0-cd82-s1",
+      "20261008T134155Z-S0-r11l-s1",
+      "20261008T212807Z-S4-r11l-s1",
+      "20261009T020602Z-S4-ft09-s1",
+      "20261009T030646Z-S0-ft09-s101",
+      "20261010T005046Z-S1-sb26-s1",
+      "20261010T020247Z-S2-ft09-s1",
+      "20261010T030159Z-S2-ft09-s101",
+      "20261010T071105Z-S1-ft09-s1",
+      "20261010T084933Z-S2-r11l-s1",
+      "20261010T103451Z-S2-r11l-s101",
+      "20261010T202129Z-S2-ft09-s201",
+      "20261011T030015Z-S1-cd82-s1",
+      "20261011T053855Z-S1-cd82-s101",
+      "20261011T105637Z-S2-cd82-s1",
+      "20261011T205715Z-S1-r11l-s1",
+      "20261012T150200Z-S2-sb26-s1"
+    ],
+    "runs": {
+      "20261006T144656Z-S4-cd82-s1": {
+        "sha256": "d207d1e3812a28fc8e7402a107754f388f384a157b4bed7c004e1bae8b3a8127",
+        "n_step_files": 206
+      },
+      "20261006T171726Z-S0-ft09-s1": {
+        "sha256": "cbc7a8759f75cbcdcc7588b54dadc71b46f922695b73fb2851f95f018b831ab6",
+        "n_step_files": 236
+      },
+      "20261007T133444Z-S4-sb26-s1": {
+        "sha256": "34a77262462054812722f2a4d3b7fd1a755bfe1d80c48313dc3f5b661010e011",
+        "n_step_files": 138
+      },
+      "20261007T143700Z-S0-sb26-s1": {
+        "sha256": "5e2f3c9314769aa46144bd4d31e8c11befb555c3bfc1d0070cffacd0657b0b38",
+        "n_step_files": 238
+      },
+      "20261008T013832Z-S0-cd82-s1": {
+        "sha256": "dd9e03e9684c185732a2f3079fdb1a3068f8a736a8a5ff90969224432209cab1",
+        "n_step_files": 235
+      },
+      "20261008T134155Z-S0-r11l-s1": {
+        "sha256": "c17d12cffab920a65cedb38f5bbd9f56bd459b5651a4855bbfed077ba9849359",
+        "n_step_files": 365
+      },
+      "20261008T212807Z-S4-r11l-s1": {
+        "sha256": "9fa8d7b41227b9801485b5e790d3426b476cb61b052201713b2b5aa16697a82c",
+        "n_step_files": 281
+      },
+      "20261009T020602Z-S4-ft09-s1": {
+        "sha256": "4c3980d387b1a187228f55d8e9b3169626aa0950f4d44b7b4f9800c07fb095a9",
+        "n_step_files": 112
+      },
+      "20261009T030646Z-S0-ft09-s101": {
+        "sha256": "c430a785aa6adce5213ff8879cad1a1a8512a17a82304f92201985e2bc9b27ef",
+        "n_step_files": 214
+      },
+      "20261010T005046Z-S1-sb26-s1": {
+        "sha256": "0349676393b69037a03d7012f96307c10f4f83b168f1e7b8bdfe8da55ff40e2c",
+        "n_step_files": 131
+      },
+      "20261010T020247Z-S2-ft09-s1": {
+        "sha256": "6c60a5465b1a903b0bacab7d46ff8e0021693b6dbb10adcb14644fe3c788299a",
+        "n_step_files": 49
+      },
+      "20261010T030159Z-S2-ft09-s101": {
+        "sha256": "781091e87d20005f04b4e3072072487cb29e0bc92d14e6a1c81f15d591c527f2",
+        "n_step_files": 112
+      },
+      "20261010T071105Z-S1-ft09-s1": {
+        "sha256": "7b5ea9c0cbc377f35e882bc32e4ec32f1151d9f94b5a55f81a97f7d0beb86827",
+        "n_step_files": 92
+      },
+      "20261010T084933Z-S2-r11l-s1": {
+        "sha256": "756d74897af7998255e4eab0636cff5d6ed8b9a7e4639cb309ae2c078ad47eba",
+        "n_step_files": 28
+      },
+      "20261010T103451Z-S2-r11l-s101": {
+        "sha256": "57de5a2607f92fbc2610cd5fd498fdcde78856910fc1b02534264c22c7892d6d",
+        "n_step_files": 286
+      },
+      "20261010T202129Z-S2-ft09-s201": {
+        "sha256": "34899e55e422e68b9fb841fd1453a989c3865953dbec6cc169bf2802d884e5fe",
+        "n_step_files": 219
+      },
+      "20261011T030015Z-S1-cd82-s1": {
+        "sha256": "808ee081ff22e6a52bee92cce28f3fa6f2c6cf33509f3fda192f1a1e316faa2a",
+        "n_step_files": 87
+      },
+      "20261011T053855Z-S1-cd82-s101": {
+        "sha256": "4114f2f806d2e5cf3077b0f71af1fb98bc1ea67a515b01c1bf842d7526ceed2d",
+        "n_step_files": 210
+      },
+      "20261011T105637Z-S2-cd82-s1": {
+        "sha256": "a0bad2852d841ee0aac35b65b178f56fc0ac75ce92507546d298946147bc38a9",
+        "n_step_files": 297
+      },
+      "20261011T205715Z-S1-r11l-s1": {
+        "sha256": "8d9da4e7308e470ad073f8136ce698a225bc2898bc031737ebb0693b52bf4132",
+        "n_step_files": 325
+      },
+      "20261012T150200Z-S2-sb26-s1": {
+        "sha256": "ae75a7b65d489dca9b265b70f0cbdf612852eac8edd4c9825f6c1bc9e7a5223e",
+        "n_step_files": 175
+      }
+    }
+  },
+  "path_games": [
+    "FT09",
+    "SB26",
+    "R11L",
+    "CD82"
+  ],
+  "counted_runs": {
+    "S0": {
+      "FT09": "20261009T030646Z-S0-ft09-s101",
+      "SB26": "20261007T143700Z-S0-sb26-s1",
+      "R11L": "20261008T134155Z-S0-r11l-s1",
+      "CD82": "20261008T013832Z-S0-cd82-s1"
+    },
+    "S1": {
+      "FT09": "20261010T071105Z-S1-ft09-s1",
+      "SB26": "20261010T005046Z-S1-sb26-s1",
+      "R11L": "20261011T205715Z-S1-r11l-s1",
+      "CD82": "20261011T053855Z-S1-cd82-s101"
+    },
+    "S2": {
+      "FT09": "20261010T202129Z-S2-ft09-s201",
+      "SB26": "20261012T150200Z-S2-sb26-s1",
+      "R11L": "20261010T103451Z-S2-r11l-s101",
+      "CD82": "20261011T105637Z-S2-cd82-s1"
+    },
+    "S4": {
+      "FT09": "20261009T020602Z-S4-ft09-s1",
+      "SB26": "20261007T133444Z-S4-sb26-s1",
+      "R11L": "20261008T212807Z-S4-r11l-s1",
+      "CD82": "20261006T144656Z-S4-cd82-s1"
+    }
+  },
+  "replaced_runs": [
+    "20261006T171726Z-S0-ft09-s1",
+    "20261010T020247Z-S2-ft09-s1",
+    "20261010T030159Z-S2-ft09-s101",
+    "20261010T084933Z-S2-r11l-s1",
+    "20261011T030015Z-S1-cd82-s1"
+  ],
+  "skipped": [],
+  "unusable": {
+    "per_config": {
+      "S0": {
+        "runs": [
+          "20261007T143700Z-S0-sb26-s1",
+          "20261008T013832Z-S0-cd82-s1",
+          "20261008T134155Z-S0-r11l-s1",
+          "20261009T030646Z-S0-ft09-s101"
+        ],
+        "n_runs": 4,
+        "steps": 1052,
+        "unusable": 21,
+        "parse": 14,
+        "api": 7,
+        "calls": 1073,
+        "rate": 0.019571
+      },
+      "S1": {
+        "runs": [
+          "20261010T005046Z-S1-sb26-s1",
+          "20261010T071105Z-S1-ft09-s1",
+          "20261011T053855Z-S1-cd82-s101",
+          "20261011T205715Z-S1-r11l-s1"
+        ],
+        "n_runs": 4,
+        "steps": 758,
+        "unusable": 22,
+        "parse": 11,
+        "api": 11,
+        "calls": 780,
+        "rate": 0.028205
+      },
+      "S2": {
+        "runs": [
+          "20261010T103451Z-S2-r11l-s101",
+          "20261010T202129Z-S2-ft09-s201",
+          "20261011T105637Z-S2-cd82-s1",
+          "20261012T150200Z-S2-sb26-s1"
+        ],
+        "n_runs": 4,
+        "steps": 977,
+        "unusable": 17,
+        "parse": 8,
+        "api": 9,
+        "calls": 994,
+        "rate": 0.017103
+      },
+      "S4": {
+        "runs": [
+          "20261006T144656Z-S4-cd82-s1",
+          "20261007T133444Z-S4-sb26-s1",
+          "20261008T212807Z-S4-r11l-s1",
+          "20261009T020602Z-S4-ft09-s1"
+        ],
+        "n_runs": 4,
+        "steps": 737,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 737,
+        "rate": 0.0
+      }
+    },
+    "replaced_per_config": {
+      "S0": {
+        "runs": [
+          "20261006T171726Z-S0-ft09-s1"
+        ],
+        "n_runs": 1,
+        "steps": 236,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 236,
+        "rate": 0.0
+      },
+      "S1": {
+        "runs": [
+          "20261011T030015Z-S1-cd82-s1"
+        ],
+        "n_runs": 1,
+        "steps": 87,
+        "unusable": 12,
+        "parse": 9,
+        "api": 3,
+        "calls": 99,
+        "rate": 0.121212
+      },
+      "S2": {
+        "runs": [
+          "20261010T020247Z-S2-ft09-s1",
+          "20261010T030159Z-S2-ft09-s101",
+          "20261010T084933Z-S2-r11l-s1"
+        ],
+        "n_runs": 3,
+        "steps": 189,
+        "unusable": 1,
+        "parse": 0,
+        "api": 1,
+        "calls": 190,
+        "rate": 0.005263
+      }
+    },
+    "per_run": [
+      {
+        "run_id": "20261006T144656Z-S4-cd82-s1",
+        "game": "CD82",
+        "config": "S4",
+        "counted": true,
+        "steps": 206,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 206,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261006T171726Z-S0-ft09-s1",
+        "game": "FT09",
+        "config": "S0",
+        "counted": false,
+        "steps": 236,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 236,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261007T133444Z-S4-sb26-s1",
+        "game": "SB26",
+        "config": "S4",
+        "counted": true,
+        "steps": 138,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 138,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261007T143700Z-S0-sb26-s1",
+        "game": "SB26",
+        "config": "S0",
+        "counted": true,
+        "steps": 238,
+        "unusable": 8,
+        "parse": 7,
+        "api": 1,
+        "calls": 246,
+        "rate": 0.03252,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261008T013832Z-S0-cd82-s1",
+        "game": "CD82",
+        "config": "S0",
+        "counted": true,
+        "steps": 235,
+        "unusable": 8,
+        "parse": 4,
+        "api": 4,
+        "calls": 243,
+        "rate": 0.032922,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261008T134155Z-S0-r11l-s1",
+        "game": "R11L",
+        "config": "S0",
+        "counted": true,
+        "steps": 365,
+        "unusable": 1,
+        "parse": 1,
+        "api": 0,
+        "calls": 366,
+        "rate": 0.002732,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261008T212807Z-S4-r11l-s1",
+        "game": "R11L",
+        "config": "S4",
+        "counted": true,
+        "steps": 281,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 281,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261009T020602Z-S4-ft09-s1",
+        "game": "FT09",
+        "config": "S4",
+        "counted": true,
+        "steps": 112,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 112,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261009T030646Z-S0-ft09-s101",
+        "game": "FT09",
+        "config": "S0",
+        "counted": true,
+        "steps": 214,
+        "unusable": 4,
+        "parse": 2,
+        "api": 2,
+        "calls": 218,
+        "rate": 0.018349,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T005046Z-S1-sb26-s1",
+        "game": "SB26",
+        "config": "S1",
+        "counted": true,
+        "steps": 131,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 131,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T020247Z-S2-ft09-s1",
+        "game": "FT09",
+        "config": "S2",
+        "counted": false,
+        "steps": 49,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 49,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T030159Z-S2-ft09-s101",
+        "game": "FT09",
+        "config": "S2",
+        "counted": false,
+        "steps": 112,
+        "unusable": 1,
+        "parse": 0,
+        "api": 1,
+        "calls": 113,
+        "rate": 0.00885,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T071105Z-S1-ft09-s1",
+        "game": "FT09",
+        "config": "S1",
+        "counted": true,
+        "steps": 92,
+        "unusable": 1,
+        "parse": 1,
+        "api": 0,
+        "calls": 93,
+        "rate": 0.010753,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T084933Z-S2-r11l-s1",
+        "game": "R11L",
+        "config": "S2",
+        "counted": false,
+        "steps": 28,
+        "unusable": 0,
+        "parse": 0,
+        "api": 0,
+        "calls": 28,
+        "rate": 0.0,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T103451Z-S2-r11l-s101",
+        "game": "R11L",
+        "config": "S2",
+        "counted": true,
+        "steps": 286,
+        "unusable": 3,
+        "parse": 2,
+        "api": 1,
+        "calls": 289,
+        "rate": 0.010381,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261010T202129Z-S2-ft09-s201",
+        "game": "FT09",
+        "config": "S2",
+        "counted": true,
+        "steps": 219,
+        "unusable": 1,
+        "parse": 1,
+        "api": 0,
+        "calls": 220,
+        "rate": 0.004545,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261011T030015Z-S1-cd82-s1",
+        "game": "CD82",
+        "config": "S1",
+        "counted": false,
+        "steps": 87,
+        "unusable": 12,
+        "parse": 9,
+        "api": 3,
+        "calls": 99,
+        "rate": 0.121212,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261011T053855Z-S1-cd82-s101",
+        "game": "CD82",
+        "config": "S1",
+        "counted": true,
+        "steps": 210,
+        "unusable": 14,
+        "parse": 7,
+        "api": 7,
+        "calls": 224,
+        "rate": 0.0625,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261011T105637Z-S2-cd82-s1",
+        "game": "CD82",
+        "config": "S2",
+        "counted": true,
+        "steps": 297,
+        "unusable": 12,
+        "parse": 5,
+        "api": 7,
+        "calls": 309,
+        "rate": 0.038835,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261011T205715Z-S1-r11l-s1",
+        "game": "R11L",
+        "config": "S1",
+        "counted": true,
+        "steps": 325,
+        "unusable": 7,
+        "parse": 3,
+        "api": 4,
+        "calls": 332,
+        "rate": 0.021084,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      },
+      {
+        "run_id": "20261012T150200Z-S2-sb26-s1",
+        "game": "SB26",
+        "config": "S2",
+        "counted": true,
+        "steps": 175,
+        "unusable": 1,
+        "parse": 0,
+        "api": 1,
+        "calls": 176,
+        "rate": 0.005682,
+        "log_steps_agree": true,
+        "unmatched_phrase_lines": 0
+      }
+    ],
+    "v1": {
+      "stated": {
+        "S1": 22,
+        "S2": 17,
+        "S4": 0,
+        "S4 steps": 737
+      },
+      "found": {
+        "S1": 22,
+        "S2": 17,
+        "S4": 0,
+        "S4 steps": 737
+      },
+      "each": {
+        "S1": true,
+        "S2": true,
+        "S4": true,
+        "S4 steps": true
+      },
+      "reproduced": true
+    },
+    "checks": {
+      "log_steps_agree": true,
+      "unmatched_phrase_lines": 0
+    }
+  },
+  "reasoning": {
+    "r11l_s0": {
+      "run_id": "20261008T134155Z-S0-r11l-s1",
+      "game": "R11L",
+      "config": "S0",
+      "counted": true,
+      "steps": 365,
+      "last_step": 365,
+      "null_replies": 4,
+      "reasoning_format": 326,
+      "first_reasoning_format_step": 36,
+      "last_reasoning_format_step": 365,
+      "steps_from_first": 330,
+      "reasoning_format_from_first": 326,
+      "no_reasoning_tokens": 329,
+      "no_reasoning_tokens_from_first": 329,
+      "reasoning_format_without_reasoning_tokens": 325
+    },
+    "other_counted": [
+      {
+        "run_id": "20261006T144656Z-S4-cd82-s1",
+        "game": "CD82",
+        "config": "S4",
+        "counted": true,
+        "steps": 206,
+        "last_step": 206,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 0,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261007T133444Z-S4-sb26-s1",
+        "game": "SB26",
+        "config": "S4",
+        "counted": true,
+        "steps": 138,
+        "last_step": 138,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 0,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261007T143700Z-S0-sb26-s1",
+        "game": "SB26",
+        "config": "S0",
+        "counted": true,
+        "steps": 238,
+        "last_step": 238,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 4,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261008T013832Z-S0-cd82-s1",
+        "game": "CD82",
+        "config": "S0",
+        "counted": true,
+        "steps": 235,
+        "last_step": 235,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 0,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261008T212807Z-S4-r11l-s1",
+        "game": "R11L",
+        "config": "S4",
+        "counted": true,
+        "steps": 281,
+        "last_step": 281,
+        "null_replies": 4,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 4,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261009T020602Z-S4-ft09-s1",
+        "game": "FT09",
+        "config": "S4",
+        "counted": true,
+        "steps": 112,
+        "last_step": 112,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 0,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261009T030646Z-S0-ft09-s101",
+        "game": "FT09",
+        "config": "S0",
+        "counted": true,
+        "steps": 214,
+        "last_step": 214,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 2,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261010T005046Z-S1-sb26-s1",
+        "game": "SB26",
+        "config": "S1",
+        "counted": true,
+        "steps": 131,
+        "last_step": 131,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 5,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261010T071105Z-S1-ft09-s1",
+        "game": "FT09",
+        "config": "S1",
+        "counted": true,
+        "steps": 92,
+        "last_step": 92,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 7,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261010T103451Z-S2-r11l-s101",
+        "game": "R11L",
+        "config": "S2",
+        "counted": true,
+        "steps": 286,
+        "last_step": 286,
+        "null_replies": 4,
+        "reasoning_format": 7,
+        "first_reasoning_format_step": 56,
+        "last_reasoning_format_step": 267,
+        "steps_from_first": 231,
+        "reasoning_format_from_first": 7,
+        "no_reasoning_tokens": 9,
+        "no_reasoning_tokens_from_first": 9,
+        "reasoning_format_without_reasoning_tokens": 5
+      },
+      {
+        "run_id": "20261010T202129Z-S2-ft09-s201",
+        "game": "FT09",
+        "config": "S2",
+        "counted": true,
+        "steps": 219,
+        "last_step": 219,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 10,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261011T053855Z-S1-cd82-s101",
+        "game": "CD82",
+        "config": "S1",
+        "counted": true,
+        "steps": 210,
+        "last_step": 210,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 6,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261011T105637Z-S2-cd82-s1",
+        "game": "CD82",
+        "config": "S2",
+        "counted": true,
+        "steps": 297,
+        "last_step": 297,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 9,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261011T205715Z-S1-r11l-s1",
+        "game": "R11L",
+        "config": "S1",
+        "counted": true,
+        "steps": 325,
+        "last_step": 325,
+        "null_replies": 4,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 7,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261012T150200Z-S2-sb26-s1",
+        "game": "SB26",
+        "config": "S2",
+        "counted": true,
+        "steps": 175,
+        "last_step": 175,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 1,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      }
+    ],
+    "other_counted_all_zero": false,
+    "other_counted_nonzero": [
+      "20261010T103451Z-S2-r11l-s101"
+    ],
+    "replaced": [
+      {
+        "run_id": "20261006T171726Z-S0-ft09-s1",
+        "game": "FT09",
+        "config": "S0",
+        "counted": false,
+        "steps": 236,
+        "last_step": 236,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 32,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261010T020247Z-S2-ft09-s1",
+        "game": "FT09",
+        "config": "S2",
+        "counted": false,
+        "steps": 49,
+        "last_step": 49,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 2,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261010T030159Z-S2-ft09-s101",
+        "game": "FT09",
+        "config": "S2",
+        "counted": false,
+        "steps": 112,
+        "last_step": 112,
+        "null_replies": 0,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 2,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261010T084933Z-S2-r11l-s1",
+        "game": "R11L",
+        "config": "S2",
+        "counted": false,
+        "steps": 28,
+        "last_step": 28,
+        "null_replies": 1,
+        "reasoning_format": 0,
+        "first_reasoning_format_step": null,
+        "last_reasoning_format_step": null,
+        "steps_from_first": 0,
+        "reasoning_format_from_first": 0,
+        "no_reasoning_tokens": 1,
+        "no_reasoning_tokens_from_first": 0,
+        "reasoning_format_without_reasoning_tokens": 0
+      },
+      {
+        "run_id": "20261011T030015Z-S1-cd82-s1",
+        "game": "CD82",
+        "config": "S1",
+        "counted": false,
+        "steps": 87,
+        "last_step": 87,
+        "null_replies": 0,
+        "reasoning_format": 1,
+        "first_reasoning_format_step": 36,
+        "last_reasoning_format_step": 36,
+        "steps_from_first": 52,
+        "reasoning_format_from_first": 1,
+        "no_reasoning_tokens": 3,
+        "no_reasoning_tokens_from_first": 3,
+        "reasoning_format_without_reasoning_tokens": 0
+      }
+    ]
+  },
+  "loss_share": {
+    "games": [
+      "FT09",
+      "SB26",
+      "R11L",
+      "CD82"
+    ],
+    "G": 62.58885231286553,
+    "sigma_loss": 0.8602460499557165,
+    "r11l_rhae": {
+      "S0": 6.453797090520628,
+      "S1": 11.207346342481477
+    },
+    "terms": {
+      "FT09": 0.32708679458114287,
+      "SB26": 0.3776855200787166,
+      "R11L": 0.01898720409586312,
+      "CD82": 0.1364865311999939
+    },
+    "r11l_term": 0.01898720409586312,
+    "sigma_loss_without_r11l_term": 0.8412588458598533,
+    "G_r11l_left_out": 80.84116401875615,
+    "sigma_loss_r11l_left_out": 0.8684259856888061,
+    "checks": {
+      "G": true,
+      "sigma_loss": true,
+      "terms_sum": true,
+      "G_left_out": true
+    }
+  }
+}

@@ -2950,3 +2950,29 @@ approved_block: 11-r16 | experiments: arc_repeat | max_usd: 580
 - **Not tried:** a real online run of this experiment, and a real restart or sleep of the PC during one. The first run is the test of the first.
 
 **Approval.** The researcher's merge of the pull request that adds this entry adopts R16 and PLAN A17, raises phase 1b's cap to $1,210 and approves block `11-r16` ($580). The pull request itself is $0.
+
+## 2026-12-18: The list for preprint v2: repeated moves at the edge of the Standard window, and corrections to v1
+**The decision** (the researcher, 2026-12-18: "You can do the two free preprint v2 items too"). A $0 review of 2026-12-16 proposed both. The draft's exact sentences stay with the draft, as the list's rule says (entry of 2026-11-10). They are sections 11 and 12 of the private list.
+
+**Item 1, exploratory: repeated moves at the edge of the window** (for the real-play section of the entry of 2026-11-28). In ARC's published Standard recordings, a run often comes back to a screen where it has already tried a move that changed nothing. The item reports whether the run tries that move again, by where its latest failed try stands against the measured window.
+- **The definitions** are in `arc/realplay/REPEATS.md`, written on 2026-12-18 before the committed count. A rough count by scratch scripts on 2026-12-16 came first, so the test was chosen after the recordings had been looked at.
+- **The count** (`arc/realplay/repeats.py`, run `results/realplay_repeats/20261219T014256Z/`, 136 Standard recordings in 6 configurations, 73,253 calls, 72,962 of them measured):
+  - When the latest failed try was among the three oldest steps still in view, the run repeated the move in 33 of 2,822 cases (1.2%). When it was among the three steps dropped most recently, it did so in 267 of 1,723 (15.5%).
+  - For the same run, screen and move on both sides of the edge, the difference is +18.3 points (95% interval over games, 12.2 to 24.0), in 15 games: 13 above zero, none below and two at zero.
+  - Without the five games with the most such repeats: +10.3 points (6.8 to 14.0), in 10 games.
+  - Moves repeated after their latest failed try had been dropped are 2.8% of the Standard calls (2,068 of 73,253).
+- **A blind count.** An agent that saw only `REPEATS.md` wrote its own count. It gave the same values for every headline number.
+- **What it does not show:** that these repeats cost levels, or explain any part of the gap between harnesses; that the runs kept no other memory of the try, such as in their notes; hidden state, since "changed nothing" is read from the screen; anything about the Provider Adapter, whose context is not measured here.
+- **The D10 fit** for Gemini 3.8 Flash at high now includes one more recording than route A's run of 2026-11-29: the public G50T recording cached on 2026-11-30. The other five configurations' fits are the same as route A's.
+
+**Item 2: corrections and narrowed claims in v1.** All are changes of wording, with new numbers from committed outputs.
+- **The abstract.** The shares of 43% and 57% go. The abstract says that summarizing old turns, with the notes invitation kept, recovers 54 of the gap's 63 points. It says that the notes and replay steps rest on two of the four games and on one counted run per configuration and game. If amendment R16 runs, its registered outcome sentence replaces that clause.
+- **Visible reasoning in R11L's S0 run.** From step 36 on, the model wrote its reasoning into its visible replies, in 326 of the run's last 330 replies, and the harness sent them back as any reply. R11L adds 0.019 to σ~loss~'s 0.860 (`analysis/v2_arc_checks.py`, run `results/v2_arc_checks/20261219T014435Z/`). Seven replies of the counted R11L S2 run had the same form.
+- **Unusable replies in S0.** v1 counted them in S1 (22) and S2 (17) and not in S0. S0 returned 21 in 1,073 calls (2.0%), against 22 in 780 (2.8%) in S1 and 17 in 994 (1.7%) in S2, and none in S4. So they also occur without compaction. The same run reproduces v1's counts.
+- **Caching.** "Dropping turns breaks prompt caching" becomes a statement about this window, which drops turns at nearly every step once full. The block window's result is already on the list (R12).
+- **The notes cell.** W-n-0 succeeded in 43 of 43 episodes whose notes held the fact and in 14 of 157 (8.9%) of the rest (`results/persistgym_h1h3/20261010T232227Z/`).
+- **H1's scope.** The heading says "in this probe". §1 adds that the assumption can also fail when information could be looked up but is not. The probe's section says that its lookup is an easy case: the system prompt names the lookup and says that requests depend on earlier records, the request names what it needs, a lookup shows the record again word for word, and the request waits for it.
+
+**Checks.** @@CHECKS@@
+
+**Approval.** The researcher's merge of the pull request that adds this entry puts both items on the list. It adds no spending approval. The pull request is $0.

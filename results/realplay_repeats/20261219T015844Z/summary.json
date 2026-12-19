@@ -1,0 +1,634 @@
+{
+  "definitions": "arc/realplay/REPEATS.md",
+  "definitions_sha256": "e7a39ebed27308ef0a5214fb6a5a7274a9f969ed22269ea13af0b7b3648e1d7c",
+  "exploratory": true,
+  "coverage": {
+    "recordings_in_cache": 247,
+    "recordings_provider_adapter_not_read": 111,
+    "recordings_unknown_config_not_read": 0,
+    "recordings_read": 136,
+    "standard_runs": 136,
+    "games": 25,
+    "configurations": 6,
+    "lines": 74499,
+    "lines_without_frame": 0,
+    "calls": 73253,
+    "calls_measured": 72962,
+    "calls_not_measured": 291,
+    "calls_measured_non_monotone": 19,
+    "noop_tries": 9202,
+    "returns": 12892,
+    "returns_measured": 12862,
+    "rows": 28066,
+    "rows_just_in_view": 2822,
+    "rows_just_dropped": 1723,
+    "rows_other_margins": 23521,
+    "rows_non_monotone": 19,
+    "games_with_rows": 24
+  },
+  "h1": {
+    "just_in_view": {
+      "rows": 2822,
+      "repeats": 33,
+      "rate": 0.011693834160170093
+    },
+    "just_dropped": {
+      "rows": 1723,
+      "repeats": 267,
+      "rate": 0.15496227510156704
+    }
+  },
+  "h2": {
+    "estimate_pp": 18.29417718072335,
+    "ci95_pp": [
+      12.195857095050767,
+      24.005064731237965
+    ],
+    "n_games": 15,
+    "games": [
+      "bp35-0a0ad940",
+      "cd82-fb555c5d",
+      "dc22-fdcac232",
+      "ft09-0d8bbf25",
+      "g50t-5849a774",
+      "ka59-38d34dbb",
+      "lf52-271a04aa",
+      "m0r0-492f87ba",
+      "s5i5-18d95033",
+      "sb26-7fbdac44",
+      "sk48-d8078629",
+      "sp80-589a99af",
+      "su15-1944f8ab",
+      "tn36-ef4dde99",
+      "vc33-5430563c"
+    ],
+    "n_strata": 392,
+    "n_rows_in_strata": 2850,
+    "bootstrap": {
+      "seed": 20261218,
+      "resamples": 10000,
+      "percentiles": [
+        2.5,
+        97.5
+      ]
+    }
+  },
+  "h3": {
+    "n_games": 15,
+    "above_0": 13,
+    "below_0": 0,
+    "exactly_0": 2,
+    "per_game": {
+      "bp35-0a0ad940": {
+        "estimate_pp": 13.574891553967849,
+        "n_strata": 11,
+        "weight": 9.33095238095238,
+        "just_in_view": {
+          "rows": 42,
+          "repeats": 0,
+          "rate": 0.0
+        },
+        "just_dropped": {
+          "rows": 25,
+          "repeats": 3,
+          "rate": 0.12
+        }
+      },
+      "cd82-fb555c5d": {
+        "estimate_pp": 23.33761101000882,
+        "n_strata": 43,
+        "weight": 71.16482614607615,
+        "just_in_view": {
+          "rows": 308,
+          "repeats": 5,
+          "rate": 0.016233766233766232
+        },
+        "just_dropped": {
+          "rows": 180,
+          "repeats": 37,
+          "rate": 0.20555555555555555
+        }
+      },
+      "dc22-fdcac232": {
+        "estimate_pp": 12.700601113991066,
+        "n_strata": 58,
+        "weight": 43.173809523809524,
+        "just_in_view": {
+          "rows": 322,
+          "repeats": 3,
+          "rate": 0.009316770186335404
+        },
+        "just_dropped": {
+          "rows": 241,
+          "repeats": 17,
+          "rate": 0.07053941908713693
+        }
+      },
+      "ft09-0d8bbf25": {
+        "estimate_pp": 22.471910112359552,
+        "n_strata": 4,
+        "weight": 4.45,
+        "just_in_view": {
+          "rows": 10,
+          "repeats": 0,
+          "rate": 0.0
+        },
+        "just_dropped": {
+          "rows": 10,
+          "repeats": 2,
+          "rate": 0.2
+        }
+      },
+      "g50t-5849a774": {
+        "estimate_pp": 54.58830923947203,
+        "n_strata": 8,
+        "weight": 9.642424242424243,
+        "just_in_view": {
+          "rows": 84,
+          "repeats": 2,
+          "rate": 0.023809523809523808
+        },
+        "just_dropped": {
+          "rows": 64,
+          "repeats": 24,
+          "rate": 0.375
+        }
+      },
+      "ka59-38d34dbb": {
+        "estimate_pp": 0.0,
+        "n_strata": 1,
+        "weight": 0.75,
+        "just_in_view": {
+          "rows": 11,
+          "repeats": 0,
+          "rate": 0.0
+        },
+        "just_dropped": {
+          "rows": 9,
+          "repeats": 1,
+          "rate": 0.1111111111111111
+        }
+      },
+      "lf52-271a04aa": {
+        "estimate_pp": 13.430347096530452,
+        "n_strata": 98,
+        "weight": 209.89711986178435,
+        "just_in_view": {
+          "rows": 874,
+          "repeats": 10,
+          "rate": 0.011441647597254004
+        },
+        "just_dropped": {
+          "rows": 404,
+          "repeats": 47,
+          "rate": 0.11633663366336634
+        }
+      },
+      "m0r0-492f87ba": {
+        "estimate_pp": 6.248027769012307,
+        "n_strata": 10,
+        "weight": 9.603030303030303,
+        "just_in_view": {
+          "rows": 51,
+          "repeats": 1,
+          "rate": 0.0196078431372549
+        },
+        "just_dropped": {
+          "rows": 41,
+          "repeats": 6,
+          "rate": 0.14634146341463414
+        }
+      },
+      "s5i5-18d95033": {
+        "estimate_pp": 4.0500736377025035,
+        "n_strata": 18,
+        "weight": 20.575757575757574,
+        "just_in_view": {
+          "rows": 100,
+          "repeats": 1,
+          "rate": 0.01
+        },
+        "just_dropped": {
+          "rows": 32,
+          "repeats": 2,
+          "rate": 0.0625
+        }
+      },
+      "sb26-7fbdac44": {
+        "estimate_pp": 0.0,
+        "n_strata": 1,
+        "weight": 0.75,
+        "just_in_view": {
+          "rows": 43,
+          "repeats": 0,
+          "rate": 0.0
+        },
+        "just_dropped": {
+          "rows": 1,
+          "repeats": 0,
+          "rate": 0.0
+        }
+      },
+      "sk48-d8078629": {
+        "estimate_pp": 6.819109840751327,
+        "n_strata": 14,
+        "weight": 20.408333333333335,
+        "just_in_view": {
+          "rows": 64,
+          "repeats": 3,
+          "rate": 0.046875
+        },
+        "just_dropped": {
+          "rows": 36,
+          "repeats": 3,
+          "rate": 0.08333333333333333
+        }
+      },
+      "sp80-589a99af": {
+        "estimate_pp": 45.16129032258065,
+        "n_strata": 4,
+        "weight": 2.5833333333333335,
+        "just_in_view": {
+          "rows": 41,
+          "repeats": 2,
+          "rate": 0.04878048780487805
+        },
+        "just_dropped": {
+          "rows": 19,
+          "repeats": 5,
+          "rate": 0.2631578947368421
+        }
+      },
+      "su15-1944f8ab": {
+        "estimate_pp": 26.13504659223542,
+        "n_strata": 89,
+        "weight": 182.6635753867149,
+        "just_in_view": {
+          "rows": 508,
+          "repeats": 6,
+          "rate": 0.011811023622047244
+        },
+        "just_dropped": {
+          "rows": 450,
+          "repeats": 93,
+          "rate": 0.20666666666666667
+        }
+      },
+      "tn36-ef4dde99": {
+        "estimate_pp": 10.1324752678602,
+        "n_strata": 10,
+        "weight": 11.592460317460317,
+        "just_in_view": {
+          "rows": 82,
+          "repeats": 0,
+          "rate": 0.0
+        },
+        "just_dropped": {
+          "rows": 105,
+          "repeats": 21,
+          "rate": 0.2
+        }
+      },
+      "vc33-5430563c": {
+        "estimate_pp": 9.166092350103376,
+        "n_strata": 23,
+        "weight": 17.273809523809526,
+        "just_in_view": {
+          "rows": 251,
+          "repeats": 0,
+          "rate": 0.0
+        },
+        "just_dropped": {
+          "rows": 84,
+          "repeats": 5,
+          "rate": 0.05952380952380952
+        }
+      }
+    }
+  },
+  "h4": {
+    "removed": [
+      {
+        "game_id": "su15-1944f8ab",
+        "just_dropped_repeats": 93
+      },
+      {
+        "game_id": "lf52-271a04aa",
+        "just_dropped_repeats": 47
+      },
+      {
+        "game_id": "cd82-fb555c5d",
+        "just_dropped_repeats": 37
+      },
+      {
+        "game_id": "g50t-5849a774",
+        "just_dropped_repeats": 24
+      },
+      {
+        "game_id": "tn36-ef4dde99",
+        "just_dropped_repeats": 21
+      }
+    ],
+    "h1": {
+      "just_in_view": {
+        "rows": 966,
+        "repeats": 10,
+        "rate": 0.010351966873706004
+      },
+      "just_dropped": {
+        "rows": 520,
+        "repeats": 45,
+        "rate": 0.08653846153846154
+      }
+    },
+    "h2": {
+      "estimate_pp": 10.337549022818122,
+      "ci95_pp": [
+        6.819784678171642,
+        14.0379137992825
+      ],
+      "n_games": 10,
+      "games": [
+        "bp35-0a0ad940",
+        "dc22-fdcac232",
+        "ft09-0d8bbf25",
+        "ka59-38d34dbb",
+        "m0r0-492f87ba",
+        "s5i5-18d95033",
+        "sb26-7fbdac44",
+        "sk48-d8078629",
+        "sp80-589a99af",
+        "vc33-5430563c"
+      ],
+      "n_strata": 144,
+      "n_rows_in_strata": 609,
+      "bootstrap": {
+        "seed": 20261218,
+        "resamples": 10000,
+        "percentiles": [
+          2.5,
+          97.5
+        ]
+      }
+    }
+  },
+  "h5": {
+    "calls": 73253,
+    "numerator": 2068,
+    "share": 0.028230925695875937,
+    "repeat_calls": 2443,
+    "repeat_calls_in_view": 368,
+    "repeat_calls_not_measured": 7,
+    "calls_not_measured": 291
+  },
+  "h6": {
+    "anthropic-claude-opus-5-high": {
+      "runs": 25,
+      "calls": 10189,
+      "calls_measured": 10189,
+      "rows": 4856,
+      "just_in_view": {
+        "rows": 371,
+        "repeats": 10,
+        "rate": 0.026954177897574125
+      },
+      "just_dropped": {
+        "rows": 245,
+        "repeats": 39,
+        "rate": 0.15918367346938775
+      }
+    },
+    "google-gemini-3-8-flash-high": {
+      "runs": 11,
+      "calls": 2232,
+      "calls_measured": 1943,
+      "rows": 855,
+      "just_in_view": {
+        "rows": 97,
+        "repeats": 2,
+        "rate": 0.020618556701030927
+      },
+      "just_dropped": {
+        "rows": 72,
+        "repeats": 14,
+        "rate": 0.19444444444444445
+      }
+    },
+    "openai-gpt-6-1-sol-low": {
+      "runs": 25,
+      "calls": 10536,
+      "calls_measured": 10535,
+      "rows": 5157,
+      "just_in_view": {
+        "rows": 637,
+        "repeats": 7,
+        "rate": 0.01098901098901099
+      },
+      "just_dropped": {
+        "rows": 360,
+        "repeats": 65,
+        "rate": 0.18055555555555555
+      }
+    },
+    "openai-gpt-6-1-sol-medium": {
+      "runs": 25,
+      "calls": 15740,
+      "calls_measured": 15740,
+      "rows": 5514,
+      "just_in_view": {
+        "rows": 899,
+        "repeats": 9,
+        "rate": 0.010011123470522803
+      },
+      "just_dropped": {
+        "rows": 516,
+        "repeats": 96,
+        "rate": 0.18604651162790697
+      }
+    },
+    "openai-gpt-6-astra-high": {
+      "runs": 25,
+      "calls": 13976,
+      "calls_measured": 13975,
+      "rows": 4350,
+      "just_in_view": {
+        "rows": 254,
+        "repeats": 0,
+        "rate": 0.0
+      },
+      "just_dropped": {
+        "rows": 153,
+        "repeats": 9,
+        "rate": 0.058823529411764705
+      }
+    },
+    "openai-gpt-6-astra-low": {
+      "runs": 25,
+      "calls": 20580,
+      "calls_measured": 20580,
+      "rows": 7334,
+      "just_in_view": {
+        "rows": 564,
+        "repeats": 5,
+        "rate": 0.008865248226950355
+      },
+      "just_dropped": {
+        "rows": 377,
+        "repeats": 44,
+        "rate": 0.11671087533156499
+      }
+    }
+  },
+  "edge_checks": {
+    "by_margin": {
+      "-6": {
+        "rows": 266,
+        "repeats": 34,
+        "rate": 0.12781954887218044
+      },
+      "-5": {
+        "rows": 271,
+        "repeats": 32,
+        "rate": 0.11808118081180811
+      },
+      "-4": {
+        "rows": 362,
+        "repeats": 67,
+        "rate": 0.1850828729281768
+      },
+      "-3": {
+        "rows": 479,
+        "repeats": 77,
+        "rate": 0.16075156576200417
+      },
+      "-2": {
+        "rows": 500,
+        "repeats": 84,
+        "rate": 0.168
+      },
+      "-1": {
+        "rows": 744,
+        "repeats": 106,
+        "rate": 0.1424731182795699
+      },
+      "0": {
+        "rows": 1086,
+        "repeats": 12,
+        "rate": 0.011049723756906077
+      },
+      "1": {
+        "rows": 1017,
+        "repeats": 13,
+        "rate": 0.012782694198623401
+      },
+      "2": {
+        "rows": 719,
+        "repeats": 8,
+        "rate": 0.011126564673157162
+      },
+      "3": {
+        "rows": 568,
+        "repeats": 11,
+        "rate": 0.01936619718309859
+      },
+      "4": {
+        "rows": 834,
+        "repeats": 11,
+        "rate": 0.013189448441247002
+      },
+      "5": {
+        "rows": 769,
+        "repeats": 14,
+        "rate": 0.018205461638491547
+      },
+      "6": {
+        "rows": 526,
+        "repeats": 8,
+        "rate": 0.015209125475285171
+      }
+    },
+    "same_distance": {
+      "distances": [
+        2,
+        13
+      ],
+      "just_in_view": {
+        "rows": 7637,
+        "repeats": 225,
+        "rate": 0.029461830561738903
+      },
+      "just_dropped": {
+        "rows": 2971,
+        "repeats": 481,
+        "rate": 0.16189835072366207
+      },
+      "estimate_pp": 11.105411309105273,
+      "ci95_pp": [
+        8.151616658628688,
+        15.81687733859092
+      ],
+      "n_games": 16,
+      "n_strata": 71
+    }
+  },
+  "rules": {
+    "r1": {
+      "calls_not_measured": 291,
+      "returns_not_measured": 30,
+      "pairs_distance_2_or_more_not_measured": 33
+    },
+    "r2": {
+      "pairs_distance_1_left_out": 8864
+    }
+  },
+  "fits": {
+    "anthropic-claude-opus-5-high": {
+      "unit": "chars",
+      "ok": true,
+      "n_runs": 25,
+      "n_calls": 10500,
+      "n_fit_calls": 197,
+      "n_within": 197
+    },
+    "google-gemini-3-8-flash-high": {
+      "unit": "chars",
+      "ok": true,
+      "n_runs": 11,
+      "n_calls": 2257,
+      "n_fit_calls": 99,
+      "n_within": 85
+    },
+    "openai-gpt-6-1-sol-low": {
+      "unit": "visible_tokens",
+      "ok": true,
+      "n_runs": 25,
+      "n_calls": 10556,
+      "n_fit_calls": 210,
+      "n_within": 210
+    },
+    "openai-gpt-6-1-sol-medium": {
+      "unit": "visible_tokens",
+      "ok": true,
+      "n_runs": 25,
+      "n_calls": 15797,
+      "n_fit_calls": 209,
+      "n_within": 209
+    },
+    "openai-gpt-6-astra-high": {
+      "unit": "visible_tokens",
+      "ok": true,
+      "n_runs": 25,
+      "n_calls": 14034,
+      "n_fit_calls": 209,
+      "n_within": 209
+    },
+    "openai-gpt-6-astra-low": {
+      "unit": "visible_tokens",
+      "ok": true,
+      "n_runs": 25,
+      "n_calls": 20599,
+      "n_fit_calls": 205,
+      "n_within": 205
+    }
+  }
+}

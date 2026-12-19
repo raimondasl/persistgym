@@ -380,6 +380,37 @@ def test_simulate_plays_the_design_and_gives_the_null_one_truth(october, monkeyp
     assert all(x["p"] <= 0.15 for x in got["false_positive_all_configs_equal"].values())
 
 
+def test_a_start_of_the_order_plays_only_its_runs(october, monkeypatch):
+    """--first-runs 15: three runs per config on FT09 and two on CD82, in the simulation, the
+    cost and the calendar alike."""
+    logit = np.zeros((20, 4, 4, 8))
+    monkeypatch.setattr(rf, "draw_truths", lambda *a: (logit, logit, np.ones(20)))
+    monkeypatch.setattr(rf, "mixing", lambda *a: {})
+    played, read_all = [], rf.read_all
+    monkeypatch.setattr(rf, "read_all", lambda scores, **k: (
+        played.append({cell: x.shape[2] for cell, x in scores.items()}), read_all(scores, **k))[1])
+    runs = rf.first_runs(15)
+    rf.simulate(rf.Evidence(rf.october_evidence(october)), 1.0, np.random.default_rng(9),
+                reps=1, runs=runs)
+    want = {(g, a): {"ft09": 3, "cd82": 2}[g] for g in r16.GAMES for a in r16.ARMS}
+    assert played == [want] * 4
+    cells = rf.cell_costs(october)
+    cost = rf.design_cost(cells, {"usd": 0.0, "hours": 0.0}, runs)
+    assert cost["runs"] == 15
+    assert cost["total"]["usd"] == pytest.approx(3 * cost["per_pass"]["ft09"]["usd"]
+                                                 + 2 * cost["per_pass"]["cd82"]["usd"])
+    p = {"r14": {"ratio": 2.0}}
+    hours = cost["total"]["hours"] - cells["ft09", "S4"]["hours"]       # the last run's start
+    assert rf.calendar(cells, p, runs)["r14"]["latest_first_start_utc"] == (
+        r16.LAST_START - timedelta(hours=2 * hours)).isoformat(timespec="minutes")
+
+
+@pytest.mark.parametrize("n", [0, 5, 22])
+def test_a_start_that_leaves_a_cell_without_a_run_is_refused(n):
+    with pytest.raises(ValueError, match="from 6 to 21"):
+        rf.first_runs(n)
+
+
 def test_the_sets_and_their_ranges(small):
     sim = small["simulation"]
     assert [(s["published"], s["scale"], s["runs_as_evidence"]) for s in sim["sets"]] == [
@@ -429,7 +460,8 @@ def test_summary_reports_ranges_and_says_what_they_rest_on(small):
 
 def test_main_writes_the_three_files(tmp_path, monkeypatch, small, capsys):
     monkeypatch.setattr(rf, "RESULTS", tmp_path)
-    monkeypatch.setattr(rf, "forecast", lambda: small)
+    asked = []
+    monkeypatch.setattr(rf, "forecast", lambda runs: asked.append(runs) or small)
     monkeypatch.setattr(rf.runmeta, "git_state",
                         lambda *a, **k: {"git_commit": "0" * 40, "git_dirty": False})
     assert rf.main(["--no-write"]) == 0 and not list(tmp_path.iterdir())
@@ -441,6 +473,10 @@ def test_main_writes_the_three_files(tmp_path, monkeypatch, small, capsys):
     meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
     assert (meta["experiment"], meta["paid_calls"], meta["cost_usd"]) == ("r16_forecast", 0, 0.0)
     assert meta["seeds"] == {"rng": rf.SEED} and meta["config"]["chains"] == rf.CHAINS
+    assert meta["config"]["first_runs"] == 21 and asked == [r16.ORDER] * 2
+    assert rf.main(["--first-runs", "15", "--no-write"]) == 0 and asked[-1] == r16.ORDER[:15]
+    with pytest.raises(SystemExit):
+        rf.main(["--first-runs", "5", "--no-write"])
 
 
 def test_percent_and_points():
@@ -466,8 +502,9 @@ def test_the_preregistered_numbers_are_the_committed_forecasts():
     """PREREG §17.16 and the committed output give the same cost, hours and odds."""
     prereg = (rf.runmeta.REPO_ROOT / "PREREG.md").read_text(encoding="utf-8")
     text = prereg[prereg.index("### 17.16 Amendment R16"):]
-    (folder,) = (rf.RESULTS / rf.OUT_NAME).iterdir()
-    f = json.loads((folder / "forecast.json").read_text(encoding="utf-8"))
+    (f,) = [f for f in (json.loads((x / "forecast.json").read_text(encoding="utf-8"))
+                        for x in (rf.RESULTS / rf.OUT_NAME).iterdir())
+            if f["design"].get("first_runs", len(r16.ORDER)) == len(r16.ORDER)]
     total, sim = f["cost"]["total"], f["simulation"]
     assert f"cost ${total['usd']:.0f} and take {total['hours']:.0f} run hours" in text
     assert f"in October ({100 * f['cost']['rerun_share']['usd']:.0f}%)" in text

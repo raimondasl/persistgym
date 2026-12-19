@@ -1,12 +1,16 @@
 """What R16's runs should cost and take, and how likely each outcome is (PREREG §17.16; $0).
 
-Run: ``uv run python -m analysis.r16_forecast [--no-write]``. It makes no call and reads
+Run: ``uv run python -m analysis.r16_forecast [--first-runs N] [--no-write]``. It makes no call and reads
 committed files only: ``results/arc_path`` and ``results/arc_g50t`` (``meta.json`` and
 ``scorecard.json``), ``results/arc_public_ops/20261001T185155Z/per_run.csv`` and
 ``results/costs.csv``. It writes ``results/r16_forecast/<UTC>/forecast.json``, ``summary.md``
 and ``meta.json``. It takes several minutes on one core, so start it at below-normal priority.
 
-**1. Cost and hours.** Each of R16's 21 runs (`arc.r16.ORDER`) is expected to cost and take what
+**The design** is R16's 21 runs (`arc.r16.ORDER`), or with ``--first-runs N`` only the first N of
+them in that order, as if the runs stopped there by a decision made before the first run (PREREG
+§17.16, change 5). Everything below is then about those N runs.
+
+**1. Cost and hours.** Each of the design's runs is expected to cost and take what
 October's counted run of the same game and config did (``cost_usd.billed_est`` and
 ``wall_clock_s``). Two allowances are added to that:
 
@@ -69,6 +73,7 @@ import csv
 import json
 import math
 import sys
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -166,19 +171,21 @@ def rerun_share(runs: Iterable[am.Run]) -> dict[str, float]:
             "hours": sum(r.wall_clock_s for r in lost) / sum(r.wall_clock_s for r in counted)}
 
 
-def design_cost(cells: Mapping[tuple[str, str], Mapping], share: Mapping[str, float]) -> dict:
-    """The design's cost and hours per pass and in all, and with each allowance."""
+def design_cost(cells: Mapping[tuple[str, str], Mapping], share: Mapping[str, float],
+                runs: Sequence[tuple[str, str, int]] = r16.ORDER) -> dict:
+    """The design's cost and hours per pass and in all, and with each allowance. `runs` is the
+    design: R16's order, or a start of it."""
     def total(units: Iterable[tuple[str, str]]) -> dict[str, float]:
         units = list(units)
         return {k: math.fsum(cells[u][k] for u in units) for k in ("usd", "hours")}
 
-    units = [(game, arm) for game, arm, _ in r16.ORDER]
+    units = [(game, arm) for game, arm, _ in runs]
     in_all, before_last = total(units), total(units[:-1])["usd"]
     grow = {"total": {"usd": 1.0, "hours": 1.0},
             "with_reruns": {k: 1 + share[k] for k in ("usd", "hours")},
             "bad_case": {k: 1 + BAD_CASE for k in ("usd", "hours")}}
     return {
-        "runs": len(r16.ORDER),
+        "runs": len(runs),
         "per_run": {f"{g} {a}": dict(v) for (g, a), v in sorted(cells.items())},
         "per_pass": {g: total((g, a) for a in r16.ARMS) for g in r16.GAMES},
         **{case: {k: v * x[k] for k, v in in_all.items()} for case, x in grow.items()},
@@ -226,11 +233,12 @@ def r14_rerun_share(results: Path = RESULTS) -> float:
     return lost / counted
 
 
-def calendar(cells: Mapping[tuple[str, str], Mapping], pace_of: Mapping[str, Mapping]) -> dict:
+def calendar(cells: Mapping[tuple[str, str], Mapping], pace_of: Mapping[str, Mapping],
+             runs: Sequence[tuple[str, str, int]] = r16.ORDER) -> dict:
     """Per pace, the elapsed time of the design, and the latest first start from which the last
     run still starts by `arc.r16.LAST_START`."""
-    hours = math.fsum(cells[(g, a)]["hours"] for g, a, _ in r16.ORDER)
-    before_last = hours - cells[r16.ORDER[-1][:2]]["hours"]
+    hours = math.fsum(cells[(g, a)]["hours"] for g, a, _ in runs)
+    before_last = hours - cells[runs[-1][:2]]["hours"]
     return {name: {"ratio": p["ratio"], "elapsed_h": hours * p["ratio"],
                    "elapsed_days": hours * p["ratio"] / 24,
                    "latest_first_start_utc": (r16.LAST_START - timedelta(
@@ -506,20 +514,22 @@ def _interval_check(ends: np.ndarray, truth: np.ndarray) -> dict:
 
 
 def simulate(ev: Evidence, scale: float | None, rng: np.random.Generator, *,
-             chains: int = CHAINS, steps: int = STEPS, reps: int = REPS) -> dict:
-    """The chance of each outcome under one assumption set, with the checks."""
+             chains: int = CHAINS, steps: int = STEPS, reps: int = REPS,
+             runs: Sequence[tuple[str, str, int]] = r16.ORDER) -> dict:
+    """The chance of each outcome under one assumption set, with the checks, for the design
+    `runs` (R16's order, or a start of it)."""
     logit, halfway, scales = draw_truths(ev, scale, chains, steps, rng)
     plays = {(g, a): Play(ev, g, a) for g in r16.GAMES for a in r16.ARMS}
-    n = {g: len(r16.SEEDS[g]) for g in r16.GAMES}
+    n = Counter((g, a) for g, a, _ in runs)
     truth = {k: p.expected(logit, p.mean_by_cleared(rng)) for k, p in plays.items()}
     true_step = {s: np.mean([truth[g, a] - truth[g, b] for g in r16.GAMES], axis=0)
                  for s, (a, b) in reading.STEPS.items()}
 
-    outcomes, ends = read_all({(g, a): p.runs(logit, reps, n[g], rng)
+    outcomes, ends = read_all({(g, a): p.runs(logit, reps, n[g, a], rng)
                                for (g, a), p in plays.items()}, intervals=True)
     null = {}
     for same in r16.ARMS:               # all three configs play as `same` does
-        null_outcomes, _ = read_all({(g, a): plays[g, same].runs(logit, reps, n[g], rng)
+        null_outcomes, _ = read_all({(g, a): plays[g, same].runs(logit, reps, n[g, a], rng)
                                      for g, a in plays}, intervals=False)
         null[same] = _share(null_outcomes != reading.NEITHER)
     return {
@@ -572,7 +582,8 @@ def ranges(sets: Sequence[Mapping[str, Any]]) -> dict:
 
 
 def simulation(october: Sequence[am.Run], results: Path = RESULTS, *, chains: int = CHAINS,
-               steps: int = STEPS, reps: int = REPS) -> dict:
+               steps: int = STEPS, reps: int = REPS,
+               runs: Sequence[tuple[str, str, int]] = r16.ORDER) -> dict:
     """The two sets with a learned scale and their ranges, and the fixed scales beside them. Each
     set has its own fixed random stream."""
     own, published = october_evidence(october), published_evidence(results)
@@ -582,7 +593,7 @@ def simulation(october: Sequence[am.Run], results: Path = RESULTS, *, chains: in
         done.append({"label": s.label, "published": s.published, "scale": s.scale,
                      "runs_as_evidence": ev.runs,
                      **simulate(ev, s.scale, np.random.default_rng([SEED, k]), chains=chains,
-                                steps=steps, reps=reps)})
+                                steps=steps, reps=reps, runs=runs)})
     largest = max(max(standard_errors(s)) for s in done)
     sets, fixed = done[:len(SETS)], done[len(SETS):]
     return {"seed": SEED, "chains": chains, "steps": steps, "reps": reps,
@@ -594,18 +605,34 @@ def simulation(october: Sequence[am.Run], results: Path = RESULTS, *, chains: in
 
 # --- output ----------------------------------------------------------------------------------
 
-def forecast(results: Path = RESULTS, **sizes: int) -> dict:
+def first_runs(n: int) -> tuple[tuple[str, str, int], ...]:
+    """The first n runs of R16's order. Raises ValueError unless every game and config has a
+    run among them, since no step could be estimated otherwise."""
+    runs = r16.ORDER[:n]
+    if not 1 <= n <= len(r16.ORDER) or len({(g, a) for g, a, _ in runs}) < len(
+            r16.GAMES) * len(r16.ARMS):
+        raise ValueError(f"the first {n} runs of R16's order do not give every game and config a "
+                         f"run: n must be from 6 to {len(r16.ORDER)}")
+    return runs
+
+
+def forecast(results: Path = RESULTS, *, runs: Sequence[tuple[str, str, int]] = r16.ORDER,
+             **sizes: int) -> dict:
     october = october_runs(results)
     cells, speed = cell_costs(october), paces(results)
+    per_cell = Counter((g, a) for g, a, _ in runs)
     return {
         "design": {"experiment": r16.EXPERIMENT, "block": r16.BLOCK,
-                   "seeds": {g: list(s) for g, s in r16.SEEDS.items()}, "arms": list(r16.ARMS)},
-        "cost": {**design_cost(cells, rerun_share(october)),
+                   "seeds": {g: list(s) for g, s in r16.SEEDS.items()}, "arms": list(r16.ARMS),
+                   "first_runs": len(runs),
+                   "runs_per_cell": {f"{g} {a}": per_cell[g, a] for g in r16.GAMES
+                                     for a in r16.ARMS}},
+        "cost": {**design_cost(cells, rerun_share(october), runs),
                  "r14_rerun_share_usd": r14_rerun_share(results)},
-        "pace": speed, "calendar": calendar(cells, speed), "money": money(results),
+        "pace": speed, "calendar": calendar(cells, speed, runs), "money": money(results),
         "october_steps": {s: x["estimate"]
                           for s, x in reading.october(results)["steps"].items()},
-        "simulation": simulation(october, results, **sizes),
+        "simulation": simulation(october, results, runs=runs, **sizes),
     }
 
 
@@ -744,7 +771,16 @@ def _truth_lines(sim: Mapping[str, Any], october: Mapping[str, float]) -> list[s
 
 
 def summary_lines(f: Mapping[str, Any]) -> list[str]:
-    return ["# R16 forecast: cost, time and the chance of each outcome ($0)", "",
+    n, design = f["design"]["first_runs"], ""
+    if n < len(r16.ORDER):
+        cells = f["design"]["runs_per_cell"]
+        each = ", ".join(f"{g.upper()} {min(cells[f'{g} {a}'] for a in r16.ARMS)}"
+                         if len({cells[f'{g} {a}'] for a in r16.ARMS}) == 1 else
+                         f"{g.upper()} " + "/".join(str(cells[f'{g} {a}']) for a in r16.ARMS)
+                         for g in r16.GAMES)
+        design = (f" for the first {n} of R16's {len(r16.ORDER)} runs ({each} per config), as if "
+                  f"the runs stopped there by a decision made before the first one")
+    return [f"# R16 forecast{design}: cost, time and the chance of each outcome ($0)", "",
             *_cost_lines(f["cost"]), *_time_lines(f),
             *_money_lines(f["money"], f["cost"]["before_last_run_usd"]),
             *_outcome_lines(f["simulation"], f["cost"]["runs"]),
@@ -755,11 +791,17 @@ def summary_lines(f: Mapping[str, Any]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--no-write", action="store_true", help="print only")
+    ap.add_argument("--first-runs", type=int, default=len(r16.ORDER), metavar="N",
+                    help=f"only the first N runs of R16's order (6 to {len(r16.ORDER)})")
     a = ap.parse_args(argv)
+    try:
+        runs = first_runs(a.first_runs)
+    except ValueError as e:
+        ap.error(str(e))
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     now, git = datetime.now(UTC), runmeta.git_state()
-    f = forecast()
+    f = forecast(runs=runs)
     text = "\n".join(summary_lines(f)) + "\n"
     print(text)
     if a.no_write:
@@ -780,7 +822,7 @@ def main(argv: list[str] | None = None) -> int:
                 "room_usd": ROOM_USD, "bad_case": BAD_CASE, "prior_mean": PRIOR_MEAN,
                 "prior_sd": PRIOR_SD, "proposal_sd": PROPOSAL_SD,
                 "no_score_seen": NO_SCORE_SEEN, "mean_draws": MEAN_DRAWS,
-                "chains": CHAINS, "steps": STEPS, "reps": REPS,
+                "chains": CHAINS, "steps": STEPS, "reps": REPS, "first_runs": len(runs),
                 "sets": [s.label for s in SETS],
                 "fixed_scales": [s.label for s in FIXED], "scale_range": list(SCALE_RANGE)},
         model_requested=None, model_returned=None, reasoning_effort=None,

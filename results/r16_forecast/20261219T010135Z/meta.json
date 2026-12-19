@@ -1,0 +1,124 @@
+{
+  "experiment": "r16_forecast",
+  "run_id": "20261219T010135Z",
+  "cell_or_config": "r16",
+  "config": {
+    "prereg": "PREREG.md §17.16 (amendment R16)",
+    "experiment": "arc_repeat",
+    "block": "11-r16",
+    "seeds": {
+      "ft09": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "cd82": [
+        11,
+        12,
+        13
+      ]
+    },
+    "arms": [
+      "S1",
+      "S2",
+      "S4"
+    ],
+    "first_runs": 18,
+    "runs_per_cell": {
+      "ft09 S1": 3,
+      "ft09 S2": 3,
+      "ft09 S4": 3,
+      "cd82 S1": 3,
+      "cd82 S2": 3,
+      "cd82 S4": 3
+    },
+    "inputs": [
+      "arc_path/",
+      "arc_g50t/",
+      "arc_public_ops/20261001T185155Z/per_run.csv",
+      "costs.csv"
+    ],
+    "october_blocks": [
+      "2-arc-seed1",
+      "3-arc"
+    ],
+    "summary_failures": [
+      "20261010T020247Z-S2-ft09-s1",
+      "20261010T030159Z-S2-ft09-s101",
+      "20261010T084933Z-S2-r11l-s1"
+    ],
+    "block_usd": 580.0,
+    "room_usd": 120.0,
+    "bad_case": 0.33,
+    "prior_mean": 1.0,
+    "prior_sd": {
+      "arm": 1.5,
+      "level": 1.5,
+      "arm_by_game": 1.2
+    },
+    "proposal_sd": {
+      "arm": 0.9,
+      "level": 1.3,
+      "arm_by_game": 1.2
+    },
+    "no_score_seen": 70.0,
+    "mean_draws": 200000,
+    "chains": 2000,
+    "steps": 1500,
+    "reps": 4,
+    "sets": [
+      "with published runs, learned scale",
+      "without published runs, learned scale"
+    ],
+    "fixed_scales": [
+      "with published runs, scale 0.5",
+      "without published runs, scale 0.5",
+      "with published runs, scale 1",
+      "without published runs, scale 1",
+      "with published runs, scale 2",
+      "without published runs, scale 2"
+    ],
+    "scale_range": [
+      0.25,
+      4.0
+    ]
+  },
+  "model_requested": null,
+  "model_returned": null,
+  "reasoning_effort": null,
+  "reasoning_context_requested": null,
+  "reasoning_context_echoed": null,
+  "template_id": [
+    "ft09",
+    "cd82"
+  ],
+  "repeat_index": null,
+  "seeds": {
+    "rng": 20261216
+  },
+  "started_utc": "2026-12-19T01:01:35+00:00",
+  "finished_utc": "2026-12-19T01:11:21+00:00",
+  "exit_reason": "completed",
+  "tokens": null,
+  "cost_usd": 0.0,
+  "raw_transcript_path": null,
+  "outputs": [
+    "forecast.json",
+    "summary.md"
+  ],
+  "paid_calls": 0,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "config_hash": "265a707e53e01a88e0613e2c7d827c377dd6f4f7005b2024dc1e3cf8ee9bd530",
+  "prereg_version": "1.0",
+  "sdk_versions": {
+    "openai": "3.22.1",
+    "anthropic": "1.15.0",
+    "google-genai": null,
+    "arc-agi": "0.9.8",
+    "tiktoken": "0.14.0"
+  },
+  "git_commit": "6513ce99ad9c865e1e47fb35867e954f312cc0e5",
+  "git_dirty": false
+}

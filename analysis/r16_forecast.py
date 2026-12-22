@@ -280,14 +280,14 @@ def october_evidence(runs: Iterable[am.Run]) -> list[Observed]:
             for r in runs]
 
 
-def published_evidence(results: Path = RESULTS) -> list[Observed]:
-    """ARC's published high-effort runs on the path's games, scored level by level as ARC
-    scores them (`analysis.arc_action_matched.level_score`)."""
+def published_evidence(results: Path = RESULTS, games: Sequence[str] = GAMES) -> list[Observed]:
+    """ARC's published high-effort runs on `games`, scored level by level as ARC scores them
+    (`analysis.arc_action_matched.level_score`)."""
     out = []
     with (results / PUBLISHED).open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             game = row["game"].lower()
-            if row["effort"] != "high" or game not in GAMES:
+            if row["effort"] != "high" or game not in games:
                 continue
             actions = [int(x) for x in row["level_actions"].split()]
             baselines = [int(x) for x in row["level_baselines"].split()]
@@ -303,20 +303,22 @@ def published_evidence(results: Path = RESULTS) -> list[Observed]:
 class Evidence:
     """The runs as counts and pools. `cleared` and `failed` are [game, config, level] counts,
     `levels` the levels of each game and `pool[game, level]` the (config, score) pairs seen on a
-    level. Indexes are those of `GAMES` and `ARMS`."""
+    level. Indexes are those of `games` and `ARMS`. R16's forecast uses `GAMES`, and
+    `analysis.arc_run_options` gives a longer list."""
 
-    def __init__(self, runs: Sequence[Observed]):
+    def __init__(self, runs: Sequence[Observed], games: Sequence[str] = GAMES):
+        self.games = tuple(games)
         counts = {r.game: r.levels for r in runs}
-        if set(counts) != set(GAMES) or any(counts[r.game] != r.levels for r in runs):
+        if set(counts) != set(self.games) or any(counts[r.game] != r.levels for r in runs):
             raise ValueError(f"the runs give the games {counts}, not one level count for each of "
-                             f"{GAMES}")
+                             f"{self.games}")
         self.runs = len(runs)
-        self.levels = [counts[g] for g in GAMES]
-        shape = (len(GAMES), len(ARMS), max(self.levels))
+        self.levels = [counts[g] for g in self.games]
+        shape = (len(self.games), len(ARMS), max(self.levels))
         self.cleared, self.failed = np.zeros(shape), np.zeros(shape)
         self.pool: dict[tuple[int, int], list[tuple[int, float]]] = {}
         for r in runs:
-            i, j, n = GAMES.index(r.game), ARMS.index(r.arm), len(r.scores)
+            i, j, n = self.games.index(r.game), ARMS.index(r.arm), len(r.scores)
             self.cleared[i, j, :n] += 1
             if r.failed:
                 self.failed[i, j, n] += 1
@@ -341,8 +343,8 @@ def draw_truths(ev: Evidence, scale: float | None, chains: int, steps: int,
     s = (np.full(chains, float(scale)) if scale is not None
          else np.exp(rng.uniform(low, high, chains)))
     arm = PRIOR_MEAN + 0.3 * s[:, None] * rng.normal(0, PRIOR_SD["arm"], (chains, len(ARMS)))
-    level = np.zeros((chains, len(GAMES), wins.shape[2]))
-    both = np.zeros((chains, len(GAMES), len(ARMS)))
+    level = np.zeros((chains, len(ev.games), wins.shape[2]))
+    both = np.zeros((chains, len(ev.games), len(ARMS)))
     logit = np.zeros((chains, *wins.shape)) + arm[:, None, :, None]
 
     def fit(x: np.ndarray, j: int | slice = slice(None)) -> np.ndarray:
@@ -431,7 +433,7 @@ class Play:
     """Simulated runs of one config on one game."""
 
     def __init__(self, ev: Evidence, game: str, arm: str):
-        i, j = GAMES.index(game), ARMS.index(arm)
+        i, j = ev.games.index(game), ARMS.index(arm)
         self.at = (i, j)
         self.levels = ev.levels[i]
         self.pools = []                 # per level: every config's scores, and this one's own

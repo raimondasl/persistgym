@@ -1,0 +1,212 @@
+{
+  "ledger": "results/costs.csv",
+  "column": "cost_usd_billed_est",
+  "cutoff_utc": "2026-11-13T05:21:59+00:00",
+  "first_row_utc": "2026-10-02T03:45:07+00:00",
+  "last_row_run_id": "20261113T035847Z-W-b-0-claude-haiku-5-5",
+  "total": {
+    "rows": 124,
+    "calls": 521713,
+    "cost_usd_billed_est": "1111.686213"
+  },
+  "by_model": [
+    {
+      "model": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "rows": 19,
+      "calls": 5763,
+      "cost_usd_billed_est": "16.599750"
+    },
+    {
+      "model": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "rows": 23,
+      "calls": 224150,
+      "cost_usd_billed_est": "75.380687"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "rows": 26,
+      "calls": 4711,
+      "cost_usd_billed_est": "528.440806"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "rows": 49,
+      "calls": 283047,
+      "cost_usd_billed_est": "364.722112"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "rows": 7,
+      "calls": 4042,
+      "cost_usd_billed_est": "126.542858"
+    }
+  ],
+  "by_group": [
+    {
+      "group": "1-pilots",
+      "what": "The first pilots, replay probes and validity runs",
+      "rows": 33,
+      "calls": 14863,
+      "cost_usd_billed_est": "38.712803"
+    },
+    {
+      "group": "2-arc-seed1",
+      "what": "ARC-AGI-3: Standard and Provider Adapter",
+      "rows": 9,
+      "calls": 2175,
+      "cost_usd_billed_est": "290.224383"
+    },
+    {
+      "group": "3-arc",
+      "what": "ARC-AGI-3: Summary + notes and Summary only",
+      "rows": 12,
+      "calls": 2371,
+      "cost_usd_billed_est": "217.735237"
+    },
+    {
+      "group": "3-persistgym",
+      "what": "Probe on GPT-6 Luna: main runs, controls and repeats",
+      "rows": 14,
+      "calls": 215215,
+      "cost_usd_billed_est": "73.748820"
+    },
+    {
+      "group": "4-haiku",
+      "what": "Probe on Claude Haiku 5.5: the replication (amendment R8)",
+      "rows": 19,
+      "calls": 137051,
+      "cost_usd_billed_est": "129.691008"
+    },
+    {
+      "group": "5-haiku-notes",
+      "what": "Claude Haiku 5.5, Window + notes (R9)",
+      "rows": 1,
+      "calls": 38857,
+      "cost_usd_billed_est": "70.956653"
+    },
+    {
+      "group": "6-haiku-provenance",
+      "what": "Claude Haiku 5.5, two variants of the notes instruction (R10)",
+      "rows": 5,
+      "calls": 39219,
+      "cost_usd_billed_est": "88.753203"
+    },
+    {
+      "group": "7-haiku-control",
+      "what": "Claude Haiku 5.5, a later Window + notes control (R11)",
+      "rows": 1,
+      "calls": 9440,
+      "cost_usd_billed_est": "17.137348"
+    },
+    {
+      "group": "8-r12",
+      "what": "Notes instructions on two models, and a block window (R12)",
+      "rows": 30,
+      "calls": 62522,
+      "cost_usd_billed_est": "184.726758"
+    }
+  ],
+  "by_group_and_model": [
+    {
+      "group": "1-pilots",
+      "model": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "rows": 19,
+      "calls": 5763,
+      "cost_usd_billed_est": "16.599750"
+    },
+    {
+      "group": "1-pilots",
+      "model": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "rows": 9,
+      "calls": 8935,
+      "cost_usd_billed_est": "1.631867"
+    },
+    {
+      "group": "1-pilots",
+      "model": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "rows": 5,
+      "calls": 165,
+      "cost_usd_billed_est": "20.481186"
+    },
+    {
+      "group": "2-arc-seed1",
+      "model": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "rows": 9,
+      "calls": 2175,
+      "cost_usd_billed_est": "290.224383"
+    },
+    {
+      "group": "3-arc",
+      "model": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "rows": 12,
+      "calls": 2371,
+      "cost_usd_billed_est": "217.735237"
+    },
+    {
+      "group": "3-persistgym",
+      "model": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "rows": 14,
+      "calls": 215215,
+      "cost_usd_billed_est": "73.748820"
+    },
+    {
+      "group": "4-haiku",
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "rows": 19,
+      "calls": 137051,
+      "cost_usd_billed_est": "129.691008"
+    },
+    {
+      "group": "5-haiku-notes",
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "rows": 1,
+      "calls": 38857,
+      "cost_usd_billed_est": "70.956653"
+    },
+    {
+      "group": "6-haiku-provenance",
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "rows": 5,
+      "calls": 39219,
+      "cost_usd_billed_est": "88.753203"
+    },
+    {
+      "group": "7-haiku-control",
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "rows": 1,
+      "calls": 9440,
+      "cost_usd_billed_est": "17.137348"
+    },
+    {
+      "group": "8-r12",
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "rows": 23,
+      "calls": 58480,
+      "cost_usd_billed_est": "58.183900"
+    },
+    {
+      "group": "8-r12",
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "rows": 7,
+      "calls": 4042,
+      "cost_usd_billed_est": "126.542858"
+    }
+  ]
+}

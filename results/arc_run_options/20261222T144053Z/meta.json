@@ -1,0 +1,177 @@
+{
+  "experiment": "arc_run_options",
+  "run_id": "20261222T144053Z",
+  "cell_or_config": "run_sets",
+  "config": {
+    "sets": {
+      "A": {
+        "configs": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "runs_per_config": {
+          "ft09": 3,
+          "cd82": 3
+        }
+      },
+      "A21": {
+        "configs": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "runs_per_config": {
+          "ft09": 4,
+          "cd82": 3
+        }
+      },
+      "B": {
+        "configs": [
+          "S0",
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "runs_per_config": {
+          "ft09": 3,
+          "cd82": 3
+        }
+      },
+      "C": {
+        "configs": [
+          "S0",
+          "S1",
+          "S4"
+        ],
+        "runs_per_config": {
+          "ft09": 3,
+          "cd82": 3
+        }
+      },
+      "D": {
+        "configs": [
+          "S0",
+          "S1",
+          "S2"
+        ],
+        "runs_per_config": {
+          "ft09": 3,
+          "cd82": 3
+        }
+      },
+      "E": {
+        "configs": [
+          "S0",
+          "S2",
+          "S4"
+        ],
+        "runs_per_config": {
+          "ft09": 3,
+          "cd82": 3
+        }
+      },
+      "F": {
+        "configs": [
+          "S1"
+        ],
+        "runs_per_config": {
+          "ar25": 1,
+          "vc33": 1,
+          "su15": 1,
+          "sp80": 1,
+          "tn36": 1
+        }
+      },
+      "G": {
+        "configs": [
+          "S1"
+        ],
+        "runs_per_config": {
+          "vc33": 1,
+          "sp80": 1,
+          "tn36": 1
+        }
+      }
+    },
+    "inputs": [
+      "arc_path/",
+      "arc_g50t/",
+      "arc_public_ops/20261001T185155Z/per_run.csv",
+      "arc_public_ops/20261001T185155Z/eligibility.csv",
+      "cost_model/20261001T203318Z/optA_arc_run_costs.csv",
+      "r14/20261206T041841Z/summary.json",
+      "PREREG.md §7.2"
+    ],
+    "min_gap": 20.0,
+    "normal_endings": [
+      "GAME_WIN",
+      "ACTION_BUDGET",
+      "TIME_BUDGET"
+    ],
+    "n_new": 5,
+    "clock_h": 12.0,
+    "price_factor_2027": 2.0,
+    "guard_list_usd": 120.0,
+    "streams": [
+      1,
+      2,
+      3
+    ],
+    "last_start_utc": "2026-12-30T10:00+00:00",
+    "alpha": 0.05,
+    "runs_each": 3,
+    "chains": 2000,
+    "steps": 1500,
+    "reps": 4,
+    "scale_range": [
+      0.25,
+      4.0
+    ]
+  },
+  "model_requested": null,
+  "model_returned": null,
+  "reasoning_effort": null,
+  "reasoning_context_requested": null,
+  "reasoning_context_echoed": null,
+  "template_id": [
+    "ft09",
+    "cd82",
+    "sb26",
+    "r11l",
+    "ar25",
+    "vc33",
+    "su15",
+    "sp80",
+    "tn36"
+  ],
+  "repeat_index": null,
+  "seeds": {
+    "rng": 20261222
+  },
+  "started_utc": "2026-12-22T14:40:53+00:00",
+  "finished_utc": "2026-12-22T14:44:59+00:00",
+  "exit_reason": "completed",
+  "tokens": null,
+  "cost_usd": 0.0,
+  "raw_transcript_path": null,
+  "outputs": [
+    "options.json",
+    "summary.md"
+  ],
+  "paid_calls": 0,
+  "allow_dirty": false,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "config_hash": "cf30d67c555e24dd14d8830f7a03c4500098af54d8de24f1a8d4e8b50891b12d",
+  "prereg_version": "1.0",
+  "sdk_versions": {
+    "openai": "3.22.1",
+    "anthropic": "1.15.0",
+    "google-genai": null,
+    "arc-agi": "0.9.8",
+    "tiktoken": "0.14.0"
+  },
+  "git_commit": "d38fce9a208f05a6200209d65661fa99ccf14531",
+  "git_dirty": false
+}

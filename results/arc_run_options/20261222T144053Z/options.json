@@ -1,0 +1,1466 @@
+{
+  "approves": "nothing",
+  "new_games": {
+    "games": [
+      "ar25",
+      "vc33",
+      "su15",
+      "sp80",
+      "tn36"
+    ],
+    "held_out": [
+      "vc33",
+      "sp80",
+      "tn36"
+    ],
+    "published_adapter": {
+      "ft09": {
+        "usd": 3.43668,
+        "list_usd": 8.0082,
+        "hours": 0.279894,
+        "billed_is_estimated_from_list": false
+      },
+      "cd82": {
+        "usd": 19.9105,
+        "list_usd": 29.0067,
+        "hours": 2.045,
+        "billed_is_estimated_from_list": false
+      },
+      "sb26": {
+        "usd": 12.6695,
+        "list_usd": 17.0057,
+        "hours": 0.596358,
+        "billed_is_estimated_from_list": false
+      },
+      "r11l": {
+        "usd": 24.463,
+        "list_usd": 34.9859,
+        "hours": 2.35631,
+        "billed_is_estimated_from_list": false
+      },
+      "ar25": {
+        "usd": 17.09832831353495,
+        "list_usd": 26.03,
+        "hours": 0.79575,
+        "billed_is_estimated_from_list": true
+      },
+      "vc33": {
+        "usd": 21.1021,
+        "list_usd": 39.6969,
+        "hours": 2.76989,
+        "billed_is_estimated_from_list": false
+      },
+      "su15": {
+        "usd": 31.838493021784053,
+        "list_usd": 48.47,
+        "hours": 3.49406,
+        "billed_is_estimated_from_list": true
+      },
+      "sp80": {
+        "usd": 39.1277,
+        "list_usd": 66.723,
+        "hours": 3.72902,
+        "billed_is_estimated_from_list": false
+      },
+      "tn36": {
+        "usd": 67.3653,
+        "list_usd": 90.8932,
+        "hours": 6.31422,
+        "billed_is_estimated_from_list": false
+      }
+    },
+    "s1_over_published_adapter": {
+      "usd": {
+        "ratio": 1.285096267043741,
+        "per_game": {
+          "ft09": 1.782370194490031,
+          "cd82": 1.0998606765274606,
+          "sb26": 1.0358954181301552,
+          "r11l": 1.4950628295793646
+        }
+      },
+      "list_usd": {
+        "ratio": 1.2339722379826192,
+        "per_game": {
+          "ft09": 1.3398466571763943,
+          "cd82": 1.0623678667342373,
+          "sb26": 1.0374046937203407,
+          "r11l": 1.447560617277246
+        }
+      },
+      "hours": {
+        "ratio": 3.443929644449885,
+        "per_game": {
+          "ft09": 5.811112619618697,
+          "cd82": 2.5808069817984243,
+          "sb26": 1.9881164781333807,
+          "r11l": 4.280284522079957
+        }
+      }
+    },
+    "billed_over_list": 0.656870085037839
+  },
+  "per_run": {
+    "ft09 S0": {
+      "run_id": "20261009T030646Z-S0-ft09-s101",
+      "usd": 48.839825,
+      "list_usd": 49.882525,
+      "hours": 12.026294444444446,
+      "calls": 222,
+      "input_tokens": 35993719,
+      "cached_input_tokens": 1544742,
+      "output_tokens": 6103263
+    },
+    "ft09 S1": {
+      "run_id": "20261010T071105Z-S1-ft09-s1",
+      "usd": 6.125436,
+      "list_usd": 10.72976,
+      "hours": 1.6264955555555556,
+      "calls": 101,
+      "input_tokens": 9922577,
+      "cached_input_tokens": 6821221,
+      "output_tokens": 876754
+    },
+    "ft09 S2": {
+      "run_id": "20261010T202129Z-S2-ft09-s201",
+      "usd": 21.460316,
+      "list_usd": 31.435738,
+      "hours": 6.628114444444444,
+      "calls": 237,
+      "input_tokens": 21907628,
+      "cached_input_tokens": 14778404,
+      "output_tokens": 4001338
+    },
+    "ft09 S4": {
+      "run_id": "20261009T020602Z-S4-ft09-s1",
+      "usd": 6.180034,
+      "list_usd": 11.7599,
+      "hours": 1.0044302777777778,
+      "calls": 122,
+      "input_tokens": 13178497,
+      "cached_input_tokens": 8266469,
+      "output_tokens": 500274
+    },
+    "cd82 S0": {
+      "run_id": "20261008T013832Z-S0-cd82-s1",
+      "usd": 45.727058,
+      "list_usd": 47.778359,
+      "hours": 12.014621944444444,
+      "calls": 243,
+      "input_tokens": 35160743,
+      "cached_input_tokens": 3038963,
+      "output_tokens": 5708747
+    },
+    "cd82 S1": {
+      "run_id": "20261011T053855Z-S1-cd82-s101",
+      "usd": 21.898776,
+      "list_usd": 30.815786,
+      "hours": 5.277750277777778,
+      "calls": 255,
+      "input_tokens": 26744455,
+      "cached_input_tokens": 13210385,
+      "output_tokens": 2868652
+    },
+    "cd82 S2": {
+      "run_id": "20261011T105637Z-S2-cd82-s1",
+      "usd": 30.763409,
+      "list_usd": 42.848308,
+      "hours": 8.867381111111111,
+      "calls": 345,
+      "input_tokens": 33959462,
+      "cached_input_tokens": 17903554,
+      "output_tokens": 4634323
+    },
+    "cd82 S4": {
+      "run_id": "20261006T144656Z-S4-cd82-s1",
+      "usd": 16.872417,
+      "list_usd": 25.410395,
+      "hours": 2.4942699999999998,
+      "calls": 239,
+      "input_tokens": 28924067,
+      "cached_input_tokens": 12648857,
+      "output_tokens": 991292
+    },
+    "sb26 S0": {
+      "run_id": "20261007T143700Z-S0-sb26-s1",
+      "usd": 38.508828,
+      "list_usd": 41.30684,
+      "hours": 11.01488638888889,
+      "calls": 246,
+      "input_tokens": 28408527,
+      "cached_input_tokens": 4145204,
+      "output_tokens": 5333452
+    },
+    "sb26 S1": {
+      "run_id": "20261010T005046Z-S1-sb26-s1",
+      "usd": 13.124277,
+      "list_usd": 17.641793,
+      "hours": 1.1856291666666667,
+      "calls": 164,
+      "input_tokens": 20969380,
+      "cached_input_tokens": 6692615,
+      "output_tokens": 510602
+    },
+    "sb26 S2": {
+      "run_id": "20261012T150200Z-S2-sb26-s1",
+      "usd": 19.478957,
+      "list_usd": 25.409938,
+      "hours": 2.5754241666666666,
+      "calls": 219,
+      "input_tokens": 27816358,
+      "cached_input_tokens": 8786639,
+      "output_tokens": 1212712
+    },
+    "sb26 S4": {
+      "run_id": "20261007T133444Z-S4-sb26-s1",
+      "usd": 13.811959,
+      "list_usd": 18.460457,
+      "hours": 1.0233680555555555,
+      "calls": 174,
+      "input_tokens": 22849813,
+      "cached_input_tokens": 6886664,
+      "output_tokens": 352826
+    },
+    "r11l S0": {
+      "run_id": "20261008T134155Z-S0-r11l-s1",
+      "usd": 43.337791,
+      "list_usd": 48.737582,
+      "hours": 7.748835277777778,
+      "calls": 362,
+      "input_tokens": 45901978,
+      "cached_input_tokens": 7999691,
+      "output_tokens": 3816293
+    },
+    "r11l S1": {
+      "run_id": "20261011T205715Z-S1-r11l-s1",
+      "usd": 36.573722,
+      "list_usd": 50.644211,
+      "hours": 10.085677222222223,
+      "calls": 377,
+      "input_tokens": 40463270,
+      "cached_input_tokens": 20845169,
+      "output_tokens": 5412469
+    },
+    "r11l S2": {
+      "run_id": "20261010T103451Z-S2-r11l-s101",
+      "usd": 34.995786,
+      "list_usd": 46.230454,
+      "hours": 9.271726944444444,
+      "calls": 334,
+      "input_tokens": 36737905,
+      "cached_input_tokens": 16643952,
+      "output_tokens": 4980540
+    },
+    "r11l S4": {
+      "run_id": "20261008T212807Z-S4-r11l-s1",
+      "usd": 26.798727,
+      "list_usd": 38.498798,
+      "hours": 4.606444444444445,
+      "calls": 330,
+      "input_tokens": 40641180,
+      "cached_input_tokens": 17333438,
+      "output_tokens": 2138110
+    },
+    "ar25 S1": {
+      "usd": 21.972997888412067,
+      "list_usd": 32.12029735468758,
+      "hours": 2.7405070145709955,
+      "hours_without_the_clock": 2.7405070145709955,
+      "usd_cut_at_the_clock": 21.972997888412067,
+      "calls": 253.592619822738,
+      "input_tokens": 27733952.466173347,
+      "cached_input_tokens": 13448435.042886905,
+      "output_tokens": 2733393.9934513783
+    },
+    "vc33 S1": {
+      "usd": 27.118229936783724,
+      "list_usd": 48.984872533972236,
+      "hours": 9.539306282865292,
+      "hours_without_the_clock": 9.539306282865292,
+      "usd_cut_at_the_clock": 27.118229936783724,
+      "calls": 312.97427003582027,
+      "input_tokens": 34228178.77892542,
+      "cached_input_tokens": 16597541.930099497,
+      "output_tokens": 3373449.8678184142
+    },
+    "su15 S1": {
+      "usd": 40.91552853059288,
+      "list_usd": 59.81063437501755,
+      "hours": 12.0,
+      "hours_without_the_clock": 12.033296813486565,
+      "usd_cut_at_the_clock": 40.80231294692503,
+      "calls": 472.21030667722266,
+      "input_tokens": 51642899.57877149,
+      "cached_input_tokens": 25042091.683777492,
+      "output_tokens": 5089804.335865857
+    },
+    "sp80 S1": {
+      "usd": 50.282861208007375,
+      "list_usd": 82.3343296349143,
+      "hours": 12.0,
+      "hours_without_the_clock": 12.842482522746508,
+      "usd_cut_at_the_clock": 46.98424416208945,
+      "calls": 580.3196528156233,
+      "input_tokens": 63466191.08089525,
+      "cached_input_tokens": 30775308.68389184,
+      "output_tokens": 6255080.508245082
+    },
+    "tn36 S1": {
+      "usd": 86.57089555828172,
+      "list_usd": 112.1596854214018,
+      "hours": 12.0,
+      "hours_without_the_clock": 21.74572943957835,
+      "usd_cut_at_the_clock": 47.77263276386666,
+      "calls": 999.1235750585981,
+      "input_tokens": 109268344.47263278,
+      "cached_input_tokens": 52985171.6835638,
+      "output_tokens": 10769234.454416756
+    }
+  },
+  "rerun_share": {
+    "usd": 0.1407886162428004,
+    "hours": 0.15041405603472358
+  },
+  "pace": {
+    "october": 1.4070667666113135,
+    "r14": 2.240275905687739
+  },
+  "price_factor_2027": 2.0,
+  "last_start_utc": "2026-12-30T10:00+00:00",
+  "sets": {
+    "A": {
+      "name": "prepared, three each",
+      "configs": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "runs_per_config": {
+        "ft09": 3,
+        "cd82": 3
+      },
+      "runs": 18,
+      "steps": [
+        "notes",
+        "replay"
+      ],
+      "usd": {
+        "now": 309.901164,
+        "now_with_reruns": 353.53172005159314,
+        "from_2027": 619.802328,
+        "from_2027_with_reruns": 707.0634401031863,
+        "now_cut_at_the_clock": 309.901164,
+        "now_cut_with_reruns": 353.53172005159314
+      },
+      "hours": {
+        "counted": 77.695325,
+        "with_reruns": 89.38179396818606
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            77.695325
+          ],
+          "busiest_hours": 77.695325,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 109.32250972856514,
+              "elapsed_days": 4.555104572023548,
+              "latest_first_start_utc": "2026-12-25T22:05+00:00"
+            },
+            "r14": {
+              "elapsed_h": 174.05896458207823,
+              "elapsed_days": 7.252456857586593,
+              "latest_first_start_utc": "2026-12-23T06:11+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            42.537843055555555,
+            35.15748194444444
+          ],
+          "busiest_hours": 42.537843055555555,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 59.85358528680007,
+              "elapsed_days": 2.493899386950003,
+              "latest_first_start_utc": "2026-12-27T23:33+00:00"
+            },
+            "r14": {
+              "elapsed_h": 95.29650487728762,
+              "elapsed_days": 3.9706877032203174,
+              "latest_first_start_utc": "2026-12-26T12:57+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            25.898441666666667,
+            25.898441666666667,
+            25.898441666666667
+          ],
+          "busiest_hours": 25.898441666666667,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 36.44083657618838,
+              "elapsed_days": 1.518368190674516,
+              "latest_first_start_utc": "2026-12-28T22:58+00:00"
+            },
+            "r14": {
+              "elapsed_h": 58.01965486069275,
+              "elapsed_days": 2.417485619195531,
+              "latest_first_start_utc": "2026-12-28T02:13+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 3897.0,
+        "input_tokens": 403910058.0,
+        "cached_input_tokens": 220886670.0,
+        "output_tokens": 41617899.0,
+        "peak": {
+          "run_id": "20261007T133444Z-S4-sb26-s1",
+          "config": "S4",
+          "input_tokens_per_minute": 372134.1648288264
+        }
+      }
+    },
+    "A21": {
+      "name": "prepared, as in R16",
+      "configs": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "runs_per_config": {
+        "ft09": 4,
+        "cd82": 3
+      },
+      "runs": 21,
+      "steps": [
+        "notes",
+        "replay"
+      ],
+      "usd": {
+        "now": 343.66695,
+        "now_with_reruns": 392.05134433888367,
+        "from_2027": 687.3339,
+        "from_2027_with_reruns": 784.1026886777673,
+        "now_cut_at_the_clock": 343.66695,
+        "now_cut_with_reruns": 392.05134433888367
+      },
+      "hours": {
+        "counted": 86.95436527777778,
+        "with_reruns": 100.03352404913328
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            86.95436527777778
+          ],
+          "busiest_hours": 86.95436527777778,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 122.35059759414185,
+              "elapsed_days": 5.097941566422577,
+              "latest_first_start_utc": "2026-12-25T09:03+00:00"
+            },
+            "r14": {
+              "elapsed_h": 194.80176942617612,
+              "elapsed_days": 8.116740392757338,
+              "latest_first_start_utc": "2026-12-22T09:26+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            42.537843055555555,
+            44.41652222222222
+          ],
+          "busiest_hours": 44.41652222222222,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 62.49701230734177,
+              "elapsed_days": 2.604042179472574,
+              "latest_first_start_utc": "2026-12-27T20:54+00:00"
+            },
+            "r14": {
+              "elapsed_h": 99.50526454888848,
+              "elapsed_days": 4.1460526895370196,
+              "latest_first_start_utc": "2026-12-26T08:44+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            35.15748194444444,
+            25.898441666666667,
+            25.898441666666667
+          ],
+          "busiest_hours": 35.15748194444444,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 49.468924441765076,
+              "elapsed_days": 2.0612051850735447,
+              "latest_first_start_utc": "2026-12-28T09:56+00:00"
+            },
+            "r14": {
+              "elapsed_h": 78.7624597047906,
+              "elapsed_days": 3.281769154366275,
+              "latest_first_start_utc": "2026-12-27T05:29+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 4357.0,
+        "input_tokens": 448918760.0,
+        "cached_input_tokens": 250752764.0,
+        "output_tokens": 46996265.0,
+        "peak": {
+          "run_id": "20261007T133444Z-S4-sb26-s1",
+          "config": "S4",
+          "input_tokens_per_minute": 372134.1648288264
+        }
+      }
+    },
+    "B": {
+      "name": "all four configs",
+      "configs": [
+        "S0",
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "runs_per_config": {
+        "ft09": 3,
+        "cd82": 3
+      },
+      "runs": 24,
+      "steps": [
+        "loss",
+        "notes",
+        "replay"
+      ],
+      "usd": {
+        "now": 593.601813,
+        "now_with_reruns": 677.1741908514877,
+        "from_2027": 1187.203626,
+        "from_2027_with_reruns": 1354.3483817029753,
+        "now_cut_at_the_clock": 593.601813,
+        "now_cut_with_reruns": 677.1741908514877
+      },
+      "hours": {
+        "counted": 149.81807416666666,
+        "with_reruns": 172.35281836938603
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            149.81807416666666
+          ],
+          "busiest_hours": 149.81807416666666,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 210.8040331976256,
+              "elapsed_days": 8.7835013832344,
+              "latest_first_start_utc": "2026-12-21T16:36+00:00"
+            },
+            "r14": {
+              "elapsed_h": 335.63382179212203,
+              "elapsed_days": 13.98474257467175,
+              "latest_first_start_utc": "2026-12-16T12:36+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            78.59338138888889,
+            71.22469277777778
+          ],
+          "busiest_hours": 78.59338138888889,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 110.58613502791367,
+              "elapsed_days": 4.60775562616307,
+              "latest_first_start_utc": "2026-12-25T20:49+00:00"
+            },
+            "r14": {
+              "elapsed_h": 176.07085867205495,
+              "elapsed_days": 7.336285778002289,
+              "latest_first_start_utc": "2026-12-23T04:10+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            49.93935805555556,
+            49.93935805555556,
+            49.93935805555556
+          ],
+          "busiest_hours": 49.93935805555556,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 70.26801106587521,
+              "elapsed_days": 2.9278337944114674,
+              "latest_first_start_utc": "2026-12-27T13:08+00:00"
+            },
+            "r14": {
+              "elapsed_h": 111.87794059737402,
+              "elapsed_days": 4.6615808582239175,
+              "latest_first_start_utc": "2026-12-25T20:22+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 5292.0,
+        "input_tokens": 617373444.0,
+        "cached_input_tokens": 234637785.0,
+        "output_tokens": 77053929.0,
+        "peak": {
+          "run_id": "20261007T133444Z-S4-sb26-s1",
+          "config": "S4",
+          "input_tokens_per_minute": 372134.1648288264
+        }
+      }
+    },
+    "C": {
+      "name": "without S2",
+      "configs": [
+        "S0",
+        "S1",
+        "S4"
+      ],
+      "runs_per_config": {
+        "ft09": 3,
+        "cd82": 3
+      },
+      "runs": 18,
+      "steps": [
+        "loss"
+      ],
+      "usd": {
+        "now": 436.930638,
+        "now_with_reruns": 498.44549791810397,
+        "from_2027": 873.861276,
+        "from_2027_with_reruns": 996.8909958362079,
+        "now_cut_at_the_clock": 436.930638,
+        "now_cut_with_reruns": 498.44549791810397
+      },
+      "hours": {
+        "counted": 103.3315875,
+        "with_reruns": 118.87411069238193
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            103.3315875
+          ],
+          "busiest_hours": 103.3315875,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 145.394442712439,
+              "elapsed_days": 6.058101779684958,
+              "latest_first_start_utc": "2026-12-24T10:01+00:00"
+            },
+            "r14": {
+              "elapsed_h": 231.49126577271434,
+              "elapsed_days": 9.645469407196432,
+              "latest_first_start_utc": "2026-12-20T20:45+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            54.23050472222222,
+            49.10108277777778
+          ],
+          "busiest_hours": 54.23050472222222,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 76.30594093119679,
+              "elapsed_days": 3.1794142054665326,
+              "latest_first_start_utc": "2026-12-27T07:06+00:00"
+            },
+            "r14": {
+              "elapsed_h": 121.4912930824796,
+              "elapsed_days": 5.062137211769984,
+              "latest_first_start_utc": "2026-12-25T10:45+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            34.4438625,
+            34.4438625,
+            34.4438625
+          ],
+          "busiest_hours": 34.4438625,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 48.46481423747967,
+              "elapsed_days": 2.0193672598949863,
+              "latest_first_start_utc": "2026-12-28T10:56+00:00"
+            },
+            "r14": {
+              "elapsed_h": 77.16375525757145,
+              "elapsed_days": 3.215156469065477,
+              "latest_first_start_utc": "2026-12-27T07:05+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 3546.0,
+        "input_tokens": 449772174.0,
+        "cached_input_tokens": 136591911.0,
+        "output_tokens": 51146946.0,
+        "peak": {
+          "run_id": "20261007T133444Z-S4-sb26-s1",
+          "config": "S4",
+          "input_tokens_per_minute": 372134.1648288264
+        }
+      }
+    },
+    "D": {
+      "name": "without S4",
+      "configs": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "runs_per_config": {
+        "ft09": 3,
+        "cd82": 3
+      },
+      "runs": 18,
+      "steps": [
+        "loss",
+        "notes"
+      ],
+      "usd": {
+        "now": 524.4444599999999,
+        "now_with_reruns": 598.2802698196026,
+        "from_2027": 1048.8889199999999,
+        "from_2027_with_reruns": 1196.5605396392052,
+        "now_cut_at_the_clock": 524.4444599999999,
+        "now_cut_with_reruns": 598.2802698196026
+      },
+      "hours": {
+        "counted": 139.32197333333335,
+        "with_reruns": 160.2779564371616
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            139.32197333333335
+          ],
+          "busiest_hours": 139.32197333333335,
+          "shortest_run_hours": 1.6264955555555556,
+          "pace": {
+            "october": {
+              "elapsed_h": 196.035318536041,
+              "elapsed_days": 8.16813827233504,
+              "latest_first_start_utc": "2026-12-22T08:15+00:00"
+            },
+            "r14": {
+              "elapsed_h": 312.11965999153637,
+              "elapsed_days": 13.004985832980681,
+              "latest_first_start_utc": "2026-12-17T13:31+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            72.60041111111111,
+            66.72156222222222
+          ],
+          "busiest_hours": 72.60041111111111,
+          "shortest_run_hours": 1.6264955555555556,
+          "pace": {
+            "october": {
+              "elapsed_h": 102.15362571676319,
+              "elapsed_days": 4.2564010715317995,
+              "latest_first_start_utc": "2026-12-26T06:08+00:00"
+            },
+            "r14": {
+              "elapsed_h": 162.64495175524664,
+              "elapsed_days": 6.7768729898019435,
+              "latest_first_start_utc": "2026-12-23T18:59+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            46.44065777777778,
+            46.44065777777778,
+            46.44065777777778
+          ],
+          "busiest_hours": 46.44065777777778,
+          "shortest_run_hours": 1.6264955555555556,
+          "pace": {
+            "october": {
+              "elapsed_h": 65.34510617868033,
+              "elapsed_days": 2.7227127574450134,
+              "latest_first_start_utc": "2026-12-27T18:56+00:00"
+            },
+            "r14": {
+              "elapsed_h": 104.03988666384546,
+              "elapsed_days": 4.334995277660227,
+              "latest_first_start_utc": "2026-12-26T05:36+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 4209.0,
+        "input_tokens": 491065752.0,
+        "cached_input_tokens": 171891807.0,
+        "output_tokens": 72579231.0,
+        "peak": {
+          "run_id": "20261010T005046Z-S1-sb26-s1",
+          "config": "S1",
+          "input_tokens_per_minute": 294771.48208932666
+        }
+      }
+    },
+    "E": {
+      "name": "without S1",
+      "configs": [
+        "S0",
+        "S2",
+        "S4"
+      ],
+      "runs_per_config": {
+        "ft09": 3,
+        "cd82": 3
+      },
+      "runs": 18,
+      "steps": [
+        "replay"
+      ],
+      "usd": {
+        "now": 509.529177,
+        "now_with_reruns": 581.265084765163,
+        "from_2027": 1019.058354,
+        "from_2027_with_reruns": 1162.530169530326,
+        "now_cut_at_the_clock": 509.529177,
+        "now_cut_with_reruns": 581.265084765163
+      },
+      "hours": {
+        "counted": 129.10533666666666,
+        "with_reruns": 148.5245940104285
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            129.10533666666666
+          ],
+          "busiest_hours": 129.10533666666666,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 181.6598286158317,
+              "elapsed_days": 7.569159525659654,
+              "latest_first_start_utc": "2026-12-22T21:45+00:00"
+            },
+            "r14": {
+              "elapsed_h": 289.2315750300371,
+              "elapsed_days": 12.051315626251546,
+              "latest_first_start_utc": "2026-12-18T11:01+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            66.41138527777778,
+            62.69395138888889
+          ],
+          "busiest_hours": 66.41138527777778,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 93.44525314898097,
+              "elapsed_days": 3.8935522145408736,
+              "latest_first_start_utc": "2026-12-26T13:58+00:00"
+            },
+            "r14": {
+              "elapsed_h": 148.779826301151,
+              "elapsed_days": 6.199159429214625,
+              "latest_first_start_utc": "2026-12-24T07:28+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            43.035112222222224,
+            43.035112222222224,
+            43.035112222222224
+          ],
+          "busiest_hours": 43.035112222222224,
+          "shortest_run_hours": 1.0044302777777778,
+          "pace": {
+            "october": {
+              "elapsed_h": 60.55327620527724,
+              "elapsed_days": 2.5230531752198853,
+              "latest_first_start_utc": "2026-12-27T22:51+00:00"
+            },
+            "r14": {
+              "elapsed_h": 96.41052501001238,
+              "elapsed_days": 4.0171052087505155,
+              "latest_first_start_utc": "2026-12-26T11:50+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 4224.0,
+        "input_tokens": 507372348.0,
+        "cached_input_tokens": 174542967.0,
+        "output_tokens": 65817711.0,
+        "peak": {
+          "run_id": "20261007T133444Z-S4-sb26-s1",
+          "config": "S4",
+          "input_tokens_per_minute": 372134.1648288264
+        }
+      }
+    },
+    "F": {
+      "name": "S1 on five new games",
+      "configs": [
+        "S1"
+      ],
+      "runs_per_config": {
+        "ar25": 1,
+        "vc33": 1,
+        "su15": 1,
+        "sp80": 1,
+        "tn36": 1
+      },
+      "runs": 5,
+      "steps": [],
+      "usd": {
+        "now": 226.86051312207778,
+        "now_with_reruns": 258.7998908446668,
+        "from_2027": 453.72102624415555,
+        "from_2027_with_reruns": 517.5997816893336,
+        "now_cut_at_the_clock": 184.65041769807692,
+        "now_cut_with_reruns": 210.64709449444427
+      },
+      "hours": {
+        "counted": 48.279813297436284,
+        "with_reruns": 55.54177584010286
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            48.279813297436284
+          ],
+          "busiest_hours": 48.279813297436284,
+          "shortest_run_hours": 2.7405070145709955,
+          "pace": {
+            "october": {
+              "elapsed_h": 67.93292078902157,
+              "elapsed_days": 2.830538366209232,
+              "latest_first_start_utc": "2026-12-27T17:55+00:00"
+            },
+            "r14": {
+              "elapsed_h": 108.16010246134901,
+              "elapsed_days": 4.5066709358895425,
+              "latest_first_start_utc": "2026-12-26T03:58+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            24.0,
+            24.279813297436288
+          ],
+          "busiest_hours": 24.279813297436288,
+          "shortest_run_hours": 2.7405070145709955,
+          "pace": {
+            "october": {
+              "elapsed_h": 34.16331839035005,
+              "elapsed_days": 1.4234715995979188,
+              "latest_first_start_utc": "2026-12-29T03:41+00:00"
+            },
+            "r14": {
+              "elapsed_h": 54.39348072484329,
+              "elapsed_days": 2.266395030201804,
+              "latest_first_start_utc": "2026-12-28T09:44+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            21.53930628286529,
+            14.740507014570996,
+            12.0
+          ],
+          "busiest_hours": 21.53930628286529,
+          "shortest_run_hours": 9.539306282865292,
+          "pace": {
+            "october": {
+              "elapsed_h": 30.307242046482013,
+              "elapsed_days": 1.2628017519367505,
+              "latest_first_start_utc": "2026-12-29T17:06+00:00"
+            },
+            "r14": {
+              "elapsed_h": 48.25398889073165,
+              "elapsed_days": 2.010582870447152,
+              "latest_first_start_utc": "2026-12-29T07:07+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 2618.220424410002,
+        "input_tokens": 286339566.3773983,
+        "cached_input_tokens": 138848549.02421954,
+        "output_tokens": 28220963.159797486,
+        "peak": {
+          "run_id": "20261010T005046Z-S1-sb26-s1",
+          "config": "S1",
+          "input_tokens_per_minute": 294771.48208932666
+        }
+      }
+    },
+    "G": {
+      "name": "S1 on the held-out games",
+      "configs": [
+        "S1"
+      ],
+      "runs_per_config": {
+        "vc33": 1,
+        "sp80": 1,
+        "tn36": 1
+      },
+      "runs": 3,
+      "steps": [],
+      "usd": {
+        "now": 163.97198670307282,
+        "now_with_reruns": 187.05737581358133,
+        "from_2027": 327.94397340614563,
+        "from_2027_with_reruns": 374.11475162716266,
+        "now_cut_at_the_clock": 121.87510686273984,
+        "now_cut_with_reruns": 139.0337345123884
+      },
+      "hours": {
+        "counted": 33.53930628286529,
+        "with_reruns": 38.58408937746194
+      },
+      "at_once": {
+        "1": {
+          "stream_hours": [
+            33.53930628286529
+          ],
+          "busiest_hours": 33.53930628286529,
+          "shortest_run_hours": 9.539306282865292,
+          "pace": {
+            "october": {
+              "elapsed_h": 47.19204324581777,
+              "elapsed_days": 1.9663351352424072,
+              "latest_first_start_utc": "2026-12-29T00:13+00:00"
+            },
+            "r14": {
+              "elapsed_h": 75.13729975898451,
+              "elapsed_days": 3.1307208232910213,
+              "latest_first_start_utc": "2026-12-28T04:14+00:00"
+            }
+          }
+        },
+        "2": {
+          "stream_hours": [
+            21.53930628286529,
+            12.0
+          ],
+          "busiest_hours": 21.53930628286529,
+          "shortest_run_hours": 9.539306282865292,
+          "pace": {
+            "october": {
+              "elapsed_h": 30.307242046482013,
+              "elapsed_days": 1.2628017519367505,
+              "latest_first_start_utc": "2026-12-29T17:06+00:00"
+            },
+            "r14": {
+              "elapsed_h": 48.25398889073165,
+              "elapsed_days": 2.010582870447152,
+              "latest_first_start_utc": "2026-12-29T07:07+00:00"
+            }
+          }
+        },
+        "3": {
+          "stream_hours": [
+            12.0,
+            12.0,
+            9.539306282865292
+          ],
+          "busiest_hours": 12.0,
+          "shortest_run_hours": 12.0,
+          "pace": {
+            "october": {
+              "elapsed_h": 16.88480119933576,
+              "elapsed_days": 0.7035333833056567,
+              "latest_first_start_utc": "2026-12-30T10:00+00:00"
+            },
+            "r14": {
+              "elapsed_h": 26.88331086825287,
+              "elapsed_days": 1.1201379528438695,
+              "latest_first_start_utc": "2026-12-30T10:00+00:00"
+            }
+          }
+        }
+      },
+      "capacity": {
+        "calls": 1892.4174979100417,
+        "input_tokens": 206962714.33245346,
+        "cached_input_tokens": 100358022.29755513,
+        "output_tokens": 20397764.83048025,
+        "peak": {
+          "run_id": "20261010T005046Z-S1-sb26-s1",
+          "config": "S1",
+          "input_tokens_per_minute": 294771.48208932666
+        }
+      }
+    }
+  },
+  "capacity": {
+    "by_experiment": {
+      "arc_path": {
+        "runs": 21,
+        "calls": 4546,
+        "http_requests": 4564,
+        "throttled_responses": 8
+      },
+      "arc_g50t": {
+        "runs": 9,
+        "calls": 837,
+        "http_requests": 839,
+        "throttled_responses": 2
+      }
+    },
+    "all": {
+      "runs": 30,
+      "calls": 5383,
+      "http_requests": 5403,
+      "throttled_responses": 10
+    },
+    "by_config": {
+      "S0": {
+        "runs": 10,
+        "median_s_per_call": 192.922,
+        "output_tokens_per_call": 22788.167461579225
+      },
+      "S1": {
+        "runs": 8,
+        "median_s_per_call": 39.4765,
+        "output_tokens_per_call": 10740.547717842324
+      },
+      "S2": {
+        "runs": 7,
+        "median_s_per_call": 81.031,
+        "output_tokens_per_call": 13764.900881057269
+      },
+      "S4": {
+        "runs": 5,
+        "median_s_per_call": 16.977,
+        "output_tokens_per_call": 4593.837459634015
+      }
+    },
+    "peak": {
+      "run_id": "20261007T133444Z-S4-sb26-s1",
+      "config": "S4",
+      "input_tokens_per_minute": 372134.1648288264
+    },
+    "peak_by_config": {
+      "S0": {
+        "run_id": "20261008T134155Z-S0-r11l-s1",
+        "config": "S0",
+        "input_tokens_per_minute": 98728.7688074412
+      },
+      "S1": {
+        "run_id": "20261010T005046Z-S1-sb26-s1",
+        "config": "S1",
+        "input_tokens_per_minute": 294771.48208932666
+      },
+      "S2": {
+        "run_id": "20261012T150200Z-S2-sb26-s1",
+        "config": "S2",
+        "input_tokens_per_minute": 180011.4997238319
+      },
+      "S4": {
+        "run_id": "20261007T133444Z-S4-sb26-s1",
+        "config": "S4",
+        "input_tokens_per_minute": 372134.1648288264
+      }
+    }
+  },
+  "odds": {
+    "seed": 20261222,
+    "chains": 2000,
+    "steps": 1500,
+    "reps": 4,
+    "largest_standard_error": 0.00998121672661564,
+    "precise_enough": true,
+    "path_games": {
+      "games": [
+        "ft09",
+        "cd82"
+      ],
+      "runs_per_config": 3,
+      "evidence": [
+        {
+          "label": "with published runs",
+          "published": true,
+          "runs_as_evidence": 29,
+          "steps": {
+            "loss": {
+              "above_0": {
+                "p": 0.9775,
+                "se": 0.0033169829948454742
+              },
+              "shown": {
+                "p": 0.579375,
+                "se": 0.007861461758349333
+              },
+              "true_step": {
+                "mean": 30.68970026040877,
+                "q05": 5.729432903583975,
+                "q95": 52.35873125675448
+              }
+            },
+            "notes": {
+              "above_0": {
+                "p": 0.7255,
+                "se": 0.00998121672661564
+              },
+              "shown": {
+                "p": 0.25075,
+                "se": 0.006988321477188515
+              },
+              "true_step": {
+                "mean": 9.964363872707663,
+                "q05": -19.53180506975286,
+                "q95": 36.3228095316459
+              }
+            },
+            "replay": {
+              "above_0": {
+                "p": 0.937,
+                "se": 0.005434175662652641
+              },
+              "shown": {
+                "p": 0.489125,
+                "se": 0.00808867761381736
+              },
+              "true_step": {
+                "mean": 25.184125549317727,
+                "q05": -1.6227674893865813,
+                "q95": 49.65308704259136
+              }
+            }
+          },
+          "mixing": {
+            "largest_correlation": 0.015463614251678111,
+            "largest_mean_shift_se": 2.5406879732079655
+          }
+        },
+        {
+          "label": "without published runs",
+          "published": false,
+          "runs_as_evidence": 21,
+          "steps": {
+            "loss": {
+              "above_0": {
+                "p": 0.965,
+                "se": 0.004110468096699815
+              },
+              "shown": {
+                "p": 0.611625,
+                "se": 0.008143630274301643
+              },
+              "true_step": {
+                "mean": 28.41882195691025,
+                "q05": 2.889815252754933,
+                "q95": 50.36226966676636
+              }
+            },
+            "notes": {
+              "above_0": {
+                "p": 0.823,
+                "se": 0.008536506074969077
+              },
+              "shown": {
+                "p": 0.36175,
+                "se": 0.007963207587872098
+              },
+              "true_step": {
+                "mean": 15.24266771342494,
+                "q05": -13.489575472160835,
+                "q95": 42.05771988808198
+              }
+            },
+            "replay": {
+              "above_0": {
+                "p": 0.9585,
+                "se": 0.004460809838157877
+              },
+              "shown": {
+                "p": 0.655,
+                "se": 0.008131070480175214
+              },
+              "true_step": {
+                "mean": 32.34625426988227,
+                "q05": 2.264106074452687,
+                "q95": 57.50763751312735
+              }
+            }
+          },
+          "mixing": {
+            "largest_correlation": 0.048618908046834976,
+            "largest_mean_shift_se": 2.4287049731732067
+          }
+        }
+      ],
+      "ranges": {
+        "loss": {
+          "above_0": [
+            0.965,
+            0.9775
+          ],
+          "shown": [
+            0.579375,
+            0.611625
+          ]
+        },
+        "notes": {
+          "above_0": [
+            0.7255,
+            0.823
+          ],
+          "shown": [
+            0.25075,
+            0.36175
+          ]
+        },
+        "replay": {
+          "above_0": [
+            0.937,
+            0.9585
+          ],
+          "shown": [
+            0.489125,
+            0.655
+          ]
+        }
+      }
+    },
+    "new_games": {
+      "runs_as_evidence": 39,
+      "sets": {
+        "F": {
+          "games": [
+            "ar25",
+            "vc33",
+            "su15",
+            "sp80",
+            "tn36"
+          ],
+          "published_standard": 20.84932,
+          "published_adapter": 80.28972,
+          "S1": {
+            "share": {
+              "q05": -0.18652995669772132,
+              "median": 0.37526973322876334,
+              "q95": 0.9702583058167337
+            },
+            "above_published_standard": {
+              "p": 0.85575,
+              "se": 0.005627993061736259
+            },
+            "mean_score": 43.86354672245466
+          },
+          "S0": {
+            "share": {
+              "q05": -0.27118191112174994,
+              "median": 0.052336942292359884,
+              "q95": 0.5215378314189913
+            },
+            "above_published_standard": {
+              "p": 0.58625,
+              "se": 0.007123435998183047
+            },
+            "mean_score": 25.39227111757752
+          }
+        },
+        "G": {
+          "games": [
+            "vc33",
+            "sp80",
+            "tn36"
+          ],
+          "published_standard": 15.406433333333334,
+          "published_adapter": 70.64139999999999,
+          "S1": {
+            "share": {
+              "q05": -0.1711606424605256,
+              "median": 0.49248483836541446,
+              "q95": 1.352813264925314
+            },
+            "above_published_standard": {
+              "p": 0.861,
+              "se": 0.005371585144394691
+            },
+            "mean_score": 44.724923764468734
+          },
+          "S0": {
+            "share": {
+              "q05": -0.24606273856775054,
+              "median": 0.10013598818580596,
+              "q95": 0.8010578767106538
+            },
+            "above_published_standard": {
+              "p": 0.618,
+              "se": 0.006782219345437363
+            },
+            "mean_score": 24.52348454994594
+          }
+        }
+      },
+      "mixing": {
+        "largest_correlation": 0.027711962332169552,
+        "largest_mean_shift_se": 1.0015388696815672
+      }
+    }
+  },
+  "not_in_evidence": {
+    "game": "G50T",
+    "level": 1,
+    "source": "results/r14/20261206T041841Z/summary.json",
+    "cleared": {
+      "S0": {
+        "runs": 3,
+        "cleared": 0
+      },
+      "S1": {
+        "runs": 3,
+        "cleared": 3
+      }
+    }
+  }
+}
